@@ -56,6 +56,7 @@ for the measured areas.
 
 Other swiss.statistics:
 [`arealGemeinde()`](https://andrisignorell.github.io/helvetia/reference/arealGemeinde.md),
+[`popBalance()`](https://andrisignorell.github.io/helvetia/reference/popBalance.md),
 [`popGemeinde()`](https://andrisignorell.github.io/helvetia/reference/popGemeinde.md)
 
 ## Examples

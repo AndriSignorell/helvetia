@@ -93,7 +93,8 @@ year.
 
 Other swiss.statistics:
 [`arealGemeinde()`](https://andrisignorell.github.io/helvetia/reference/arealGemeinde.md),
-[`noas()`](https://andrisignorell.github.io/helvetia/reference/noas.md)
+[`noas()`](https://andrisignorell.github.io/helvetia/reference/noas.md),
+[`popBalance()`](https://andrisignorell.github.io/helvetia/reference/popBalance.md)
 
 ## Examples
 

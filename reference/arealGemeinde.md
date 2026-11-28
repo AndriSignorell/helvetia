@@ -92,6 +92,7 @@ for the nomenclature.
 
 Other swiss.statistics:
 [`noas()`](https://andrisignorell.github.io/helvetia/reference/noas.md),
+[`popBalance()`](https://andrisignorell.github.io/helvetia/reference/popBalance.md),
 [`popGemeinde()`](https://andrisignorell.github.io/helvetia/reference/popGemeinde.md)
 
 ## Examples

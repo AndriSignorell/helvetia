@@ -47,6 +47,9 @@ remotes::install_github("AndriSignorell/helvetia")
 
 - [`popGemeinde()`](https://andrisignorell.github.io/helvetia/reference/popGemeinde.md):
   STATPOP population by municipality, sex and age
+- [`popBalance()`](https://andrisignorell.github.io/helvetia/reference/popBalance.md):
+  deaths, births and migration of Switzerland by sex and age
+  (demographic balance)
 - [`arealGemeinde()`](https://andrisignorell.github.io/helvetia/reference/arealGemeinde.md),
   [`noas()`](https://andrisignorell.github.io/helvetia/reference/noas.md):
   land use statistics (Arealstatistik) and the NOAS04 nomenclature

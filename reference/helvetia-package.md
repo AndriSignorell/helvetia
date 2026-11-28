@@ -15,12 +15,13 @@ groups:
 | [`praemienregion()`](https://andrisignorell.github.io/helvetia/reference/praemienregion.md) | health insurance premium regions (BAG) | `jahr_n` + `gem_id` + `preg_c` |
 | [`kanton()`](https://andrisignorell.github.io/helvetia/reference/kanton.md) | cantons with numbers and names | `kanton_id` |
 
-**Statistics** – values per municipality:
+**Statistics** – values per municipality or for Switzerland:
 
 |  |  |  |
 |----|----|----|
 | Function | Purpose | Key |
 | [`popGemeinde()`](https://andrisignorell.github.io/helvetia/reference/popGemeinde.md) | population by sex and age (STATPOP) | `jahr_n` + `gem_stand_d` + `gem_id` + `sex_c` + `age_n` |
+| [`popBalance()`](https://andrisignorell.github.io/helvetia/reference/popBalance.md) | deaths, births, migration by sex and age, Switzerland | `jahr_n` + `component_c` + `nat_c` + `sex_c` + `age_n` |
 | [`arealGemeinde()`](https://andrisignorell.github.io/helvetia/reference/arealGemeinde.md) | land use (Arealstatistik) | `period_x` + `gem_stand_d` + `gem_id` + `noas_c` |
 | [`noas()`](https://andrisignorell.github.io/helvetia/reference/noas.md) | NOAS04 nomenclature | `noas_c` |
 

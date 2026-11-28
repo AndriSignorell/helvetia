@@ -35,6 +35,9 @@
   : Get the NOAS04 Land Use Nomenclature
 - [`plotMap()`](https://andrisignorell.github.io/helvetia/reference/plotMap.md)
   : Map of Swiss Spatial Units
+- [`popBalance()`](https://andrisignorell.github.io/helvetia/reference/popBalance.md)
+  : Get the Demographic Balance of Switzerland by Age (Deaths, Births,
+  Migration)
 - [`popGemeinde()`](https://andrisignorell.github.io/helvetia/reference/popGemeinde.md)
   : Get the Population by Municipality, Sex and Age
 - [`praemienregion()`](https://andrisignorell.github.io/helvetia/reference/praemienregion.md)
