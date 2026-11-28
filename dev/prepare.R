@@ -31,6 +31,9 @@ if (hasSrc) pkgbuild::clean_dll()                   # after changes in src/ that
 devtools::document()
 devtools::load_all()
 
+
+Sys.setenv(HELVETIA_LIVE = "true")
+
 devtools::test()
 devtools::test(filter = "auditNames")               # one test file: filter is a regex on its name
 testthat::test_local(reporter = "progress")

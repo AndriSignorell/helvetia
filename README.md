@@ -45,6 +45,8 @@ remotes::install_github("AndriSignorell/helvetia")
 ### 🔹 Statistics
 
 -   `popGemeinde()`: STATPOP population by municipality, sex and age
+-   `popBalance()`: deaths, births and migration of Switzerland by sex
+    and age (demographic balance)
 -   `arealGemeinde()`, `noas()`: land use statistics (Arealstatistik)
     and the NOAS04 nomenclature
 -   `praemienregion()`: premium regions of the mandatory health

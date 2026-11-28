@@ -1,3 +1,14 @@
+# helvetia 0.1.3
+
+* New `popBalance()`: the demographic balance of Switzerland by year,
+  nationality, sex and age from the BFS cube `px-x-0102020000_103`
+  (1971 onwards). Default are the deaths; the other components (live
+  births, migration, naturalisations, population on 1 January and
+  31 December, ...) are selected with `component`. The age is read from the
+  value labels (the codes of the cube are shifted), the open class
+  "99 Jahre und mehr" is flagged in `age_open_l`, events without age are
+  kept with `age_n = NA`.
+
 # helvetia 0.1.1
 
 ## Source metadata (second review)

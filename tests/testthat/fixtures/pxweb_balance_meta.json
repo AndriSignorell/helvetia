@@ -1,0 +1,6 @@
+{"title": "Demografische Bilanz nach Alter", "variables": [
+{"code": "Jahr", "text": "Jahr", "values": ["2024", "2025"], "valueTexts": ["2024", "2025"], "time": true},
+{"code": "Staatsangehörigkeit (Kategorie)", "text": "Staatsangehörigkeit (Kategorie)", "values": ["0", "1", "2"], "valueTexts": ["Staatsangehörigkeit (Kategorie) - Total", "Schweiz", "Ausland"], "elimination": true},
+{"code": "Geschlecht", "text": "Geschlecht", "values": ["0", "1", "2"], "valueTexts": ["Geschlecht - Total", "Mann", "Frau"], "elimination": true},
+{"code": "Alter", "text": "Alter", "values": ["0", "1", "2", "100", "101"], "valueTexts": ["Alter - Total", "0 Jahre", "1 Jahr", "99 Jahre und mehr", "Ohne Angabe"], "elimination": true},
+{"code": "Demografische Komponente", "text": "Demografische Komponente", "values": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13"], "valueTexts": ["Bestand am 1. Januar", "Lebendgeburt", "Todesfall", "Geburtenüberschuss", "Einwanderung inkl. Änderung des Bevölkerungstyps", "Auswanderung", "Wanderungssaldo inkl. Änderung des Bevölkerungstyps", "Änderung des Bevölkerungstyps", "Erwerb des Schweizer Bürgerrechts", "Geschlechtsänderung beim Zivilstandsamt (Zugang)", "Geschlechtsänderung beim Zivilstandsamt (Abgang)", "Bestandesbereinigung", "Bestand am 31. Dezember", "Veränderung"]}]}

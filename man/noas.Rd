@@ -56,6 +56,7 @@ n72$noas17_c <- n27$parent_c[match(n72$parent_c, n27$noas_c)]
 
 Other swiss.statistics:
 \code{\link[=arealGemeinde]{arealGemeinde()}},
+\code{\link[=popBalance]{popBalance()}},
 \code{\link[=popGemeinde]{popGemeinde()}}
 }
 \concept{land-use}

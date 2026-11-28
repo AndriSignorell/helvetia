@@ -82,6 +82,7 @@ head(area)
 
 Other swiss.statistics:
 \code{\link[=noas]{noas()}},
+\code{\link[=popBalance]{popBalance()}},
 \code{\link[=popGemeinde]{popGemeinde()}}
 }
 \concept{land-use}

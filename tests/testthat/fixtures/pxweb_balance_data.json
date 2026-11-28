@@ -1,0 +1,11 @@
+{"columns":[{"code":"Jahr","text":"Jahr","type":"t"},{"code":"Staatsangehörigkeit (Kategorie)","text":"S","type":"d"},{"code":"Geschlecht","text":"G","type":"d"},{"code":"Alter","text":"A","type":"d"},{"code":"Demografische Komponente","text":"K","type":"d"},{"code":"BEVBIL","text":"Bilanz","type":"c"}],
+"data":[
+{"key":["2025","0","1","1","2"],"values":["120"]},
+{"key":["2025","0","1","100","2"],"values":["850"]},
+{"key":["2025","0","1","101","2"],"values":["3"]},
+{"key":["2025","0","2","1","2"],"values":["95"]},
+{"key":["2025","0","2","100","2"],"values":["2100"]},
+{"key":["2025","0","2","101","2"],"values":["..."]},
+{"key":["2025","1","1","1","2"],"values":["80"]},
+{"key":["2025","0","1","1","0"],"values":["41000"]},
+{"key":["2025","0","1","1","6"],"values":["-12"]}]}

@@ -85,7 +85,8 @@ geo <- geoGemeinde(unique(pop$gem_stand_d))
 
 Other swiss.statistics:
 \code{\link[=arealGemeinde]{arealGemeinde()}},
-\code{\link[=noas]{noas()}}
+\code{\link[=noas]{noas()}},
+\code{\link[=popBalance]{popBalance()}}
 }
 \concept{demographics}
 \concept{municipality}

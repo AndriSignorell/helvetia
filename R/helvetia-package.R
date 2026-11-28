@@ -15,11 +15,12 @@
 #' | [praemienregion()] | health insurance premium regions (BAG) | `jahr_n` + `gem_id` + `preg_c` |
 #' | [kanton()] | cantons with numbers and names | `kanton_id` |
 #'
-#' **Statistics** -- values per municipality:
+#' **Statistics** -- values per municipality or for Switzerland:
 #'
 #' | Function | Purpose | Key |
 #' |---|---|---|
 #' | [popGemeinde()] | population by sex and age (STATPOP) | `jahr_n` + `gem_stand_d` + `gem_id` + `sex_c` + `age_n` |
+#' | [popBalance()] | deaths, births, migration by sex and age, Switzerland | `jahr_n` + `component_c` + `nat_c` + `sex_c` + `age_n` |
 #' | [arealGemeinde()] | land use (Arealstatistik) | `period_x` + `gem_stand_d` + `gem_id` + `noas_c` |
 #' | [noas()] | NOAS04 nomenclature | `noas_c` |
 #'
