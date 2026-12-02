@@ -81,7 +81,9 @@ new data are not downloaded under an unverified stand.
 Large requests are split automatically to respect the cell limit of the
 API. Each year is cached for the whole of Switzerland and per spatial
 reference; `id` only filters the result. Cells the source marks as
-unavailable are `NA`.
+unavailable are `NA`. Every year block is checked for completeness (one
+row per municipality, sex and age) before it is cached and when it is
+read from the cache.
 [`sourceInfo()`](https://andrisignorell.github.io/helvetia/reference/sourceInfo.md)
 keeps the POST selections and the time of the original download of each
 year.
@@ -89,12 +91,14 @@ year.
 ## See also
 
 [`gemeinde()`](https://andrisignorell.github.io/helvetia/reference/gemeinde.md),
-[`geoGemeinde()`](https://andrisignorell.github.io/helvetia/reference/geo-boundaries.md).
+[`geoGemeinde()`](https://andrisignorell.github.io/helvetia/reference/geo-boundaries.md),
+[`popKanton()`](https://andrisignorell.github.io/helvetia/reference/popKanton.md).
 
 Other swiss.statistics:
 [`arealGemeinde()`](https://andrisignorell.github.io/helvetia/reference/arealGemeinde.md),
 [`noas()`](https://andrisignorell.github.io/helvetia/reference/noas.md),
-[`popBalance()`](https://andrisignorell.github.io/helvetia/reference/popBalance.md)
+[`popBalance()`](https://andrisignorell.github.io/helvetia/reference/popBalance.md),
+[`popKanton()`](https://andrisignorell.github.io/helvetia/reference/popKanton.md)
 
 ## Examples
 
@@ -102,7 +106,9 @@ Other swiss.statistics:
 if (FALSE) { # \dontrun{
 pop <- popGemeinde(year = 2021)
 unique(pop$gem_stand_d)               # spatial reference of the cube
-popTotal <- aggregate(ch_n ~ gem_id, data = pop, FUN = sum)
+# na.pass: a missing cell gives an unknown total, not a smaller one
+popTotal <- aggregate(ch_n ~ gem_id, data = pop, FUN = sum,
+                      na.action = na.pass)
 geo <- geoGemeinde(unique(pop$gem_stand_d))
 } # }
 ```

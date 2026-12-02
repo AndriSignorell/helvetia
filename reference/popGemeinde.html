@@ -13,7 +13,7 @@ per municipality and the basis for age-standardisation."><meta property="og:imag
 
     <a class="navbar-brand me-2" href="../index.html">helvetia</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.6</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -117,22 +117,26 @@ guarantee unchanged boundaries, so always join on the stand, not on the
 year.</p>
 <p>The stand is never guessed. If the table page cannot be read, the data
 are still returned, with <code>gem_stand_d = NA</code> and a warning; neither they
-nor the metadata are cached, so a cached consistent stand is kept. If the cube metadata cannot be refreshed and the cached
-copy is used instead, only year blocks cached together with that stand
-are returned; new data are not downloaded under an unverified stand.</p>
+nor the metadata are cached, so a cached consistent stand is kept. If the
+cube metadata cannot be refreshed and the cached copy is used instead,
+only year blocks cached together with that stand are returned; new data
+are not downloaded under an unverified stand.</p>
 <p>Large requests are split automatically to respect the cell limit of the
 API. Each year is cached for the whole of Switzerland and per spatial
 reference; <code>id</code> only filters the result. Cells the source marks as
-unavailable are <code>NA</code>. <code><a href="sourceInfo.html">sourceInfo()</a></code> keeps the POST selections and the
+unavailable are <code>NA</code>. Every year block is checked for completeness
+(one row per municipality, sex and age) before it is cached and when it
+is read from the cache. <code><a href="sourceInfo.html">sourceInfo()</a></code> keeps the POST selections and the
 time of the original download of each year.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="gemeinde.html">gemeinde()</a></code>, <code><a href="geo-boundaries.html">geoGemeinde()</a></code>.</p>
+    <div class="dont-index"><p><code><a href="gemeinde.html">gemeinde()</a></code>, <code><a href="geo-boundaries.html">geoGemeinde()</a></code>, <code><a href="popKanton.html">popKanton()</a></code>.</p>
 <p>Other swiss.statistics:
 <code><a href="arealGemeinde.html">arealGemeinde()</a></code>,
 <code><a href="noas.html">noas()</a></code>,
-<code><a href="popBalance.html">popBalance()</a></code></p></div>
+<code><a href="popBalance.html">popBalance()</a></code>,
+<code><a href="popKanton.html">popKanton()</a></code></p></div>
     </div>
 
     <div class="section level2">
@@ -140,7 +144,9 @@ time of the original download of each year.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
 <span class="r-in"><span><span class="va">pop</span> <span class="op">&lt;-</span> <span class="fu">popGemeinde</span><span class="op">(</span>year <span class="op">=</span> <span class="fl">2021</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">pop</span><span class="op">$</span><span class="va">gem_stand_d</span><span class="op">)</span>               <span class="co"># spatial reference of the cube</span></span></span>
-<span class="r-in"><span><span class="va">popTotal</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html" class="external-link">aggregate</a></span><span class="op">(</span><span class="va">ch_n</span> <span class="op">~</span> <span class="va">gem_id</span>, data <span class="op">=</span> <span class="va">pop</span>, FUN <span class="op">=</span> <span class="va">sum</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># na.pass: a missing cell gives an unknown total, not a smaller one</span></span></span>
+<span class="r-in"><span><span class="va">popTotal</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html" class="external-link">aggregate</a></span><span class="op">(</span><span class="va">ch_n</span> <span class="op">~</span> <span class="va">gem_id</span>, data <span class="op">=</span> <span class="va">pop</span>, FUN <span class="op">=</span> <span class="va">sum</span>,</span></span>
+<span class="r-in"><span>                      na.action <span class="op">=</span> <span class="va">na.pass</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">geo</span> <span class="op">&lt;-</span> <span class="fu"><a href="geo-boundaries.html">geoGemeinde</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">pop</span><span class="op">$</span><span class="va">gem_stand_d</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 </code></pre></div>

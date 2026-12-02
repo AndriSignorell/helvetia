@@ -40,6 +40,8 @@
   Migration)
 - [`popGemeinde()`](https://andrisignorell.github.io/helvetia/reference/popGemeinde.md)
   : Get the Population by Municipality, Sex and Age
+- [`popKanton()`](https://andrisignorell.github.io/helvetia/reference/popKanton.md)
+  : Get the Population by Canton, Sex and Age
 - [`praemienregion()`](https://andrisignorell.github.io/helvetia/reference/praemienregion.md)
   : Get the Health Insurance Premium Regions
 - [`raumgliederung()`](https://andrisignorell.github.io/helvetia/reference/raumgliederung.md)
