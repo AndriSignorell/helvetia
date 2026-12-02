@@ -83,7 +83,8 @@ head(area)
 Other swiss.statistics:
 \code{\link[=noas]{noas()}},
 \code{\link[=popBalance]{popBalance()}},
-\code{\link[=popGemeinde]{popGemeinde()}}
+\code{\link[=popGemeinde]{popGemeinde()}},
+\code{\link[=popKanton]{popKanton()}}
 }
 \concept{land-use}
 \concept{missing-value}

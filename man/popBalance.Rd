@@ -110,7 +110,8 @@ w$rate <- 1000 * w$ch_n.deaths /
 Other swiss.statistics:
 \code{\link[=arealGemeinde]{arealGemeinde()}},
 \code{\link[=noas]{noas()}},
-\code{\link[=popGemeinde]{popGemeinde()}}
+\code{\link[=popGemeinde]{popGemeinde()}},
+\code{\link[=popKanton]{popKanton()}}
 }
 \concept{demographics}
 \concept{mortality}

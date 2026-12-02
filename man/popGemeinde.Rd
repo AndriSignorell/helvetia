@@ -62,31 +62,37 @@ year.
 
 The stand is never guessed. If the table page cannot be read, the data
 are still returned, with \code{gem_stand_d = NA} and a warning; neither they
-nor the metadata are cached, so a cached consistent stand is kept. If the cube metadata cannot be refreshed and the cached
-copy is used instead, only year blocks cached together with that stand
-are returned; new data are not downloaded under an unverified stand.
+nor the metadata are cached, so a cached consistent stand is kept. If the
+cube metadata cannot be refreshed and the cached copy is used instead,
+only year blocks cached together with that stand are returned; new data
+are not downloaded under an unverified stand.
 
 Large requests are split automatically to respect the cell limit of the
 API. Each year is cached for the whole of Switzerland and per spatial
 reference; \code{id} only filters the result. Cells the source marks as
-unavailable are \code{NA}. \code{\link[=sourceInfo]{sourceInfo()}} keeps the POST selections and the
+unavailable are \code{NA}. Every year block is checked for completeness
+(one row per municipality, sex and age) before it is cached and when it
+is read from the cache. \code{\link[=sourceInfo]{sourceInfo()}} keeps the POST selections and the
 time of the original download of each year.
 }
 \examples{
 \dontrun{
 pop <- popGemeinde(year = 2021)
 unique(pop$gem_stand_d)               # spatial reference of the cube
-popTotal <- aggregate(ch_n ~ gem_id, data = pop, FUN = sum)
+# na.pass: a missing cell gives an unknown total, not a smaller one
+popTotal <- aggregate(ch_n ~ gem_id, data = pop, FUN = sum,
+                      na.action = na.pass)
 geo <- geoGemeinde(unique(pop$gem_stand_d))
 }
 }
 \seealso{
-\code{\link[=gemeinde]{gemeinde()}}, \code{\link[=geoGemeinde]{geoGemeinde()}}.
+\code{\link[=gemeinde]{gemeinde()}}, \code{\link[=geoGemeinde]{geoGemeinde()}}, \code{\link[=popKanton]{popKanton()}}.
 
 Other swiss.statistics:
 \code{\link[=arealGemeinde]{arealGemeinde()}},
 \code{\link[=noas]{noas()}},
-\code{\link[=popBalance]{popBalance()}}
+\code{\link[=popBalance]{popBalance()}},
+\code{\link[=popKanton]{popKanton()}}
 }
 \concept{demographics}
 \concept{municipality}
