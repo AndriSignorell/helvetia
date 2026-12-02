@@ -2,7 +2,7 @@ Package: helvetia
 Type: Package
 Title: Consistent Access to Swiss Public Statistics, Regional
         Classifications and Spatial Data
-Version: 0.1.5
+Version: 0.1.6
 Authors@R: c(
     person("Andri", "Signorell", email = "andri@signorell.net",
            role = c("aut", "cre"), comment = c(ORCID = "0000-0003-4311-1969")),

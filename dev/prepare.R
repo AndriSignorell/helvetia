@@ -41,7 +41,7 @@ devtools::run_examples()
 
 rstudioapi::restartSession()                        # Ctrl+Shift+F10; needed before install on Windows
 devtools::install(dependencies = FALSE, upgrade = FALSE)
-devtools::install()
+devtools::install(build_vignettes = TRUE)
 
 
 # == 2  checks ==============================================================
