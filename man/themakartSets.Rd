@@ -15,7 +15,7 @@ cached copy exists.}
 }
 \value{
 A data.frame with the columns \code{set_n} (year of the set),
-\code{dam_id} (catalogue id), \code{published_d} and \code{url} (download link).
+\code{dam_id} (catalogue id), \code{published_d} and \code{url_x} (download link).
 }
 \description{
 Lists the yearly sets of generalised geometries for small-scale thematic

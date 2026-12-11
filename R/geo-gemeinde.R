@@ -18,14 +18,14 @@
 #'     `repairedGemId`, `emptyGemId`). The first download is large.}
 #' }
 #' Districts and cantons always come from ThemaKart. Geometries are in LV95
-#' (EPSG:2056); another CRS is only used if `crs` is given.
+#' (EPSG:2056) unless another `crs` is given.
 #'
 #' @param date stand of the boundaries, a `Date` or a string
 #'   `"YYYY-MM-DD"`. The default `NULL` uses the most recent stand.
 #' @param source source of the municipal boundaries, `"themakart"` or
 #'   `"swissboundaries3d"`.
-#' @param crs optional target CRS, an EPSG code or anything accepted by
-#'   [sf::st_crs()]; `NULL` keeps EPSG:2056.
+#' @param crs target CRS, an EPSG code or anything accepted by
+#'   [sf::st_crs()]; default LV95 (EPSG:2056).
 #' @param ... further arguments passed to [geoThemakart()], e.g.
 #'   `area = "vegetation"` or `setYear`.
 #' @inheritParams gemeinde
@@ -52,7 +52,7 @@ NULL
 #' @export
 geoGemeinde <- function(date = NULL,
                         source = c("themakart", "swissboundaries3d"),
-                        crs = NULL, cache = TRUE, refresh = FALSE, ...) {
+                        crs = 2056, cache = TRUE, refresh = FALSE, ...) {
   source <- match.arg(source)
   out <- switch(source,
     themakart = geoThemakart("gemeinde", date = date, cache = cache,
@@ -64,7 +64,7 @@ geoGemeinde <- function(date = NULL,
 
 #' @rdname geo-boundaries
 #' @export
-geoBezirk <- function(date = NULL, crs = NULL, cache = TRUE,
+geoBezirk <- function(date = NULL, crs = 2056, cache = TRUE,
                       refresh = FALSE, ...) {
   .transformKeep(geoThemakart("bezirk", date = date, cache = cache,
                               refresh = refresh, ...), crs)
@@ -73,16 +73,17 @@ geoBezirk <- function(date = NULL, crs = NULL, cache = TRUE,
 
 #' @rdname geo-boundaries
 #' @export
-geoKanton <- function(date = NULL, crs = NULL, cache = TRUE,
+geoKanton <- function(date = NULL, crs = 2056, cache = TRUE,
                       refresh = FALSE, ...) {
   .transformKeep(geoThemakart("kanton", date = date, cache = cache,
                               refresh = refresh, ...), crs)
 }
 
 
-# st_transform without losing the package attributes.
+# st_transform without losing the package attributes; a no-op if x is
+# already in the target CRS.
 .transformKeep <- function(x, crs) {
-  if (is.null(crs)) return(x)
+  if (is.null(crs) || sf::st_crs(x) == sf::st_crs(crs)) return(x)
   keep <- attributes(x)[c("source", "themakart", "repairedGemId",
                           "emptyGemId")]
   x <- sf::st_transform(x, crs)

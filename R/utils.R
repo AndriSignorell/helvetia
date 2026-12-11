@@ -3,6 +3,14 @@
 `%||%` <- function(x, y) if (is.null(x)) y else x
 
 
+# "Nothing" in the flexible argument pattern (design rules 6.3): FALSE or a
+# single NA. NULL is not nothing. Mirrors bedrock::isNone(); helvetia does
+# not depend on bedrock.
+.isNone <- function(x) {
+  isFALSE(x) || (length(x) == 1L && is.atomic(x) && is.na(x))
+}
+
+
 .checkFlag <- function(x, name = deparse(substitute(x))) {
   if (!is.logical(x) || length(x) != 1L || is.na(x))
     stop(sprintf("Argument '%s' must be TRUE or FALSE.", name), call. = FALSE)

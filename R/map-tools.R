@@ -3,12 +3,12 @@
 
 # Name of the id column of a map returned by the geo*() functions.
 .mapKey <- function(map) {
-  pref <- c("gem_id", "bezirk_id", "kanton_id", "region_id", "groups")
+  pref <- c("gem_id", "bezirk_id", "kanton_id", "region_id")
   key <- intersect(pref, names(map))
   if (!length(key)) key <- grep("_id$", names(map), value = TRUE)
   if (!length(key))
     stop(paste("Argument 'map' has no id column (expected gem_id,",
-               "bezirk_id, kanton_id, groups, ...)."), call. = FALSE)
+               "bezirk_id, kanton_id, region_id, ...)."), call. = FALSE)
   key[1L]
 }
 
@@ -59,9 +59,10 @@
 
 
 # Flexible element pattern (design rules 6.3): TRUE draws with defaults,
-# FALSE/NULL/NA draws nothing, a list draws with its settings.
+# FALSE/NA draws nothing, a list draws with its settings. NULL would mean
+# "use the package option"; helvetia has none, so it is not accepted.
 .elementSpec <- function(x, arg, defaults) {
-  if (is.null(x) || identical(x, FALSE) || identical(x, NA)) return(NULL)
+  if (.isNone(x)) return(NULL)
   if (isTRUE(x)) return(defaults)
   if (!is.list(x))
     stop(sprintf("Argument '%s' must be TRUE, FALSE, NA or a list.", arg),
@@ -99,19 +100,19 @@
 #' @param labels `TRUE` to label the units in `id` with their ids, a
 #'   character vector of labels along `id`, or a list holding such a value
 #'   (unnamed or as `text`) and further arguments of [text()] (`cex`, `col`,
-#'   `font`, `adj`, `pos`, `offset`); `FALSE` draws none.
+#'   `font`, `adj`, `pos`, `offset`); `FALSE` or `NA` draw none.
 #' @param vegetation the vegetation area of ThemaKart maps: `TRUE` draws it
-#'   with default colours, `FALSE`, `NULL` or `NA` draw none, a list
+#'   with default colours, `FALSE` or `NA` draw none, a list
 #'   `list(col = , border = , lwd = )` sets its style.
 #' @param add logical; if `TRUE`, the map is added to the current plot.
-#' @param stamp source note of ThemaKart maps: `TRUE` draws it, `FALSE`,
-#'   `NULL` or `NA` suppress it, a list passes arguments to [stampBfs()].
+#' @param stamp source note of ThemaKart maps: `TRUE` draws it, `FALSE` or
+#'   `NA` suppress it, a list passes arguments to [stampBfs()].
 #'   Ignored with `add = TRUE` and for maps of other sources.
 #' @param ... further graphical parameters passed to [plot()] for the
 #'   geometry.
 #'
 #' @return Invisibly, a data.frame with the id and the label coordinates
-#'   `x`, `y` of the units in `id`, for use with [text()].
+#'   `x_n`, `y_n` of the units in `id`, for use with [text()].
 #'
 #' @family swiss.map
 #' @concept map
@@ -183,9 +184,9 @@ plotMap <- function(map, id = NULL,
   }
 
   xy <- .labelPoints(map, key, id[ok])
-  if (!identical(lab$value, FALSE) && !is.null(lab$value)) {
+  if (!.isNone(lab$value) && !is.null(lab$value)) {
     txt <- if (isTRUE(lab$value)) id[ok] else rep_len(lab$value, length(id))[ok]
-    do.call(text, c(list(x = xy$x, y = xy$y, labels = txt), lab$args))
+    do.call(text, c(list(x = xy$x_n, y = xy$y_n, labels = txt), lab$args))
   }
 
   if (!add) {
@@ -193,7 +194,7 @@ plotMap <- function(map, id = NULL,
       stampSpec$year <- stampSpec$year %||% attr(map, "themakart")$setYear
       do.call(stampBfs, stampSpec)
     }
-    if (!(is.null(main) || identical(main, FALSE) || identical(main, NA)))
+    if (!(is.null(main) || .isNone(main) || identical(main, "")))
       title(main = main)
   }
   invisible(xy)
@@ -205,7 +206,7 @@ plotMap <- function(map, id = NULL,
   if (is.null(pts)) pts <- suppressWarnings(sf::st_point_on_surface(map))
   j <- match(id, pts[[key]])
   co <- sf::st_coordinates(sf::st_geometry(pts))[j, 1:2, drop = FALSE]
-  out <- data.frame(id = id, x = co[, 1L], y = co[, 2L])
+  out <- data.frame(id = id, x_n = co[, 1L], y_n = co[, 2L])
   names(out)[1L] <- key
   .resetRownames(out)
 }
@@ -217,10 +218,11 @@ plotMap <- function(map, id = NULL,
 #' and the larger rivers make a thematic map recognisable as Switzerland at
 #' a glance.
 #'
-#' @param lakes lake size categories to draw, 1 (largest) or 2; `NULL` for
+#' @param lakes lake size categories to draw, 1 (largest) or 2. `TRUE`
+#'   (default) draws the largest lakes (category 1), `FALSE` or `NA` none.
+#' @param rivers river size categories to draw, 1 (largest) to 5. `TRUE`
+#'   draws the major rivers (categories 1 and 2), `FALSE` (default) or `NA`
 #'   none.
-#' @param rivers river size categories to draw, 1 (largest) to 5; `NULL`
-#'   for none.
 #' @param col fill colour of the lakes. The default `NULL` uses a lighter,
 #'   opaque variant of `border`.
 #' @param border colour of the rivers and the lake shores.
@@ -240,12 +242,15 @@ plotMap <- function(map, id = NULL,
 #' @examples
 #' \dontrun{
 #' plotMap("kanton")
-#' addGewaesser(lakes = 1, rivers = 1:2)
+#' addGewaesser()                          # largest lakes
+#' addGewaesser(lakes = 1:2, rivers = TRUE) # all lakes, major rivers
 #' }
 #' @export
-addGewaesser <- function(lakes = 1, rivers = 1:5, col = NULL,
+addGewaesser <- function(lakes = TRUE, rivers = FALSE, col = NULL,
                          border = "lightskyblue3", lwd = 1, setYear = NULL,
                          crs = NULL, ...) {
+  lakes  <- .resolveSelection(lakes, "lakes", default = 1L, range = 1:2)
+  rivers <- .resolveSelection(rivers, "rivers", default = 1:2, range = 1:5)
   if (is.null(col)) col <- .lighten(border, 0.4)
   crs <- crs %||% .helvetiaEnv$lastCrs %||% sf::st_crs(2056)
   if (length(rivers))
@@ -255,6 +260,19 @@ addGewaesser <- function(lakes = 1, rivers = 1:5, col = NULL,
     plot(sf::st_geometry(geoGewaesser("see", lakes, setYear, crs = crs)),
          col = col, border = border, lwd = lwd, add = TRUE, ...)
   invisible(NULL)
+}
+
+
+# Selection argument of the flexible pattern (design rules 6.3): TRUE gives
+# the default selection, FALSE/NA none, a vector exactly these categories.
+.resolveSelection <- function(x, arg, default, range) {
+  if (.isNone(x)) return(integer(0))
+  if (isTRUE(x)) return(default)
+  if (!.isWhole(x) || !length(x) || !all(x %in% range))
+    stop(sprintf(paste("Argument '%s' must be TRUE, FALSE, NA or categories",
+                       "out of %s."), arg, paste(range, collapse = ", ")),
+         call. = FALSE)
+  as.integer(x)
 }
 
 
@@ -329,8 +347,8 @@ stampBfs <- function(x = "bottomright", y = NULL, year = NULL, text = NULL,
 #'   explicitly before, e.g. the municipalities split over several premium
 #'   regions (`split_l` in [praemienregion()]).
 #'
-#' @return An `sf` object with one row per group: the column `groups`
-#'   (sorted) and the unioned geometry.
+#' @return An `sf` object with one row per group: the column `region_id`
+#'   (the group, sorted) and the unioned geometry.
 #'
 #' @note Based on code by Juerg Guggenbuehl, adapted to conform to package
 #'   standards.
@@ -376,7 +394,7 @@ combineRegions <- function(map, groups, id = NULL) {
   geom <- sf::st_geometry(map)[keep]
   parts <- split(seq_along(geom), factor(groups[keep], levels = lev))
   u <- do.call(c, lapply(parts, function(i) sf::st_union(geom[i])))
-  sf::st_sf(groups = lev, geometry = sf::st_set_crs(u, sf::st_crs(map)))
+  sf::st_sf(region_id = lev, geometry = sf::st_set_crs(u, sf::st_crs(map)))
 }
 
 
@@ -433,8 +451,8 @@ neighbours <- function(map, id = NULL) {
 #'   boundary or in overlapping units: `"first"` takes the first unit in
 #'   the row order of `map`, `"na"` assigns none, `"error"` stops.
 #'
-#' @return A data.frame with one row per point, in input order: `x`, `y`,
-#'   `n_treffer_n` (number of units containing the point) and the
+#' @return A data.frame with one row per point, in input order: `x_n`,
+#'   `y_n`, `n_treffer_n` (number of units containing the point) and the
 #'   attributes of the assigned unit. Points outside all units and points
 #'   with missing coordinates (e.g. failed [geocode()] matches) get `NA`
 #'   attributes; the latter have `n_treffer_n = NA`.
@@ -483,6 +501,7 @@ locate <- function(x = NULL, y = NULL, map = NULL, nPoints = 512,
            call. = FALSE)
     if (multiple == "na") i[amb] <- NA_integer_
   }
+  names(pts) <- c("x_n", "y_n")
   .resetRownames(cbind(pts, n_treffer_n = n,
                        sf::st_drop_geometry(map)[i, , drop = FALSE]))
 }

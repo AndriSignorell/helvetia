@@ -40,16 +40,16 @@ plotMap(
 \item{labels}{\code{TRUE} to label the units in \code{id} with their ids, a
 character vector of labels along \code{id}, or a list holding such a value
 (unnamed or as \code{text}) and further arguments of \code{\link[=text]{text()}} (\code{cex}, \code{col},
-\code{font}, \code{adj}, \code{pos}, \code{offset}); \code{FALSE} draws none.}
+\code{font}, \code{adj}, \code{pos}, \code{offset}); \code{FALSE} or \code{NA} draw none.}
 
 \item{vegetation}{the vegetation area of ThemaKart maps: \code{TRUE} draws it
-with default colours, \code{FALSE}, \code{NULL} or \code{NA} draw none, a list
+with default colours, \code{FALSE} or \code{NA} draw none, a list
 \code{list(col = , border = , lwd = )} sets its style.}
 
 \item{add}{logical; if \code{TRUE}, the map is added to the current plot.}
 
-\item{stamp}{source note of ThemaKart maps: \code{TRUE} draws it, \code{FALSE},
-\code{NULL} or \code{NA} suppress it, a list passes arguments to \code{\link[=stampBfs]{stampBfs()}}.
+\item{stamp}{source note of ThemaKart maps: \code{TRUE} draws it, \code{FALSE} or
+\code{NA} suppress it, a list passes arguments to \code{\link[=stampBfs]{stampBfs()}}.
 Ignored with \code{add = TRUE} and for maps of other sources.}
 
 \item{...}{further graphical parameters passed to \code{\link[=plot]{plot()}} for the
@@ -57,7 +57,7 @@ geometry.}
 }
 \value{
 Invisibly, a data.frame with the id and the label coordinates
-\code{x}, \code{y} of the units in \code{id}, for use with \code{\link[=text]{text()}}.
+\code{x_n}, \code{y_n} of the units in \code{id}, for use with \code{\link[=text]{text()}}.
 }
 \description{
 Draws spatial units (municipalities, districts, cantons, regions) and

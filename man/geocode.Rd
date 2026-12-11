@@ -14,7 +14,7 @@ without a match dropped).}
 }
 \value{
 One row per address with \code{adresse_x} (query), \code{treffer_x}
-(matched address), \code{n_treffer_n} (number of hits), \code{x}, \code{y} (LV95),
+(matched address), \code{n_treffer_n} (number of hits), \code{x_n}, \code{y_n} (LV95),
 \code{lat_n} and \code{lon_n}.
 }
 \description{
@@ -24,8 +24,8 @@ dwelling register). Use it to place customers, patients or sites on a map
 and, with \code{\link[=locate]{locate()}}, to assign them to municipalities.
 }
 \details{
-Coordinates are returned in LV95 (EPSG:2056) with \code{x} as easting and \code{y}
-as northing, matching the maps of this package, and as WGS84 latitude and
+Coordinates are returned in LV95 (EPSG:2056) with \code{x_n} as easting and
+\code{y_n} as northing, matching the maps of this package, and as WGS84 latitude and
 longitude. Only the best match per address is kept; \code{n_treffer_n} tells
 whether the address was ambiguous. Addresses without a match give a row
 of \code{NA}.
@@ -33,7 +33,7 @@ of \code{NA}.
 \examples{
 \dontrun{
 adr <- geocode(c("Bundesplatz 3 Bern", "Quaderaweg 3 Trimmis"))
-locate(adr$x, adr$y)
+locate(adr$x_n, adr$y_n)
 }
 }
 \seealso{

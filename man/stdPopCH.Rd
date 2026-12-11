@@ -22,7 +22,7 @@ age, otherwise by age only.}
 
 \item{breaks}{optional lower bounds of age classes (whole numbers,
 starting at 0), or the name of a standard of \code{\link[=stdPop]{stdPop()}} whose classes
-are to be used, e.g. \code{"ESP2013"}; \code{NULL} keeps the single years of
+are to be used, e.g. \code{"esp-2013"}; \code{NULL} keeps the single years of
 age.}
 
 \item{population}{population type, \code{"permanent"} (ständige
@@ -36,8 +36,9 @@ local cache (see \code{\link[=cacheList]{cacheList()}}).}
 cached copy exists.}
 }
 \value{
-A data.frame with the columns \code{standard_c} (\code{"CH"} followed by
-the year), \code{jahr_n}, \code{sex_c} (only with \code{sex = TRUE}), \code{age_from_n},
+A data.frame with the columns \code{standard_c} (\code{"ch-"} followed by
+the year, e.g. \code{"ch-2024"}), \code{jahr_n}, \code{sex_c} (only with
+\code{sex = TRUE}), \code{age_from_n},
 \code{age_to_n} (\code{NA} for the open top class), \code{age_open_l}, \code{ch_n}
 (persons), \code{weight_n} (scaled to 100 000) and \code{prop_n} (share, summing
 to 1). The key is \code{standard_c} + \code{sex_c} + \code{age_from_n}. The columns
@@ -64,7 +65,7 @@ is an error.
 \examples{
 \dontrun{
 ch <- stdPopCH(2024)
-ch5 <- stdPopCH(2024, breaks = "ESP2013")   # classes of the ESP 2013
+ch5 <- stdPopCH(2024, breaks = "esp-2013")   # classes of the ESP 2013
 
 # Swiss population compared with the ESP 2013
 cmp <- merge(ch5[, c("age_from_n", "prop_n")],
@@ -88,5 +89,5 @@ Other swiss.statistics:
 \code{\link[=stdPop]{stdPop()}}
 }
 \concept{population}
-\concept{standardisation}
+\concept{standardization}
 \concept{swiss.statistics}

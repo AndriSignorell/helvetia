@@ -5,8 +5,8 @@
 #' dwelling register). Use it to place customers, patients or sites on a map
 #' and, with [locate()], to assign them to municipalities.
 #'
-#' Coordinates are returned in LV95 (EPSG:2056) with `x` as easting and `y`
-#' as northing, matching the maps of this package, and as WGS84 latitude and
+#' Coordinates are returned in LV95 (EPSG:2056) with `x_n` as easting and
+#' `y_n` as northing, matching the maps of this package, and as WGS84 latitude and
 #' longitude. Only the best match per address is kept; `n_treffer_n` tells
 #' whether the address was ambiguous. Addresses without a match give a row
 #' of `NA`.
@@ -16,7 +16,7 @@
 #'   without a match dropped).
 #'
 #' @return One row per address with `adresse_x` (query), `treffer_x`
-#'   (matched address), `n_treffer_n` (number of hits), `x`, `y` (LV95),
+#'   (matched address), `n_treffer_n` (number of hits), `x_n`, `y_n` (LV95),
 #'   `lat_n` and `lon_n`.
 #'
 #' @family swiss.spatial
@@ -26,7 +26,7 @@
 #' @examples
 #' \dontrun{
 #' adr <- geocode(c("Bundesplatz 3 Bern", "Quaderaweg 3 Trimmis"))
-#' locate(adr$x, adr$y)
+#' locate(adr$x_n, adr$y_n)
 #' }
 #' @export
 geocode <- function(x, output = c("data.frame", "sf")) {
@@ -44,7 +44,7 @@ geocode <- function(x, output = c("data.frame", "sf")) {
     .sourceMeta("swisstopo / geo.admin.ch SearchServer (origin address)", url))
   if (output == "sf") {
     meta <- sourceInfo(out)
-    out <- sf::st_as_sf(out[!is.na(out$x), ], coords = c("x", "y"),
+    out <- sf::st_as_sf(out[!is.na(out$x_n), ], coords = c("x_n", "y_n"),
                         crs = 2056, remove = FALSE)
     out <- .attachSourceMetadata(out, meta)
   }
@@ -55,7 +55,7 @@ geocode <- function(x, output = c("data.frame", "sf")) {
 .parseGeocode <- function(js, address) {
   res <- js$results %||% list()
   out <- data.frame(adresse_x = address, treffer_x = NA_character_,
-                    n_treffer_n = length(res), x = NA_real_, y = NA_real_,
+                    n_treffer_n = length(res), x_n = NA_real_, y_n = NA_real_,
                     lat_n = NA_real_, lon_n = NA_real_,
                     stringsAsFactors = FALSE)
   if (!length(res)) return(out)
@@ -65,8 +65,8 @@ geocode <- function(x, output = c("data.frame", "sf")) {
   # Assign by magnitude so that a change of convention cannot swap them.
   e <- c(num(a$y), num(a$x))
   out$treffer_x <- gsub("<[^>]+>", "", a$label %||% a$detail %||% NA)
-  out$x <- max(e)
-  out$y <- min(e)
+  out$x_n <- max(e)
+  out$y_n <- min(e)
   out$lat_n <- num(a$lat)
   out$lon_n <- num(a$lon)
   out

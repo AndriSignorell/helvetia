@@ -70,7 +70,6 @@
 #' @family swiss.statistics
 #' @concept population
 #' @concept demographics
-#' @concept mortality
 #' @seealso [popGemeinde()] for the population by municipality.
 #' @examples
 #' \dontrun{

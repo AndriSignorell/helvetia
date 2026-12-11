@@ -2,7 +2,7 @@ Package: helvetia
 Type: Package
 Title: Consistent Access to Swiss Public Statistics, Regional
         Classifications and Spatial Data
-Version: 0.1.8
+Version: 0.1.9
 Authors@R: c(
     person("Andri", "Signorell", email = "andri@signorell.net",
            role = c("aut", "cre"), comment = c(ORCID = "0000-0003-4311-1969")),
@@ -38,7 +38,7 @@ Language: en-GB
 Roxygen: list(markdown = TRUE)
 NeedsCompilation: no
 Config/roxygen2/version: 8.1.1
-Packaged: 2026-11-27 14:52:22 UTC; root
+Packaged: 2026-12-11 10:56:09 UTC; root
 Author: Andri Signorell [aut, cre] (<https://orcid.org/0000-0003-4311-1969>),
   Juerg Guggenbuehl [ctb] (map union functions, from bfsMaps)
 Maintainer: Andri Signorell <andri@signorell.net>

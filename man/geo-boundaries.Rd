@@ -10,15 +10,15 @@
 geoGemeinde(
   date = NULL,
   source = c("themakart", "swissboundaries3d"),
-  crs = NULL,
+  crs = 2056,
   cache = TRUE,
   refresh = FALSE,
   ...
 )
 
-geoBezirk(date = NULL, crs = NULL, cache = TRUE, refresh = FALSE, ...)
+geoBezirk(date = NULL, crs = 2056, cache = TRUE, refresh = FALSE, ...)
 
-geoKanton(date = NULL, crs = NULL, cache = TRUE, refresh = FALSE, ...)
+geoKanton(date = NULL, crs = 2056, cache = TRUE, refresh = FALSE, ...)
 }
 \arguments{
 \item{date}{stand of the boundaries, a \code{Date} or a string
@@ -27,8 +27,8 @@ geoKanton(date = NULL, crs = NULL, cache = TRUE, refresh = FALSE, ...)
 \item{source}{source of the municipal boundaries, \code{"themakart"} or
 \code{"swissboundaries3d"}.}
 
-\item{crs}{optional target CRS, an EPSG code or anything accepted by
-\code{\link[sf:st_crs]{sf::st_crs()}}; \code{NULL} keeps EPSG:2056.}
+\item{crs}{target CRS, an EPSG code or anything accepted by
+\code{\link[sf:st_crs]{sf::st_crs()}}; default LV95 (EPSG:2056).}
 
 \item{cache}{logical; if \code{TRUE}, results are read from and written to the
 local cache (see \code{\link[=cacheList]{cacheList()}}).}
@@ -64,7 +64,7 @@ repaired with \code{\link[sf:st_make_valid]{sf::st_make_valid()}} and reported (
 \code{repairedGemId}, \code{emptyGemId}). The first download is large.}
 }
 Districts and cantons always come from ThemaKart. Geometries are in LV95
-(EPSG:2056); another CRS is only used if \code{crs} is given.
+(EPSG:2056) unless another \code{crs} is given.
 }
 \examples{
 \dontrun{

@@ -33,24 +33,24 @@ test_that("Arealstatistik: municipality filter, status, complete grid", {
   expect_identical(x$value_status_c[x$noas_c == "101"], "suppressed")
   expect_identical(x$value_status_c[x$noas_c == "102"], "missing")
   y <- a[a$gem_id == 1, ]
-  expect_identical(y$area_ha[y$noas_c == "101"], 0)      # true zero
+  expect_identical(y$area_ha_n[y$noas_c == "101"], 0)      # true zero
   expect_identical(y$value_status_c[y$noas_c == "101"], "observed")
   expect_identical(unique(a$flight_year_x[a$gem_id == 1]), "2014")
 })
 
 test_that("class sums are checked against the main domains", {
-  res <- data.frame(gem_id = c(1, 1), area_ha = c(40, 50))
-  dom <- data.frame(gem_id = 1, area_ha = 100)
+  res <- data.frame(gem_id = c(1, 1), area_ha_n = c(40, 50))
+  dom <- data.frame(gem_id = 1, area_ha_n = 100)
   expect_warning(sc <- helvetia:::.checkAreaSums(res, dom, 0.5), "differ")
   expect_identical(sc$check_c, "difference")
-  dom$area_ha <- 90
+  dom$area_ha_n <- 90
   expect_silent(sc <- helvetia:::.checkAreaSums(res, dom, 0.5))
   expect_identical(sc$check_c, "ok")
 })
 
 test_that("incomplete or missing sums are not checkable, not 'ok'", {
-  res <- data.frame(gem_id = c(1, 1, 2, 2), area_ha = c(NA, NA, 40, NA))
-  dom <- data.frame(gem_id = c(1, 2), area_ha = c(NA, 90))
+  res <- data.frame(gem_id = c(1, 1, 2, 2), area_ha_n = c(NA, NA, 40, NA))
+  dom <- data.frame(gem_id = c(1, 2), area_ha_n = c(NA, 90))
   expect_warning(sc <- helvetia:::.checkAreaSums(res, dom, 0.5),
                  "could not be checked")
   expect_identical(sc$check_c, c("not-checkable", "not-checkable"))

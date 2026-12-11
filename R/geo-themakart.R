@@ -25,7 +25,7 @@
 #' @inheritParams gemeinde
 #'
 #' @return A data.frame with the columns `set_n` (year of the set),
-#'   `dam_id` (catalogue id), `published_d` and `url` (download link).
+#'   `dam_id` (catalogue id), `published_d` and `url_x` (download link).
 #'
 #' @family swiss.geometry
 #' @concept map
@@ -67,7 +67,7 @@ themakartSets <- function(cache = TRUE, refresh = FALSE) {
     data.frame(set_n = as.integer(m[2L]),
                dam_id = as.integer(a$ids$damId),
                published_d = as.Date(substr(a$bfs$embargo %||% NA, 1L, 10L)),
-               url = master[[1L]]$href, stringsAsFactors = FALSE)
+               url_x = master[[1L]]$href, stringsAsFactors = FALSE)
   })
   out <- do.call(rbind, rows)
   if (is.null(out) || !nrow(out))
@@ -175,7 +175,7 @@ themakartSets <- function(cache = TRUE, refresh = FALSE) {
     new <- file.path(dir, "set.zip.new")
     on.exit(unlink(new), add = TRUE)
     dl <- tryCatch({
-      d <- .downloadChecked(set$url, new)
+      d <- .downloadChecked(set$url_x, new)
       if (!length(.zipEntries(new)))
         stop("the downloaded file is not a readable zip archive")
       d
@@ -200,7 +200,7 @@ themakartSets <- function(cache = TRUE, refresh = FALSE) {
   if (local)
     return(list(set_n = as.integer(setYear %||%
                   getOption("helvetia.themakartSet", NA_integer_)),
-                url = getOption("helvetia.themakartDir")))
+                url_x = getOption("helvetia.themakartDir")))
   sets <- themakartSets(cache = cache, refresh = refresh)
   if (is.null(setYear)) return(as.list(sets[nrow(sets), ]))
   i <- match(as.integer(setYear), sets$set_n)
@@ -249,8 +249,9 @@ themakartSets <- function(cache = TRUE, refresh = FALSE) {
 #' @param output `"polygon"` for the areas or `"point"` for the official
 #'   label points of the units.
 #' @param setYear year of the ThemaKart set; see Details.
-#' @param crs target CRS. The default harmonises all layers to LV95
-#'   (EPSG:2056), since not all layers of a set share one CRS.
+#' @param crs target CRS, an EPSG code or anything accepted by
+#'   [sf::st_crs()]. The default LV95 (EPSG:2056) harmonises all layers,
+#'   since not all layers of a set share one CRS.
 #' @inheritParams gemeinde
 #'
 #' @return An `sf` object with `stand_d`, an id and a name column
@@ -308,7 +309,7 @@ geoThemakart <- function(unit = "gemeinde", date = NULL,
                                  area = area, output = output)
   .attachSourceMetadata(out, .sourceMeta(
     sprintf("BFS Kartengeometrien ThemaKart, Set %s", src$set$set_n),
-    c(src$set$url, lyr$path),
+    c(src$set$url_x, lyr$path),
     retrievedAt = src$download$retrievedAt %||% Sys.time(),
     checksum = src$download$md5 %||% NA_character_,
     version = paste0(lyr$code, format(lyr$date, "%Y%m%d"), lyr$variant)))
@@ -468,5 +469,5 @@ geoGewaesser <- function(type = c("see", "fluss"), category = NULL,
   out <- do.call(rbind, parts)
   .attachSourceMetadata(out, .sourceMeta(
     sprintf("BFS Kartengeometrien ThemaKart, Set %s", src$set$set_n),
-    c(src$set$url, idx$path)))
+    c(src$set$url_x, idx$path)))
 }

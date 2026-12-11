@@ -34,7 +34,7 @@ cached copy exists.}
 }
 \value{
 A data.frame in long format with the columns \code{period_x},
-\code{gem_stand_d}, \code{gem_id}, \code{noas_c}, \code{noas_n}, \code{noas_x}, \code{area_ha},
+\code{gem_stand_d}, \code{gem_id}, \code{noas_c}, \code{noas_n}, \code{noas_x}, \code{area_ha_n},
 \code{value_status_c}, \code{obs_status_c} and \code{flight_year_x}. The key is
 \code{period_x} + \code{gem_stand_d} + \code{gem_id} + \code{noas_c}.
 }
@@ -65,7 +65,7 @@ checkable if all its values are present: municipalities with a missing
 or suppressed class or domain are reported as not checkable instead of
 being compared on incomplete sums. The outcome per municipality is kept
 in the attribute \code{"sumCheck"} (columns \code{gem_id}, \code{check_c} with
-\code{"ok"}, \code{"difference"}, \code{"not-checkable"}, and \code{diff_ha}).
+\code{"ok"}, \code{"difference"}, \code{"not-checkable"}, and \code{diff_ha_n}).
 
 Results are cached per period, level and region codelist (i.e.
 municipality stand) of the source, so a new municipality stand of the

@@ -1,13 +1,13 @@
 test_that("shipped standard populations have the published totals", {
-  s <- stdPop(c("ESP2013", "ESP1976", "WHO2000", "Segi1960"))
+  s <- stdPop(c("esp-2013", "esp-1976", "who-2000", "segi-1960"))
   expect_named(s, c("standard_c", "age_from_n", "age_to_n", "age_open_l",
                     "weight_n", "prop_n"))
   tot <- tapply(s$weight_n, s$standard_c, sum)
-  expect_equal(as.vector(tot[c("ESP2013", "ESP1976", "Segi1960", "WHO2000")]),
+  expect_equal(as.vector(tot[c("esp-2013", "esp-1976", "segi-1960", "who-2000")]),
                c(1e5, 1e5, 1e5, 100035))
   expect_equal(as.vector(tapply(s$prop_n, s$standard_c, sum)), rep(1, 4))
-  expect_identical(as.vector(table(s$standard_c)[c("ESP2013", "ESP1976",
-                                                   "WHO2000", "Segi1960")]),
+  expect_identical(as.vector(table(s$standard_c)[c("esp-2013", "esp-1976",
+                                                   "who-2000", "segi-1960")]),
                    c(21L, 19L, 21L, 18L))
   # one open class per standard, at the top
   expect_identical(sum(s$age_open_l), 4L)
@@ -19,28 +19,28 @@ test_that("shipped standard populations have the published totals", {
   expect_identical(esp$weight_n[esp$age_from_n %in% c(0, 1, 90, 95)],
                    c(1000, 4000, 800, 200))
   expect_s3_class(sourceInfo(esp), "SourceInfo")
-  expect_identical(sourceInfo(esp)$version, "ESP2013")
+  expect_identical(sourceInfo(esp)$version, "esp-2013")
 })
 
 test_that("breaks merge classes, never split them", {
-  e <- stdPop("ESP2013", breaks = "ESP1976")
+  e <- stdPop("esp-2013", breaks = "esp-1976")
   expect_identical(e$age_from_n, c(0L, 1L, seq(5L, 85L, 5L)))
   expect_identical(e$weight_n[nrow(e)], 2500)
   expect_true(is.na(e$age_to_n[nrow(e)]) && e$age_open_l[nrow(e)])
   expect_identical(e$age_to_n[1:2], c(0L, 4L))
   expect_equal(sum(e$weight_n), 1e5)
 
-  e <- stdPop("ESP2013", breaks = c(0, 15, 65))
+  e <- stdPop("esp-2013", breaks = c(0, 15, 65))
   expect_identical(e$weight_n, c(16000, 64500, 19500))
   expect_identical(e$age_to_n, c(14L, 64L, NA))
 
-  expect_error(stdPop("Segi1960", breaks = "ESP2013"),
+  expect_error(stdPop("segi-1960", breaks = "esp-2013"),
                "1, 90, 95 are not lower class bounds")
-  expect_error(stdPop("Segi1960", breaks = c(0, 3)), "3 is not a lower")
+  expect_error(stdPop("segi-1960", breaks = c(0, 3)), "3 is not a lower")
   expect_error(stdPop(breaks = c(5, 10)), "start at 0")
   expect_error(stdPop(breaks = c(0, 10, 10)), "increase strictly")
   expect_error(stdPop(breaks = "foo"), "one of")
-  expect_error(stdPop("ESP2020"))
+  expect_error(stdPop("esp-2020"))
 })
 
 local_popkanton_mock <- function(pop, env = parent.frame()) {
@@ -67,7 +67,7 @@ test_that("stdPopCH sums the cantons and scales to 100 000", {
   expect_named(ch, c("standard_c", "jahr_n", "age_from_n", "age_to_n",
                      "age_open_l", "ch_n", "weight_n", "prop_n"))
   expect_identical(nrow(ch), 101L)
-  expect_identical(unique(ch$standard_c), "CH2024")
+  expect_identical(unique(ch$standard_c), "ch-2024")
   expect_identical(ch$ch_n[1], 100L + 120L + 150L + 170L)
   expect_equal(sum(ch$weight_n), 1e5)
   expect_equal(sum(ch$prop_n), 1)
@@ -81,7 +81,7 @@ test_that("stdPopCH sums the cantons and scales to 100 000", {
   expect_equal(sum(s$prop_n), 1)                       # joint distribution
   expect_equal(sum(s$prop_n[s$sex_c == "m"]), 250 / 540)
 
-  e <- stdPopCH(2024, breaks = "ESP2013")
+  e <- stdPopCH(2024, breaks = "esp-2013")
   expect_identical(e$age_from_n, stdPop()$age_from_n)
   expect_identical(e$ch_n[e$age_from_n == 95], 6L * 540L)   # 95..100+
   expect_equal(sum(e$ch_n), sum(ch$ch_n))
@@ -100,7 +100,7 @@ test_that("stdPopCH rejects missing cells and bad arguments", {
 
 test_that("stdPopCH works live", {
   skip_if_not_live()
-  ch <- stdPopCH(2023, breaks = "ESP2013")
+  ch <- stdPopCH(2023, breaks = "esp-2013")
   expect_identical(ch$age_from_n, stdPop()$age_from_n)
   expect_gt(sum(ch$ch_n), 8e6)
 })

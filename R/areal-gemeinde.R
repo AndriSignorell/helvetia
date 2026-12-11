@@ -25,7 +25,7 @@
 #' or suppressed class or domain are reported as not checkable instead of
 #' being compared on incomplete sums. The outcome per municipality is kept
 #' in the attribute `"sumCheck"` (columns `gem_id`, `check_c` with
-#' `"ok"`, `"difference"`, `"not-checkable"`, and `diff_ha`).
+#' `"ok"`, `"difference"`, `"not-checkable"`, and `diff_ha_n`).
 #'
 #' Results are cached per period, level and region codelist (i.e.
 #' municipality stand) of the source, so a new municipality stand of the
@@ -42,7 +42,7 @@
 #' @inheritParams gemeinde
 #'
 #' @return A data.frame in long format with the columns `period_x`,
-#'   `gem_stand_d`, `gem_id`, `noas_c`, `noas_n`, `noas_x`, `area_ha`,
+#'   `gem_stand_d`, `gem_id`, `noas_c`, `noas_n`, `noas_x`, `area_ha_n`,
 #'   `value_status_c`, `obs_status_c` and `flight_year_x`. The key is
 #'   `period_x` + `gem_stand_d` + `gem_id` + `noas_c`.
 #'
@@ -208,7 +208,7 @@ arealGemeinde <- function(period = NULL, nClasses = 17, checkSums = TRUE,
     noas_c         = grid$noas_c,
     noas_n         = nom$noas_n[match(grid$noas_c, nom$noas_c)],
     noas_x         = nom$noas_x_de[match(grid$noas_c, nom$noas_c)],
-    area_ha        = val,
+    area_ha_n      = val,
     value_status_c = vstat,
     obs_status_c   = status,
     flight_year_x  = fj,
@@ -220,14 +220,14 @@ arealGemeinde <- function(period = NULL, nClasses = 17, checkSums = TRUE,
 .checkAreaSums <- function(res, dom, threshold) {
   ids <- sort(unique(c(res$gem_id, dom$gem_id)))
   sumOf <- function(d) {
-    v <- tapply(d$area_ha, factor(d$gem_id, levels = ids), sum)  # NA if any NA
+    v <- tapply(d$area_ha_n, factor(d$gem_id, levels = ids), sum)  # NA if any NA
     v[is.na(v)] <- NA_real_
     v
   }
   d <- abs(as.numeric(sumOf(res)) - as.numeric(sumOf(dom)))
   check <- ifelse(is.na(d), "not-checkable",
                   ifelse(d > threshold, "difference", "ok"))
-  out <- data.frame(gem_id = ids, check_c = check, diff_ha = d)
+  out <- data.frame(gem_id = ids, check_c = check, diff_ha_n = d)
   bad <- ids[check == "difference"]
   if (length(bad))
     warning(sprintf(paste("Class sums differ from the main-domain total by",

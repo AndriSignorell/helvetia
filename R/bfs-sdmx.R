@@ -33,7 +33,7 @@
     stop(sprintf("SDMX codelist '%s' not found in response", id),
          call. = FALSE)
   codes <- xml2::xml_find_all(lists[[1L]], paste0("./", .el("Code")))
-  name_in <- function(node, lang) {
+  nameIn <- function(node, lang) {
     n <- xml2::xml_find_first(
       node, paste0("./", .el("Name", sprintf("@xml:lang='%s'", lang))))
     if (inherits(n, "xml_missing")) NA_character_ else xml2::xml_text(n)
@@ -46,7 +46,7 @@
   out <- data.frame(code = xml2::xml_attr(codes, "id"), parent = parent,
                     stringsAsFactors = FALSE)
   for (l in c("de", "fr", "it", "en"))
-    out[[paste0("name_", l)]] <- vapply(codes, name_in, "", lang = l)
+    out[[paste0("name_", l)]] <- vapply(codes, nameIn, "", lang = l)
   out
 }
 

@@ -12,20 +12,20 @@
 #'
 #' The standards (`standard`):
 #' \describe{
-#'   \item{`"ESP2013"`}{Revised European Standard Population (Eurostat 2013),
+#'   \item{`"esp-2013"`}{Revised European Standard Population (Eurostat 2013),
 #'     based on the projected populations 2011--2030 of the EU-27 and EFTA
 #'     countries, Switzerland included. 21 classes `0`, `1-4`, `5-9`, ...,
 #'     `90-94`, `95+`, total 100 000. The standard of Eurostat since 2013.}
-#'   \item{`"ESP1976"`}{The former European Standard Population
+#'   \item{`"esp-1976"`}{The former European Standard Population
 #'     (Waterhouse et al. 1976, derived from the Scandinavian population of
 #'     1960). 19 classes `0`, `1-4`, `5-9`, ..., `80-84`, `85+`, total
 #'     100 000. Only for comparisons with published rates that use it.}
-#'   \item{`"WHO2000"`}{WHO World Standard Population 2000--2025 (Ahmad et
+#'   \item{`"who-2000"`}{WHO World Standard Population 2000--2025 (Ahmad et
 #'     al. 2001). 21 classes `0-4`, ..., `95-99`, `100+`. The weights are
 #'     the published percentages times 1000; they add up to 100 035, not
 #'     100 000, because of the rounding in the source. `prop_n` is
 #'     normalised.}
-#'   \item{`"Segi1960"`}{World standard of Segi (1960) in the version of
+#'   \item{`"segi-1960"`}{World standard of Segi (1960) in the version of
 #'     Doll et al. (1966). 18 classes `0-4`, ..., `80-84`, `85+`, total
 #'     100 000. Still used in cancer registration.}
 #' }
@@ -35,13 +35,14 @@
 #' gives the lower bounds of the new classes, starting at 0; every bound
 #' must be a lower bound of the standard, so classes are only merged, never
 #' split. The last new class is open. A standard name as `breaks` uses the
-#' classes of that standard, e.g. `breaks = "ESP1976"` turns the ESP 2013
+#' classes of that standard, e.g. `breaks = "esp-1976"` turns the ESP 2013
 #' into the classes `0`, `1-4`, ..., `85+`. To assign single ages of the
 #' own data to the classes, use `findInterval(age, unique(x$age_from_n))`
 #' or match on `age_from_n` after flooring.
 #'
 #' @param standard one or more standard populations, see Details; default
-#'   `"ESP2013"`.
+#'   `"esp-2013"`. The codes are kebab-case like all codes the package
+#'   defines (`"esp-2013"`, `"esp-1976"`, `"who-2000"`, `"segi-1960"`).
 #' @param breaks optional lower bounds of coarser age classes (whole
 #'   numbers, starting at 0), or the name of a standard whose classes are to
 #'   be used; `NULL` keeps the classes of the standard.
@@ -73,7 +74,7 @@
 #'
 #' @family swiss.statistics
 #' @concept population
-#' @concept standardisation
+#' @concept standardization
 #' @seealso [stdPopCH()] for the Swiss population of a year as standard,
 #'   [popKanton()], [popBalance()].
 #' @examples
@@ -82,10 +83,10 @@
 #' sum(esp$weight_n)
 #'
 #' # top class 85+ as in many older tables
-#' stdPop("ESP2013", breaks = "ESP1976")
+#' stdPop("esp-2013", breaks = "esp-1976")
 #'
 #' # all four standards, top class 85+
-#' std <- stdPop(c("ESP2013", "ESP1976", "WHO2000", "Segi1960"),
+#' std <- stdPop(c("esp-2013", "esp-1976", "who-2000", "segi-1960"),
 #'               breaks = c(0, seq(5, 85, 5)))
 #' xtabs(prop_n ~ age_from_n + standard_c, std)
 #'
@@ -101,7 +102,7 @@
 #' 1e5 * sum(w$rate * w$prop_n)      # deaths per 100 000, ESP 2013
 #' }
 #' @export
-stdPop <- function(standard = "ESP2013", breaks = NULL) {
+stdPop <- function(standard = "esp-2013", breaks = NULL) {
   standard <- match.arg(standard, names(.stdPopSources), several.ok = TRUE)
   tab <- .stdPopTable()
 
@@ -124,8 +125,8 @@ stdPop <- function(standard = "ESP2013", breaks = NULL) {
     retrievedAt = as.POSIXct("2026-12-09", tz = "UTC"),
     version = standard,
     notes = c("standard populations are not sex-specific",
-              if ("WHO2000" %in% standard)
-                "WHO2000: published weights add up to 100 035 (rounding)",
+              if ("who-2000" %in% standard)
+                "who-2000: published weights add up to 100 035 (rounding)",
               if (!is.null(breaks))
                 "age classes collapsed with 'breaks'")))
 }
@@ -155,12 +156,13 @@ stdPop <- function(standard = "ESP2013", breaks = NULL) {
 #'   age, otherwise by age only.
 #' @param breaks optional lower bounds of age classes (whole numbers,
 #'   starting at 0), or the name of a standard of [stdPop()] whose classes
-#'   are to be used, e.g. `"ESP2013"`; `NULL` keeps the single years of
+#'   are to be used, e.g. `"esp-2013"`; `NULL` keeps the single years of
 #'   age.
 #' @inheritParams popKanton
 #'
-#' @return A data.frame with the columns `standard_c` (`"CH"` followed by
-#'   the year), `jahr_n`, `sex_c` (only with `sex = TRUE`), `age_from_n`,
+#' @return A data.frame with the columns `standard_c` (`"ch-"` followed by
+#'   the year, e.g. `"ch-2024"`), `jahr_n`, `sex_c` (only with
+#'   `sex = TRUE`), `age_from_n`,
 #'   `age_to_n` (`NA` for the open top class), `age_open_l`, `ch_n`
 #'   (persons), `weight_n` (scaled to 100 000) and `prop_n` (share, summing
 #'   to 1). The key is `standard_c` + `sex_c` + `age_from_n`. The columns
@@ -168,13 +170,13 @@ stdPop <- function(standard = "ESP2013", breaks = NULL) {
 #'
 #' @family swiss.statistics
 #' @concept population
-#' @concept standardisation
+#' @concept standardization
 #' @seealso [stdPop()] for the European and world standards,
 #'   [popKanton()].
 #' @examples
 #' \dontrun{
 #' ch <- stdPopCH(2024)
-#' ch5 <- stdPopCH(2024, breaks = "ESP2013")   # classes of the ESP 2013
+#' ch5 <- stdPopCH(2024, breaks = "esp-2013")   # classes of the ESP 2013
 #'
 #' # Swiss population compared with the ESP 2013
 #' cmp <- merge(ch5[, c("age_from_n", "prop_n")],
@@ -204,7 +206,7 @@ stdPopCH <- function(year = NULL, sex = FALSE, breaks = NULL,
   names(ch)[names(ch) == "age_n"] <- "age_from_n"
   ch$age_to_n <- ifelse(ch$age_open_l, NA_integer_, ch$age_from_n)
   ch$age_open_l <- NULL
-  ch$standard_c <- paste0("CH", ch$jahr_n)
+  ch$standard_c <- paste0("ch-", ch$jahr_n)
 
   grp <- c("standard_c", if (sex) "sex_c")
   if (!is.null(breaks)) {
@@ -237,16 +239,16 @@ stdPopCH <- function(year = NULL, sex = FALSE, breaks = NULL,
 
 # Sources of the shipped standard populations.
 .stdPopSources <- list(
-  ESP2013 = list(
+  "esp-2013" = list(
     source = "European Standard Population 2013 (Eurostat, KS-RA-13-028)",
     url = "https://ec.europa.eu/eurostat/web/products-manuals-and-guidelines/-/KS-RA-13-028"),
-  ESP1976 = list(
+  "esp-1976" = list(
     source = "European Standard Population 1976 (Waterhouse et al. 1976)",
     url = "https://seer.cancer.gov/stdpopulations/stdpop.19ages.html"),
-  WHO2000 = list(
+  "who-2000" = list(
     source = "WHO World Standard Population 2000-2025 (Ahmad et al. 2001)",
     url = "https://cdn.who.int/media/docs/default-source/gho-documents/global-health-estimates/gpe_discussion_paper_series_paper31_2001_age_standardization_rates.pdf"),
-  Segi1960 = list(
+  "segi-1960" = list(
     source = "World Standard Population (Segi 1960, Doll et al. 1966)",
     url = "https://seer.cancer.gov/stdpopulations/stdpop.19ages.html")
 )

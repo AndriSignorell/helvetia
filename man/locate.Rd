@@ -26,8 +26,8 @@ boundary or in overlapping units: \code{"first"} takes the first unit in
 the row order of \code{map}, \code{"na"} assigns none, \code{"error"} stops.}
 }
 \value{
-A data.frame with one row per point, in input order: \code{x}, \code{y},
-\code{n_treffer_n} (number of units containing the point) and the
+A data.frame with one row per point, in input order: \code{x_n},
+\code{y_n}, \code{n_treffer_n} (number of units containing the point) and the
 attributes of the assigned unit. Points outside all units and points
 with missing coordinates (e.g. failed \code{\link[=geocode]{geocode()}} matches) get \code{NA}
 attributes; the latter have \code{n_treffer_n = NA}.

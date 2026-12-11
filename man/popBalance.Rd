@@ -116,6 +116,5 @@ Other swiss.statistics:
 \code{\link[=stdPopCH]{stdPopCH()}}
 }
 \concept{demographics}
-\concept{mortality}
 \concept{population}
 \concept{swiss.statistics}

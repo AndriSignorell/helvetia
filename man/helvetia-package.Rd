@@ -22,10 +22,13 @@ to one historicisable data model. The functions fall into six groups:
 
 \strong{Statistics} -- values per municipality or for Switzerland:\tabular{lll}{
    Function \tab Purpose \tab Key \cr
-   \code{\link[=popGemeinde]{popGemeinde()}} \tab population by sex and age (STATPOP) \tab \code{jahr_n} + \code{gem_stand_d} + \code{gem_id} + \code{sex_c} + \code{age_n} \cr
+   \code{\link[=popGemeinde]{popGemeinde()}} \tab population by municipality, sex and age (STATPOP) \tab \code{jahr_n} + \code{gem_stand_d} + \code{gem_id} + \code{sex_c} + \code{age_n} \cr
+   \code{\link[=popKanton]{popKanton()}} \tab population by canton, sex and age (STATPOP) \tab \code{jahr_n} + \code{kanton_id} + \code{sex_c} + \code{age_n} \cr
    \code{\link[=popBalance]{popBalance()}} \tab deaths, births, migration by sex and age, Switzerland \tab \code{jahr_n} + \code{component_c} + \code{nat_c} + \code{sex_c} + \code{age_n} \cr
    \code{\link[=arealGemeinde]{arealGemeinde()}} \tab land use (Arealstatistik) \tab \code{period_x} + \code{gem_stand_d} + \code{gem_id} + \code{noas_c} \cr
    \code{\link[=noas]{noas()}} \tab NOAS04 nomenclature \tab \code{noas_c} \cr
+   \code{\link[=stdPop]{stdPop()}} \tab standard populations (ESP, WHO, Segi) \tab \code{standard_c} + \code{age_from_n} \cr
+   \code{\link[=stdPopCH]{stdPopCH()}} \tab Swiss population of a year as standard \tab \code{standard_c} + \code{sex_c} + \code{age_from_n} \cr
 }
 
 

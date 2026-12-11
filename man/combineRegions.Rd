@@ -20,8 +20,8 @@ explicitly before, e.g. the municipalities split over several premium
 regions (\code{split_l} in \code{\link[=praemienregion]{praemienregion()}}).}
 }
 \value{
-An \code{sf} object with one row per group: the column \code{groups}
-(sorted) and the unioned geometry.
+An \code{sf} object with one row per group: the column \code{region_id}
+(the group, sorted) and the unioned geometry.
 }
 \description{
 Unions the geometries of a map by a grouping, e.g. municipalities to

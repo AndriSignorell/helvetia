@@ -19,10 +19,13 @@
 #'
 #' | Function | Purpose | Key |
 #' |---|---|---|
-#' | [popGemeinde()] | population by sex and age (STATPOP) | `jahr_n` + `gem_stand_d` + `gem_id` + `sex_c` + `age_n` |
+#' | [popGemeinde()] | population by municipality, sex and age (STATPOP) | `jahr_n` + `gem_stand_d` + `gem_id` + `sex_c` + `age_n` |
+#' | [popKanton()] | population by canton, sex and age (STATPOP) | `jahr_n` + `kanton_id` + `sex_c` + `age_n` |
 #' | [popBalance()] | deaths, births, migration by sex and age, Switzerland | `jahr_n` + `component_c` + `nat_c` + `sex_c` + `age_n` |
 #' | [arealGemeinde()] | land use (Arealstatistik) | `period_x` + `gem_stand_d` + `gem_id` + `noas_c` |
 #' | [noas()] | NOAS04 nomenclature | `noas_c` |
+#' | [stdPop()] | standard populations (ESP, WHO, Segi) | `standard_c` + `age_from_n` |
+#' | [stdPopCH()] | Swiss population of a year as standard | `standard_c` + `sex_c` + `age_from_n` |
 #'
 #' **Geometries** -- polygons and points:
 #'

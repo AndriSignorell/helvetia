@@ -27,7 +27,7 @@ test_that("catalogue search results are reduced to the yearly sets", {
     item("Kartengeometrien ThemaKart - Set «PRO» 2019", 7546178, "2019-02-25"),
     item("Kartengeometrien ThemaKart - Set 2025", 33807959, "2025-02-14T07:30:00Z")))
   expect_identical(s$set_n, c(2025L, 2026L))
-  expect_identical(s$url[2], "https://x/36390072/master")
+  expect_identical(s$url_x[2], "https://x/36390072/master")
 })
 
 test_that("geoThemakart reads the layer valid at date", {
@@ -73,8 +73,15 @@ test_that("plotMap, addGewaesser and stampBfs draw without error", {
                 vegetation = TRUE, labels = list(TRUE, cex = 0.7),
                 main = "Test")
   expect_identical(xy$kanton_id, c(1L, 3L))
-  expect_equal(xy$x[1], 2605000)                      # official label point
+  expect_equal(xy$x_n[1], 2605000)                      # official label point
   expect_silent(addGewaesser(lakes = 1, rivers = 1))
+  expect_silent(addGewaesser())                       # TRUE / FALSE defaults
+  expect_silent(addGewaesser(lakes = NA, rivers = TRUE))
+  expect_error(addGewaesser(rivers = 6), "'rivers'")
+  expect_error(addGewaesser(lakes = "yes"), "'lakes'")
+  expect_error(plotMap(geoKanton(), stamp = NULL), "TRUE, FALSE")
+  expect_silent(plotMap(geoKanton(), stamp = NA, vegetation = NA,
+                        labels = NA, main = NA))
   expect_warning(plotMap(geoKanton(), id = 99), "not in the map")
   expect_error(plotMap(geoKanton(), labels = list(TRUE, size = 2)),
                "unknown element")
@@ -88,12 +95,12 @@ test_that("combineRegions, neighbours and locate", {
   local_themakart()
   kt <- geoKanton()
   r <- combineRegions(kt, c("a", "a", "b"))
-  expect_identical(r$groups, c("a", "b"))
+  expect_identical(r$region_id, c("a", "b"))
   expect_equal(as.numeric(sf::st_area(r)), c(2e8, 1e8))
   withr::with_pdf(NULL,
-    expect_identical(plotMap(r, labels = TRUE)$groups, c("a", "b")))
+    expect_identical(plotMap(r, labels = TRUE)$region_id, c("a", "b")))
   r2 <- combineRegions(kt, groups = c(2, 1), id = c("BE", "ZH"))
-  expect_identical(r2$groups, c(1, 2))
+  expect_identical(r2$region_id, c(1, 2))
 
   nb <- neighbours(kt, "BE")
   expect_identical(nb$nb_kanton_id, c(1L, 3L))
@@ -103,6 +110,7 @@ test_that("combineRegions, neighbours and locate", {
   loc <- locate(c(2615000, 2500000), c(1205000, 1205000), map = kt)
   expect_identical(loc$kanton_c, c("BE", NA))
   expect_identical(loc$n_treffer_n, c(1L, 0L))
+  expect_identical(names(loc)[1:3], c("x_n", "y_n", "n_treffer_n"))
 })
 
 test_that("combineRegions rejects units assigned to several groups", {
@@ -113,7 +121,7 @@ test_that("combineRegions rejects units assigned to several groups", {
                               id = c(1, 1, 2, 3)), "'groups'")
   # identical duplicates are harmless
   r <- combineRegions(kt, c("R1", "R1", "R1", "R2"), id = c(1, 1, 2, 3))
-  expect_identical(r$groups, c("R1", "R2"))
+  expect_identical(r$region_id, c("R1", "R2"))
   expect_equal(as.numeric(sf::st_area(r)), c(2e8, 1e8))
 })
 
@@ -146,7 +154,7 @@ test_that("addGewaesser follows the CRS of the plotted map", {
 test_that("a failed ThemaKart refresh keeps the cached set", {
   local_no_themakart_dir()
   withr::local_options(helvetia.cacheDir = withr::local_tempdir())
-  set <- list(set_n = 2023L, url = "https://x/set")
+  set <- list(set_n = 2023L, url_x = "https://x/set")
   src <- local_themakart()
   withr::local_options(helvetia.themakartDir = NULL)
   zipSrc <- file.path(withr::local_tempdir(), "s.zip")
@@ -190,8 +198,8 @@ test_that("geocode response is parsed with easting as x", {
     lat = 46.9466, lon = 7.4441, y = 2600421.6, x = 1199580.8))))
   g <- helvetia:::.parseGeocode(js, "Bundesplatz 3 Bern")
   expect_identical(g$treffer_x, "Bundesplatz 3 3011 Bern")
-  expect_equal(c(g$x, g$y), c(2600421.6, 1199580.8))
-  expect_true(is.na(helvetia:::.parseGeocode(list(results = list()), "x")$x))
+  expect_equal(c(g$x_n, g$y_n), c(2600421.6, 1199580.8))
+  expect_true(is.na(helvetia:::.parseGeocode(list(results = list()), "x")$x_n))
   expect_error(geocode(1), "character")
 })
 
@@ -268,10 +276,22 @@ test_that("the stand valid at date is searched over the sets", {
     themakartSets = function(...) data.frame(set_n = c(2022L, 2023L)),
     .themakartDir = function(setYear, cache, refresh)
       list(dir = dirs[[as.character(setYear)]],
-           set = list(set_n = setYear, url = "x"), download = NULL))
+           set = list(set_n = setYear, url_x = "x"), download = NULL))
   expect_message(g <- geoThemakart("gemeinde", "2022-03-01"), "set 2022")
   expect_identical(unique(g$stand_d), as.Date("2022-01-01"))
   expect_identical(attr(geoThemakart("gemeinde"), "themakart")$setYear, 2023L)
   expect_message(g <- geoThemakart("gemeinde", "2024-05-01"), "set 2023")
   expect_error(geoThemakart("gemeinde", "2021-06-01"), "set\\(s\\) 2022, 2023")
+})
+
+
+test_that(".isNone reads FALSE and a single NA as nothing, NULL not", {
+  isNone <- helvetia:::.isNone
+  expect_true(isNone(FALSE))
+  expect_true(isNone(NA))
+  expect_true(isNone(NA_character_))
+  expect_false(isNone(NULL))
+  expect_false(isNone(TRUE))
+  expect_false(isNone(c(NA, NA)))
+  expect_false(isNone(list(NA)))
 })

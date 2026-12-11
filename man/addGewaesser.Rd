@@ -5,8 +5,8 @@
 \title{Add Lakes and Rivers to a Map}
 \usage{
 addGewaesser(
-  lakes = 1,
-  rivers = 1:5,
+  lakes = TRUE,
+  rivers = FALSE,
   col = NULL,
   border = "lightskyblue3",
   lwd = 1,
@@ -16,11 +16,12 @@ addGewaesser(
 )
 }
 \arguments{
-\item{lakes}{lake size categories to draw, 1 (largest) or 2; \code{NULL} for
-none.}
+\item{lakes}{lake size categories to draw, 1 (largest) or 2. \code{TRUE}
+(default) draws the largest lakes (category 1), \code{FALSE} or \code{NA} none.}
 
-\item{rivers}{river size categories to draw, 1 (largest) to 5; \code{NULL}
-for none.}
+\item{rivers}{river size categories to draw, 1 (largest) to 5. \code{TRUE}
+draws the major rivers (categories 1 and 2), \code{FALSE} (default) or \code{NA}
+none.}
 
 \item{col}{fill colour of the lakes. The default \code{NULL} uses a lighter,
 opaque variant of \code{border}.}
@@ -48,7 +49,8 @@ a glance.
 \examples{
 \dontrun{
 plotMap("kanton")
-addGewaesser(lakes = 1, rivers = 1:2)
+addGewaesser()                          # largest lakes
+addGewaesser(lakes = 1:2, rivers = TRUE) # all lakes, major rivers
 }
 }
 \seealso{

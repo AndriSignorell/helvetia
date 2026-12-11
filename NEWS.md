@@ -1,3 +1,33 @@
+# helvetia 0.1.9
+
+Compliance with the suite design rules 0.7.6. All changes are breaking.
+
+* Flexible arguments (rules 6.3): `FALSE` and `NA` mean "nothing", `NULL`
+  no longer does. `plotMap(vegetation = , stamp = )` reject `NULL`;
+  `labels` and `main` also accept `NA`.
+* `addGewaesser(lakes = TRUE, rivers = FALSE)`: `TRUE` draws the default
+  selection (lakes: category 1; rivers: categories 1 and 2), `FALSE` or
+  `NA` none, a vector exactly these categories. Before, the defaults were
+  `lakes = 1, rivers = 1:5` and `NULL` meant none. Invalid categories are
+  an error.
+* Data columns carry a type suffix (rules 3.4): `x`, `y` are now `x_n`,
+  `y_n` in `geocode()`, `locate()` and the return value of `plotMap()`;
+  `themakartSets()` returns `url_x` instead of `url`; `arealGemeinde()`
+  returns `area_ha_n` instead of `area_ha` (and `diff_ha_n` in the
+  attribute `"sumCheck"`).
+* `combineRegions()` returns the group in `region_id` instead of `groups`,
+  like the regions of `geoThemakart()`.
+* Codes the package defines are kebab-case (rules 3.4): the standards of
+  `stdPop()` are `"esp-2013"`, `"esp-1976"`, `"who-2000"`, `"segi-1960"`
+  (were `"ESP2013"`, ...); `stdPopCH()` gives `standard_c = "ch-2024"`
+  (was `"CH2024"`). This applies to `standard` and `breaks` as well.
+* `geoGemeinde()`, `geoBezirk()` and `geoKanton()` default to
+  `crs = 2056`, like `geoThemakart()` and `geoGewaesser()`; the default is
+  visible in the signature instead of behind `NULL`.
+* Concepts from the suite vocabulary only: `standardization` (was
+  `standardisation`); `mortality` dropped from `popBalance()`.
+* The package overview lists `popKanton()`, `stdPop()` and `stdPopCH()`.
+
 # helvetia 0.1.7
 
 * New `stdPop()`: standard populations for direct age-standardisation,

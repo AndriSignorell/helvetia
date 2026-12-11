@@ -21,8 +21,9 @@ geoGewaesser(
 
 \item{setYear}{year of the ThemaKart set; see Details.}
 
-\item{crs}{target CRS. The default harmonises all layers to LV95
-(EPSG:2056), since not all layers of a set share one CRS.}
+\item{crs}{target CRS, an EPSG code or anything accepted by
+\code{\link[sf:st_crs]{sf::st_crs()}}. The default LV95 (EPSG:2056) harmonises all layers,
+since not all layers of a set share one CRS.}
 
 \item{cache}{logical; if \code{TRUE}, results are read from and written to the
 local cache (see \code{\link[=cacheList]{cacheList()}}).}

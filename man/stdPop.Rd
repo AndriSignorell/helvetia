@@ -4,11 +4,12 @@
 \alias{stdPop}
 \title{Get a Standard Population for Age-Standardisation}
 \usage{
-stdPop(standard = "ESP2013", breaks = NULL)
+stdPop(standard = "esp-2013", breaks = NULL)
 }
 \arguments{
 \item{standard}{one or more standard populations, see Details; default
-\code{"ESP2013"}.}
+\code{"esp-2013"}. The codes are kebab-case like all codes the package
+defines (\code{"esp-2013"}, \code{"esp-1976"}, \code{"who-2000"}, \code{"segi-1960"}).}
 
 \item{breaks}{optional lower bounds of coarser age classes (whole
 numbers, starting at 0), or the name of a standard whose classes are to
@@ -35,20 +36,20 @@ combined.
 
 The standards (\code{standard}):
 \describe{
-\item{\code{"ESP2013"}}{Revised European Standard Population (Eurostat 2013),
+\item{\code{"esp-2013"}}{Revised European Standard Population (Eurostat 2013),
 based on the projected populations 2011--2030 of the EU-27 and EFTA
 countries, Switzerland included. 21 classes \code{0}, \code{1-4}, \code{5-9}, ...,
 \code{90-94}, \verb{95+}, total 100 000. The standard of Eurostat since 2013.}
-\item{\code{"ESP1976"}}{The former European Standard Population
+\item{\code{"esp-1976"}}{The former European Standard Population
 (Waterhouse et al. 1976, derived from the Scandinavian population of
 1960). 19 classes \code{0}, \code{1-4}, \code{5-9}, ..., \code{80-84}, \verb{85+}, total
 100 000. Only for comparisons with published rates that use it.}
-\item{\code{"WHO2000"}}{WHO World Standard Population 2000--2025 (Ahmad et
+\item{\code{"who-2000"}}{WHO World Standard Population 2000--2025 (Ahmad et
 al. 2001). 21 classes \code{0-4}, ..., \code{95-99}, \verb{100+}. The weights are
 the published percentages times 1000; they add up to 100 035, not
 100 000, because of the rounding in the source. \code{prop_n} is
 normalised.}
-\item{\code{"Segi1960"}}{World standard of Segi (1960) in the version of
+\item{\code{"segi-1960"}}{World standard of Segi (1960) in the version of
 Doll et al. (1966). 18 classes \code{0-4}, ..., \code{80-84}, \verb{85+}, total
 100 000. Still used in cancer registration.}
 }
@@ -58,7 +59,7 @@ coarser ones, e.g. to a lower top class that matches the own data. It
 gives the lower bounds of the new classes, starting at 0; every bound
 must be a lower bound of the standard, so classes are only merged, never
 split. The last new class is open. A standard name as \code{breaks} uses the
-classes of that standard, e.g. \code{breaks = "ESP1976"} turns the ESP 2013
+classes of that standard, e.g. \code{breaks = "esp-1976"} turns the ESP 2013
 into the classes \code{0}, \code{1-4}, ..., \verb{85+}. To assign single ages of the
 own data to the classes, use \code{findInterval(age, unique(x$age_from_n))}
 or match on \code{age_from_n} after flooring.
@@ -69,10 +70,10 @@ esp
 sum(esp$weight_n)
 
 # top class 85+ as in many older tables
-stdPop("ESP2013", breaks = "ESP1976")
+stdPop("esp-2013", breaks = "esp-1976")
 
 # all four standards, top class 85+
-std <- stdPop(c("ESP2013", "ESP1976", "WHO2000", "Segi1960"),
+std <- stdPop(c("esp-2013", "esp-1976", "who-2000", "segi-1960"),
               breaks = c(0, seq(5, 85, 5)))
 xtabs(prop_n ~ age_from_n + standard_c, std)
 
@@ -120,5 +121,5 @@ Other swiss.statistics:
 \code{\link[=stdPopCH]{stdPopCH()}}
 }
 \concept{population}
-\concept{standardisation}
+\concept{standardization}
 \concept{swiss.statistics}
