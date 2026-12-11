@@ -149,7 +149,9 @@ Other swiss.statistics:
 [`arealGemeinde()`](https://andrisignorell.github.io/helvetia/reference/arealGemeinde.md),
 [`noas()`](https://andrisignorell.github.io/helvetia/reference/noas.md),
 [`popGemeinde()`](https://andrisignorell.github.io/helvetia/reference/popGemeinde.md),
-[`popKanton()`](https://andrisignorell.github.io/helvetia/reference/popKanton.md)
+[`popKanton()`](https://andrisignorell.github.io/helvetia/reference/popKanton.md),
+[`stdPop()`](https://andrisignorell.github.io/helvetia/reference/stdPop.md),
+[`stdPopCH()`](https://andrisignorell.github.io/helvetia/reference/stdPopCH.md)
 
 ## Examples
 

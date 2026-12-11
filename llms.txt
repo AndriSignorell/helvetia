@@ -206,6 +206,10 @@ GPL (≥ 2)
   : Get the Source Metadata of a Result
 - [`stampBfs()`](https://andrisignorell.github.io/helvetia/reference/stampBfs.md)
   : Add the ThemaKart Source Note to a Map
+- [`stdPop()`](https://andrisignorell.github.io/helvetia/reference/stdPop.md)
+  : Get a Standard Population for Age-Standardisation
+- [`stdPopCH()`](https://andrisignorell.github.io/helvetia/reference/stdPopCH.md)
+  : Get the Swiss Population of a Year as Standard Population
 - [`themakartSets()`](https://andrisignorell.github.io/helvetia/reference/themakartSets.md)
   : List the Available ThemaKart Map Sets
 
