@@ -36,8 +36,8 @@ combineRegions(map, groups, id = NULL)
 
 ## Value
 
-An `sf` object with one row per group: the column `groups` (sorted) and
-the unioned geometry.
+An `sf` object with one row per group: the column `region_id` (the
+group, sorted) and the unioned geometry.
 
 ## Note
 

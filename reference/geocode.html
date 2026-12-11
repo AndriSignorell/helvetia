@@ -13,7 +13,7 @@ and, with locate(), to assign them to municipalities."><meta property="og:image"
 
     <a class="navbar-brand me-2" href="../index.html">helvetia</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -70,13 +70,13 @@ without a match dropped).</p></dd>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>One row per address with <code>adresse_x</code> (query), <code>treffer_x</code>
-(matched address), <code>n_treffer_n</code> (number of hits), <code>x</code>, <code>y</code> (LV95),
+(matched address), <code>n_treffer_n</code> (number of hits), <code>x_n</code>, <code>y_n</code> (LV95),
 <code>lat_n</code> and <code>lon_n</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>Coordinates are returned in LV95 (EPSG:2056) with <code>x</code> as easting and <code>y</code>
-as northing, matching the maps of this package, and as WGS84 latitude and
+    <p>Coordinates are returned in LV95 (EPSG:2056) with <code>x_n</code> as easting and
+<code>y_n</code> as northing, matching the maps of this package, and as WGS84 latitude and
 longitude. Only the best match per address is kept; <code>n_treffer_n</code> tells
 whether the address was ambiguous. Addresses without a match give a row
 of <code>NA</code>.</p>
@@ -94,7 +94,7 @@ of <code>NA</code>.</p>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
 <span class="r-in"><span><span class="va">adr</span> <span class="op">&lt;-</span> <span class="fu">geocode</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Bundesplatz 3 Bern"</span>, <span class="st">"Quaderaweg 3 Trimmis"</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="locate.html">locate</a></span><span class="op">(</span><span class="va">adr</span><span class="op">$</span><span class="va">x</span>, <span class="va">adr</span><span class="op">$</span><span class="va">y</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="locate.html">locate</a></span><span class="op">(</span><span class="va">adr</span><span class="op">$</span><span class="va">x_n</span>, <span class="va">adr</span><span class="op">$</span><span class="va">y_n</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

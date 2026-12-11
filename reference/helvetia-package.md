@@ -20,10 +20,13 @@ groups:
 |  |  |  |
 |----|----|----|
 | Function | Purpose | Key |
-| [`popGemeinde()`](https://andrisignorell.github.io/helvetia/reference/popGemeinde.md) | population by sex and age (STATPOP) | `jahr_n` + `gem_stand_d` + `gem_id` + `sex_c` + `age_n` |
+| [`popGemeinde()`](https://andrisignorell.github.io/helvetia/reference/popGemeinde.md) | population by municipality, sex and age (STATPOP) | `jahr_n` + `gem_stand_d` + `gem_id` + `sex_c` + `age_n` |
+| [`popKanton()`](https://andrisignorell.github.io/helvetia/reference/popKanton.md) | population by canton, sex and age (STATPOP) | `jahr_n` + `kanton_id` + `sex_c` + `age_n` |
 | [`popBalance()`](https://andrisignorell.github.io/helvetia/reference/popBalance.md) | deaths, births, migration by sex and age, Switzerland | `jahr_n` + `component_c` + `nat_c` + `sex_c` + `age_n` |
 | [`arealGemeinde()`](https://andrisignorell.github.io/helvetia/reference/arealGemeinde.md) | land use (Arealstatistik) | `period_x` + `gem_stand_d` + `gem_id` + `noas_c` |
 | [`noas()`](https://andrisignorell.github.io/helvetia/reference/noas.md) | NOAS04 nomenclature | `noas_c` |
+| [`stdPop()`](https://andrisignorell.github.io/helvetia/reference/stdPop.md) | standard populations (ESP, WHO, Segi) | `standard_c` + `age_from_n` |
+| [`stdPopCH()`](https://andrisignorell.github.io/helvetia/reference/stdPopCH.md) | Swiss population of a year as standard | `standard_c` + `sex_c` + `age_from_n` |
 
 **Geometries** – polygons and points:
 

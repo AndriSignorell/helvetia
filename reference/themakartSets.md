@@ -27,7 +27,7 @@ themakartSets(cache = TRUE, refresh = FALSE)
 ## Value
 
 A data.frame with the columns `set_n` (year of the set), `dam_id`
-(catalogue id), `published_d` and `url` (download link).
+(catalogue id), `published_d` and `url_x` (download link).
 
 ## Details
 

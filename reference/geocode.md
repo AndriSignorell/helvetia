@@ -27,16 +27,16 @@ geocode(x, output = c("data.frame", "sf"))
 ## Value
 
 One row per address with `adresse_x` (query), `treffer_x` (matched
-address), `n_treffer_n` (number of hits), `x`, `y` (LV95), `lat_n` and
-`lon_n`.
+address), `n_treffer_n` (number of hits), `x_n`, `y_n` (LV95), `lat_n`
+and `lon_n`.
 
 ## Details
 
-Coordinates are returned in LV95 (EPSG:2056) with `x` as easting and `y`
-as northing, matching the maps of this package, and as WGS84 latitude
-and longitude. Only the best match per address is kept; `n_treffer_n`
-tells whether the address was ambiguous. Addresses without a match give
-a row of `NA`.
+Coordinates are returned in LV95 (EPSG:2056) with `x_n` as easting and
+`y_n` as northing, matching the maps of this package, and as WGS84
+latitude and longitude. Only the best match per address is kept;
+`n_treffer_n` tells whether the address was ambiguous. Addresses without
+a match give a row of `NA`.
 
 ## See also
 
@@ -52,6 +52,6 @@ Other swiss.spatial:
 ``` r
 if (FALSE) { # \dontrun{
 adr <- geocode(c("Bundesplatz 3 Bern", "Quaderaweg 3 Trimmis"))
-locate(adr$x, adr$y)
+locate(adr$x_n, adr$y_n)
 } # }
 ```

@@ -11,14 +11,16 @@ divided by the population from
 ## Usage
 
 ``` r
-stdPop(standard = "ESP2013", breaks = NULL)
+stdPop(standard = "esp-2013", breaks = NULL)
 ```
 
 ## Arguments
 
 - standard:
 
-  one or more standard populations, see Details; default `"ESP2013"`.
+  one or more standard populations, see Details; default `"esp-2013"`.
+  The codes are kebab-case like all codes the package defines
+  (`"esp-2013"`, `"esp-1976"`, `"who-2000"`, `"segi-1960"`).
 
 - breaks:
 
@@ -42,28 +44,28 @@ combined.
 
 The standards (`standard`):
 
-- `"ESP2013"`:
+- `"esp-2013"`:
 
   Revised European Standard Population (Eurostat 2013), based on the
   projected populations 2011–2030 of the EU-27 and EFTA countries,
   Switzerland included. 21 classes `0`, `1-4`, `5-9`, ..., `90-94`,
   `95+`, total 100 000. The standard of Eurostat since 2013.
 
-- `"ESP1976"`:
+- `"esp-1976"`:
 
   The former European Standard Population (Waterhouse et al. 1976,
   derived from the Scandinavian population of 1960). 19 classes `0`,
   `1-4`, `5-9`, ..., `80-84`, `85+`, total 100 000. Only for comparisons
   with published rates that use it.
 
-- `"WHO2000"`:
+- `"who-2000"`:
 
   WHO World Standard Population 2000–2025 (Ahmad et al. 2001). 21
   classes `0-4`, ..., `95-99`, `100+`. The weights are the published
   percentages times 1000; they add up to 100 035, not 100 000, because
   of the rounding in the source. `prop_n` is normalised.
 
-- `"Segi1960"`:
+- `"segi-1960"`:
 
   World standard of Segi (1960) in the version of Doll et al. (1966). 18
   classes `0-4`, ..., `80-84`, `85+`, total 100 000. Still used in
@@ -74,7 +76,7 @@ coarser ones, e.g. to a lower top class that matches the own data. It
 gives the lower bounds of the new classes, starting at 0; every bound
 must be a lower bound of the standard, so classes are only merged, never
 split. The last new class is open. A standard name as `breaks` uses the
-classes of that standard, e.g. `breaks = "ESP1976"` turns the ESP 2013
+classes of that standard, e.g. `breaks = "esp-1976"` turns the ESP 2013
 into the classes `0`, `1-4`, ..., `85+`. To assign single ages of the
 own data to the classes, use `findInterval(age, unique(x$age_from_n))`
 or match on `age_from_n` after flooring.
@@ -120,59 +122,59 @@ Other swiss.statistics:
 esp <- stdPop()
 esp
 #>    standard_c age_from_n age_to_n age_open_l weight_n prop_n
-#> 1     ESP2013          0        0      FALSE     1000  0.010
-#> 2     ESP2013          1        4      FALSE     4000  0.040
-#> 3     ESP2013          5        9      FALSE     5500  0.055
-#> 4     ESP2013         10       14      FALSE     5500  0.055
-#> 5     ESP2013         15       19      FALSE     5500  0.055
-#> 6     ESP2013         20       24      FALSE     6000  0.060
-#> 7     ESP2013         25       29      FALSE     6000  0.060
-#> 8     ESP2013         30       34      FALSE     6500  0.065
-#> 9     ESP2013         35       39      FALSE     7000  0.070
-#> 10    ESP2013         40       44      FALSE     7000  0.070
-#> 11    ESP2013         45       49      FALSE     7000  0.070
-#> 12    ESP2013         50       54      FALSE     7000  0.070
-#> 13    ESP2013         55       59      FALSE     6500  0.065
-#> 14    ESP2013         60       64      FALSE     6000  0.060
-#> 15    ESP2013         65       69      FALSE     5500  0.055
-#> 16    ESP2013         70       74      FALSE     5000  0.050
-#> 17    ESP2013         75       79      FALSE     4000  0.040
-#> 18    ESP2013         80       84      FALSE     2500  0.025
-#> 19    ESP2013         85       89      FALSE     1500  0.015
-#> 20    ESP2013         90       94      FALSE      800  0.008
-#> 21    ESP2013         95       NA       TRUE      200  0.002
+#> 1    esp-2013          0        0      FALSE     1000  0.010
+#> 2    esp-2013          1        4      FALSE     4000  0.040
+#> 3    esp-2013          5        9      FALSE     5500  0.055
+#> 4    esp-2013         10       14      FALSE     5500  0.055
+#> 5    esp-2013         15       19      FALSE     5500  0.055
+#> 6    esp-2013         20       24      FALSE     6000  0.060
+#> 7    esp-2013         25       29      FALSE     6000  0.060
+#> 8    esp-2013         30       34      FALSE     6500  0.065
+#> 9    esp-2013         35       39      FALSE     7000  0.070
+#> 10   esp-2013         40       44      FALSE     7000  0.070
+#> 11   esp-2013         45       49      FALSE     7000  0.070
+#> 12   esp-2013         50       54      FALSE     7000  0.070
+#> 13   esp-2013         55       59      FALSE     6500  0.065
+#> 14   esp-2013         60       64      FALSE     6000  0.060
+#> 15   esp-2013         65       69      FALSE     5500  0.055
+#> 16   esp-2013         70       74      FALSE     5000  0.050
+#> 17   esp-2013         75       79      FALSE     4000  0.040
+#> 18   esp-2013         80       84      FALSE     2500  0.025
+#> 19   esp-2013         85       89      FALSE     1500  0.015
+#> 20   esp-2013         90       94      FALSE      800  0.008
+#> 21   esp-2013         95       NA       TRUE      200  0.002
 sum(esp$weight_n)
 #> [1] 1e+05
 
 # top class 85+ as in many older tables
-stdPop("ESP2013", breaks = "ESP1976")
+stdPop("esp-2013", breaks = "esp-1976")
 #>    standard_c age_from_n age_to_n age_open_l weight_n prop_n
-#> 1     ESP2013          0        0      FALSE     1000  0.010
-#> 2     ESP2013          1        4      FALSE     4000  0.040
-#> 3     ESP2013          5        9      FALSE     5500  0.055
-#> 4     ESP2013         10       14      FALSE     5500  0.055
-#> 5     ESP2013         15       19      FALSE     5500  0.055
-#> 6     ESP2013         20       24      FALSE     6000  0.060
-#> 7     ESP2013         25       29      FALSE     6000  0.060
-#> 8     ESP2013         30       34      FALSE     6500  0.065
-#> 9     ESP2013         35       39      FALSE     7000  0.070
-#> 10    ESP2013         40       44      FALSE     7000  0.070
-#> 11    ESP2013         45       49      FALSE     7000  0.070
-#> 12    ESP2013         50       54      FALSE     7000  0.070
-#> 13    ESP2013         55       59      FALSE     6500  0.065
-#> 14    ESP2013         60       64      FALSE     6000  0.060
-#> 15    ESP2013         65       69      FALSE     5500  0.055
-#> 16    ESP2013         70       74      FALSE     5000  0.050
-#> 17    ESP2013         75       79      FALSE     4000  0.040
-#> 18    ESP2013         80       84      FALSE     2500  0.025
-#> 19    ESP2013         85       NA       TRUE     2500  0.025
+#> 1    esp-2013          0        0      FALSE     1000  0.010
+#> 2    esp-2013          1        4      FALSE     4000  0.040
+#> 3    esp-2013          5        9      FALSE     5500  0.055
+#> 4    esp-2013         10       14      FALSE     5500  0.055
+#> 5    esp-2013         15       19      FALSE     5500  0.055
+#> 6    esp-2013         20       24      FALSE     6000  0.060
+#> 7    esp-2013         25       29      FALSE     6000  0.060
+#> 8    esp-2013         30       34      FALSE     6500  0.065
+#> 9    esp-2013         35       39      FALSE     7000  0.070
+#> 10   esp-2013         40       44      FALSE     7000  0.070
+#> 11   esp-2013         45       49      FALSE     7000  0.070
+#> 12   esp-2013         50       54      FALSE     7000  0.070
+#> 13   esp-2013         55       59      FALSE     6500  0.065
+#> 14   esp-2013         60       64      FALSE     6000  0.060
+#> 15   esp-2013         65       69      FALSE     5500  0.055
+#> 16   esp-2013         70       74      FALSE     5000  0.050
+#> 17   esp-2013         75       79      FALSE     4000  0.040
+#> 18   esp-2013         80       84      FALSE     2500  0.025
+#> 19   esp-2013         85       NA       TRUE     2500  0.025
 
 # all four standards, top class 85+
-std <- stdPop(c("ESP2013", "ESP1976", "WHO2000", "Segi1960"),
+std <- stdPop(c("esp-2013", "esp-1976", "who-2000", "segi-1960"),
               breaks = c(0, seq(5, 85, 5)))
 xtabs(prop_n ~ age_from_n + standard_c, std)
 #>           standard_c
-#> age_from_n     ESP1976     ESP2013    Segi1960     WHO2000
+#> age_from_n    esp-1976    esp-2013   segi-1960    who-2000
 #>         0  0.080000000 0.050000000 0.120000000 0.088569001
 #>         5  0.070000000 0.055000000 0.100000000 0.086869596
 #>         10 0.070000000 0.055000000 0.090000000 0.085969911

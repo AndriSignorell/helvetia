@@ -51,8 +51,10 @@ geoThemakart(
 
 - crs:
 
-  target CRS. The default harmonises all layers to LV95 (EPSG:2056),
-  since not all layers of a set share one CRS.
+  target CRS, an EPSG code or anything accepted by
+  [`sf::st_crs()`](https://r-spatial.github.io/sf/reference/st_crs.html).
+  The default LV95 (EPSG:2056) harmonises all layers, since not all
+  layers of a set share one CRS.
 
 - cache:
 

@@ -13,7 +13,7 @@ between survey periods."><meta property="og:image" content="https://andrisignore
 
     <a class="navbar-brand me-2" href="../index.html">helvetia</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -98,7 +98,7 @@ cached copy exists.</p></dd>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A data.frame in long format with the columns <code>period_x</code>,
-<code>gem_stand_d</code>, <code>gem_id</code>, <code>noas_c</code>, <code>noas_n</code>, <code>noas_x</code>, <code>area_ha</code>,
+<code>gem_stand_d</code>, <code>gem_id</code>, <code>noas_c</code>, <code>noas_n</code>, <code>noas_x</code>, <code>area_ha_n</code>,
 <code>value_status_c</code>, <code>obs_status_c</code> and <code>flight_year_x</code>. The key is
 <code>period_x</code> + <code>gem_stand_d</code> + <code>gem_id</code> + <code>noas_c</code>.</p>
     </div>
@@ -122,7 +122,7 @@ checkable if all its values are present: municipalities with a missing
 or suppressed class or domain are reported as not checkable instead of
 being compared on incomplete sums. The outcome per municipality is kept
 in the attribute <code>"sumCheck"</code> (columns <code>gem_id</code>, <code>check_c</code> with
-<code>"ok"</code>, <code>"difference"</code>, <code>"not-checkable"</code>, and <code>diff_ha</code>).</p>
+<code>"ok"</code>, <code>"difference"</code>, <code>"not-checkable"</code>, and <code>diff_ha_n</code>).</p>
 <p>Results are cached per period, level and region codelist (i.e.
 municipality stand) of the source, so a new municipality stand of the
 dataflow is never served from an older cached copy.</p>

@@ -36,7 +36,7 @@ stdPopCH(
   optional lower bounds of age classes (whole numbers, starting at 0),
   or the name of a standard of
   [`stdPop()`](https://andrisignorell.github.io/helvetia/reference/stdPop.md)
-  whose classes are to be used, e.g. `"ESP2013"`; `NULL` keeps the
+  whose classes are to be used, e.g. `"esp-2013"`; `NULL` keeps the
   single years of age.
 
 - population:
@@ -57,12 +57,12 @@ stdPopCH(
 
 ## Value
 
-A data.frame with the columns `standard_c` (`"CH"` followed by the
-year), `jahr_n`, `sex_c` (only with `sex = TRUE`), `age_from_n`,
-`age_to_n` (`NA` for the open top class), `age_open_l`, `ch_n`
-(persons), `weight_n` (scaled to 100 000) and `prop_n` (share, summing
-to 1). The key is `standard_c` + `sex_c` + `age_from_n`. The columns
-from `age_from_n` on match those of
+A data.frame with the columns `standard_c` (`"ch-"` followed by the
+year, e.g. `"ch-2024"`), `jahr_n`, `sex_c` (only with `sex = TRUE`),
+`age_from_n`, `age_to_n` (`NA` for the open top class), `age_open_l`,
+`ch_n` (persons), `weight_n` (scaled to 100 000) and `prop_n` (share,
+summing to 1). The key is `standard_c` + `sex_c` + `age_from_n`. The
+columns from `age_from_n` on match those of
 [`stdPop()`](https://andrisignorell.github.io/helvetia/reference/stdPop.md).
 
 ## Details
@@ -99,7 +99,7 @@ Other swiss.statistics:
 ``` r
 if (FALSE) { # \dontrun{
 ch <- stdPopCH(2024)
-ch5 <- stdPopCH(2024, breaks = "ESP2013")   # classes of the ESP 2013
+ch5 <- stdPopCH(2024, breaks = "esp-2013")   # classes of the ESP 2013
 
 # Swiss population compared with the ESP 2013
 cmp <- merge(ch5[, c("age_from_n", "prop_n")],

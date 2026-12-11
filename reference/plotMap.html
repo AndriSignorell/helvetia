@@ -11,7 +11,7 @@ of municipal or cantonal statistics, and to highlight single units."><meta prope
 
     <a class="navbar-brand me-2" href="../index.html">helvetia</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -103,12 +103,12 @@ of municipal or cantonal statistics, and to highlight single units.</p>
 <dd><p><code>TRUE</code> to label the units in <code>id</code> with their ids, a
 character vector of labels along <code>id</code>, or a list holding such a value
 (unnamed or as <code>text</code>) and further arguments of <code><a href="https://rdrr.io/r/graphics/text.html" class="external-link">text()</a></code> (<code>cex</code>, <code>col</code>,
-<code>font</code>, <code>adj</code>, <code>pos</code>, <code>offset</code>); <code>FALSE</code> draws none.</p></dd>
+<code>font</code>, <code>adj</code>, <code>pos</code>, <code>offset</code>); <code>FALSE</code> or <code>NA</code> draw none.</p></dd>
 
 
 <dt id="arg-vegetation">vegetation<a class="anchor" aria-label="anchor" href="#arg-vegetation"></a></dt>
 <dd><p>the vegetation area of ThemaKart maps: <code>TRUE</code> draws it
-with default colours, <code>FALSE</code>, <code>NULL</code> or <code>NA</code> draw none, a list
+with default colours, <code>FALSE</code> or <code>NA</code> draw none, a list
 <code>list(col = , border = , lwd = )</code> sets its style.</p></dd>
 
 
@@ -117,8 +117,8 @@ with default colours, <code>FALSE</code>, <code>NULL</code> or <code>NA</code> d
 
 
 <dt id="arg-stamp">stamp<a class="anchor" aria-label="anchor" href="#arg-stamp"></a></dt>
-<dd><p>source note of ThemaKart maps: <code>TRUE</code> draws it, <code>FALSE</code>,
-<code>NULL</code> or <code>NA</code> suppress it, a list passes arguments to <code><a href="stampBfs.html">stampBfs()</a></code>.
+<dd><p>source note of ThemaKart maps: <code>TRUE</code> draws it, <code>FALSE</code> or
+<code>NA</code> suppress it, a list passes arguments to <code><a href="stampBfs.html">stampBfs()</a></code>.
 Ignored with <code>add = TRUE</code> and for maps of other sources.</p></dd>
 
 
@@ -130,7 +130,7 @@ geometry.</p></dd>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>Invisibly, a data.frame with the id and the label coordinates
-<code>x</code>, <code>y</code> of the units in <code>id</code>, for use with <code><a href="https://rdrr.io/r/graphics/text.html" class="external-link">text()</a></code>.</p>
+<code>x_n</code>, <code>y_n</code> of the units in <code>id</code>, for use with <code><a href="https://rdrr.io/r/graphics/text.html" class="external-link">text()</a></code>.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>

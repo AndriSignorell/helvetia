@@ -8,8 +8,8 @@ Switzerland at a glance.
 
 ``` r
 addGewaesser(
-  lakes = 1,
-  rivers = 1:5,
+  lakes = TRUE,
+  rivers = FALSE,
   col = NULL,
   border = "lightskyblue3",
   lwd = 1,
@@ -23,11 +23,13 @@ addGewaesser(
 
 - lakes:
 
-  lake size categories to draw, 1 (largest) or 2; `NULL` for none.
+  lake size categories to draw, 1 (largest) or 2. `TRUE` (default) draws
+  the largest lakes (category 1), `FALSE` or `NA` none.
 
 - rivers:
 
-  river size categories to draw, 1 (largest) to 5; `NULL` for none.
+  river size categories to draw, 1 (largest) to 5. `TRUE` draws the
+  major rivers (categories 1 and 2), `FALSE` (default) or `NA` none.
 
 - col:
 
@@ -77,6 +79,7 @@ Other swiss.map:
 ``` r
 if (FALSE) { # \dontrun{
 plotMap("kanton")
-addGewaesser(lakes = 1, rivers = 1:2)
+addGewaesser()                          # largest lakes
+addGewaesser(lakes = 1:2, rivers = TRUE) # all lakes, major rivers
 } # }
 ```

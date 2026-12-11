@@ -53,7 +53,7 @@ arealGemeinde(
 ## Value
 
 A data.frame in long format with the columns `period_x`, `gem_stand_d`,
-`gem_id`, `noas_c`, `noas_n`, `noas_x`, `area_ha`, `value_status_c`,
+`gem_id`, `noas_c`, `noas_n`, `noas_x`, `area_ha_n`, `value_status_c`,
 `obs_status_c` and `flight_year_x`. The key is `period_x` +
 `gem_stand_d` + `gem_id` + `noas_c`.
 
@@ -79,7 +79,7 @@ checkable if all its values are present: municipalities with a missing
 or suppressed class or domain are reported as not checkable instead of
 being compared on incomplete sums. The outcome per municipality is kept
 in the attribute `"sumCheck"` (columns `gem_id`, `check_c` with `"ok"`,
-`"difference"`, `"not-checkable"`, and `diff_ha`).
+`"difference"`, `"not-checkable"`, and `diff_ha_n`).
 
 Results are cached per period, level and region codelist (i.e.
 municipality stand) of the source, so a new municipality stand of the

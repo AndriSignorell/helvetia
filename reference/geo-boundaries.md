@@ -11,15 +11,15 @@ same stand and drawn with
 geoGemeinde(
   date = NULL,
   source = c("themakart", "swissboundaries3d"),
-  crs = NULL,
+  crs = 2056,
   cache = TRUE,
   refresh = FALSE,
   ...
 )
 
-geoBezirk(date = NULL, crs = NULL, cache = TRUE, refresh = FALSE, ...)
+geoBezirk(date = NULL, crs = 2056, cache = TRUE, refresh = FALSE, ...)
 
-geoKanton(date = NULL, crs = NULL, cache = TRUE, refresh = FALSE, ...)
+geoKanton(date = NULL, crs = 2056, cache = TRUE, refresh = FALSE, ...)
 ```
 
 ## Arguments
@@ -36,9 +36,9 @@ geoKanton(date = NULL, crs = NULL, cache = TRUE, refresh = FALSE, ...)
 
 - crs:
 
-  optional target CRS, an EPSG code or anything accepted by
+  target CRS, an EPSG code or anything accepted by
   [`sf::st_crs()`](https://r-spatial.github.io/sf/reference/st_crs.html);
-  `NULL` keeps EPSG:2056.
+  default LV95 (EPSG:2056).
 
 - cache:
 
@@ -86,7 +86,7 @@ Two sources are available for municipalities:
   download is large.
 
 Districts and cantons always come from ThemaKart. Geometries are in LV95
-(EPSG:2056); another CRS is only used if `crs` is given.
+(EPSG:2056) unless another `crs` is given.
 
 ## See also
 

@@ -14,10 +14,13 @@ kanton()cantons with numbers and nameskanton_id
 
 Statistics – values per municipality or for Switzerland:
 FunctionPurposeKey
-popGemeinde()population by sex and age (STATPOP)jahr_n + gem_stand_d + gem_id + sex_c + age_n
+popGemeinde()population by municipality, sex and age (STATPOP)jahr_n + gem_stand_d + gem_id + sex_c + age_n
+popKanton()population by canton, sex and age (STATPOP)jahr_n + kanton_id + sex_c + age_n
 popBalance()deaths, births, migration by sex and age, Switzerlandjahr_n + component_c + nat_c + sex_c + age_n
 arealGemeinde()land use (Arealstatistik)period_x + gem_stand_d + gem_id + noas_c
 noas()NOAS04 nomenclaturenoas_c
+stdPop()standard populations (ESP, WHO, Segi)standard_c + age_from_n
+stdPopCH()Swiss population of a year as standardstandard_c + sex_c + age_from_n
 
 
 
@@ -59,10 +62,13 @@ kanton()cantons with numbers and nameskanton_id
 
 Statistics – values per municipality or for Switzerland:
 FunctionPurposeKey
-popGemeinde()population by sex and age (STATPOP)jahr_n + gem_stand_d + gem_id + sex_c + age_n
+popGemeinde()population by municipality, sex and age (STATPOP)jahr_n + gem_stand_d + gem_id + sex_c + age_n
+popKanton()population by canton, sex and age (STATPOP)jahr_n + kanton_id + sex_c + age_n
 popBalance()deaths, births, migration by sex and age, Switzerlandjahr_n + component_c + nat_c + sex_c + age_n
 arealGemeinde()land use (Arealstatistik)period_x + gem_stand_d + gem_id + noas_c
 noas()NOAS04 nomenclaturenoas_c
+stdPop()standard populations (ESP, WHO, Segi)standard_c + age_from_n
+stdPopCH()Swiss population of a year as standardstandard_c + sex_c + age_from_n
 
 
 
@@ -97,7 +103,7 @@ lowerCamelCase."><meta property="og:image" content="https://andrisignorell.githu
 
     <a class="navbar-brand me-2" href="../index.html">helvetia</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -129,7 +135,7 @@ lowerCamelCase."><meta property="og:image" content="https://andrisignorell.githu
     <div class="ref-description section level2">
     <p>helvetia gives a small, stable API to official Swiss sources and maps them
 to one historicisable data model. The functions fall into six groups:</p>
-<p><strong>Registers</strong> – which units exist at a given date:</p><table class="table table"><tr><td>Function</td><td>Purpose</td><td>Key</td></tr><tr><td><code><a href="gemeinde.html">gemeinde()</a></code></td><td>municipalities valid at a date (AGVCH)</td><td><code>stand_d</code> + <code>gem_id</code></td></tr><tr><td><code><a href="gemeindeMutationen.html">gemeindeMutationen()</a></code></td><td>mergers, splits, renamings (AGVCH)</td><td><code>mutation_id</code> + old/new version</td></tr><tr><td><code><a href="raumgliederung.html">raumgliederung()</a></code></td><td>spatial classifications (AGVCH)</td><td><code>stand_d</code> + <code>gem_id</code> + <code>typ_c</code></td></tr><tr><td><code><a href="praemienregion.html">praemienregion()</a></code></td><td>health insurance premium regions (BAG)</td><td><code>jahr_n</code> + <code>gem_id</code> + <code>preg_c</code></td></tr><tr><td><code><a href="kanton.html">kanton()</a></code></td><td>cantons with numbers and names</td><td><code>kanton_id</code></td></tr></table><p><strong>Statistics</strong> – values per municipality or for Switzerland:</p><table class="table table"><tr><td>Function</td><td>Purpose</td><td>Key</td></tr><tr><td><code><a href="popGemeinde.html">popGemeinde()</a></code></td><td>population by sex and age (STATPOP)</td><td><code>jahr_n</code> + <code>gem_stand_d</code> + <code>gem_id</code> + <code>sex_c</code> + <code>age_n</code></td></tr><tr><td><code><a href="popBalance.html">popBalance()</a></code></td><td>deaths, births, migration by sex and age, Switzerland</td><td><code>jahr_n</code> + <code>component_c</code> + <code>nat_c</code> + <code>sex_c</code> + <code>age_n</code></td></tr><tr><td><code><a href="arealGemeinde.html">arealGemeinde()</a></code></td><td>land use (Arealstatistik)</td><td><code>period_x</code> + <code>gem_stand_d</code> + <code>gem_id</code> + <code>noas_c</code></td></tr><tr><td><code><a href="noas.html">noas()</a></code></td><td>NOAS04 nomenclature</td><td><code>noas_c</code></td></tr></table><p><strong>Geometries</strong> – polygons and points:</p><table class="table table"><tr><td>Function</td><td>Purpose</td></tr><tr><td><code><a href="geo-boundaries.html">geoGemeinde()</a></code>, <code><a href="geo-boundaries.html">geoBezirk()</a></code>, <code><a href="geo-boundaries.html">geoKanton()</a></code></td><td>institutional boundaries</td></tr><tr><td><code><a href="geoThemakart.html">geoThemakart()</a></code></td><td>any ThemaKart layer, incl. vegetation area and label points</td></tr><tr><td><code><a href="geoGewaesser.html">geoGewaesser()</a></code></td><td>lakes and rivers</td></tr><tr><td><code><a href="themakartSets.html">themakartSets()</a></code></td><td>available ThemaKart sets</td></tr></table><p><strong>Maps</strong> (formerly bfsMaps): <code><a href="plotMap.html">plotMap()</a></code>, <code><a href="addGewaesser.html">addGewaesser()</a></code>,
+<p><strong>Registers</strong> – which units exist at a given date:</p><table class="table table"><tr><td>Function</td><td>Purpose</td><td>Key</td></tr><tr><td><code><a href="gemeinde.html">gemeinde()</a></code></td><td>municipalities valid at a date (AGVCH)</td><td><code>stand_d</code> + <code>gem_id</code></td></tr><tr><td><code><a href="gemeindeMutationen.html">gemeindeMutationen()</a></code></td><td>mergers, splits, renamings (AGVCH)</td><td><code>mutation_id</code> + old/new version</td></tr><tr><td><code><a href="raumgliederung.html">raumgliederung()</a></code></td><td>spatial classifications (AGVCH)</td><td><code>stand_d</code> + <code>gem_id</code> + <code>typ_c</code></td></tr><tr><td><code><a href="praemienregion.html">praemienregion()</a></code></td><td>health insurance premium regions (BAG)</td><td><code>jahr_n</code> + <code>gem_id</code> + <code>preg_c</code></td></tr><tr><td><code><a href="kanton.html">kanton()</a></code></td><td>cantons with numbers and names</td><td><code>kanton_id</code></td></tr></table><p><strong>Statistics</strong> – values per municipality or for Switzerland:</p><table class="table table"><tr><td>Function</td><td>Purpose</td><td>Key</td></tr><tr><td><code><a href="popGemeinde.html">popGemeinde()</a></code></td><td>population by municipality, sex and age (STATPOP)</td><td><code>jahr_n</code> + <code>gem_stand_d</code> + <code>gem_id</code> + <code>sex_c</code> + <code>age_n</code></td></tr><tr><td><code><a href="popKanton.html">popKanton()</a></code></td><td>population by canton, sex and age (STATPOP)</td><td><code>jahr_n</code> + <code>kanton_id</code> + <code>sex_c</code> + <code>age_n</code></td></tr><tr><td><code><a href="popBalance.html">popBalance()</a></code></td><td>deaths, births, migration by sex and age, Switzerland</td><td><code>jahr_n</code> + <code>component_c</code> + <code>nat_c</code> + <code>sex_c</code> + <code>age_n</code></td></tr><tr><td><code><a href="arealGemeinde.html">arealGemeinde()</a></code></td><td>land use (Arealstatistik)</td><td><code>period_x</code> + <code>gem_stand_d</code> + <code>gem_id</code> + <code>noas_c</code></td></tr><tr><td><code><a href="noas.html">noas()</a></code></td><td>NOAS04 nomenclature</td><td><code>noas_c</code></td></tr><tr><td><code><a href="stdPop.html">stdPop()</a></code></td><td>standard populations (ESP, WHO, Segi)</td><td><code>standard_c</code> + <code>age_from_n</code></td></tr><tr><td><code><a href="stdPopCH.html">stdPopCH()</a></code></td><td>Swiss population of a year as standard</td><td><code>standard_c</code> + <code>sex_c</code> + <code>age_from_n</code></td></tr></table><p><strong>Geometries</strong> – polygons and points:</p><table class="table table"><tr><td>Function</td><td>Purpose</td></tr><tr><td><code><a href="geo-boundaries.html">geoGemeinde()</a></code>, <code><a href="geo-boundaries.html">geoBezirk()</a></code>, <code><a href="geo-boundaries.html">geoKanton()</a></code></td><td>institutional boundaries</td></tr><tr><td><code><a href="geoThemakart.html">geoThemakart()</a></code></td><td>any ThemaKart layer, incl. vegetation area and label points</td></tr><tr><td><code><a href="geoGewaesser.html">geoGewaesser()</a></code></td><td>lakes and rivers</td></tr><tr><td><code><a href="themakartSets.html">themakartSets()</a></code></td><td>available ThemaKart sets</td></tr></table><p><strong>Maps</strong> (formerly bfsMaps): <code><a href="plotMap.html">plotMap()</a></code>, <code><a href="addGewaesser.html">addGewaesser()</a></code>,
 <code><a href="stampBfs.html">stampBfs()</a></code>.</p>
 <p><strong>Spatial tools</strong>: <code><a href="combineRegions.html">combineRegions()</a></code>, <code><a href="neighbours.html">neighbours()</a></code>, <code><a href="locate.html">locate()</a></code>,
 <code><a href="geocode.html">geocode()</a></code>.</p>

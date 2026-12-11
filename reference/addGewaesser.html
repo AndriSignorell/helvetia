@@ -11,7 +11,7 @@ a glance."><meta property="og:image" content="https://andrisignorell.github.io/h
 
     <a class="navbar-brand me-2" href="../index.html">helvetia</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,8 +49,8 @@ a glance.</p>
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">addGewaesser</span><span class="op">(</span></span>
-<span>  lakes <span class="op">=</span> <span class="fl">1</span>,</span>
-<span>  rivers <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">5</span>,</span>
+<span>  lakes <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  rivers <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  col <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  border <span class="op">=</span> <span class="st">"lightskyblue3"</span>,</span>
 <span>  lwd <span class="op">=</span> <span class="fl">1</span>,</span>
@@ -65,13 +65,14 @@ a glance.</p>
 
 
 <dl><dt id="arg-lakes">lakes<a class="anchor" aria-label="anchor" href="#arg-lakes"></a></dt>
-<dd><p>lake size categories to draw, 1 (largest) or 2; <code>NULL</code> for
-none.</p></dd>
+<dd><p>lake size categories to draw, 1 (largest) or 2. <code>TRUE</code>
+(default) draws the largest lakes (category 1), <code>FALSE</code> or <code>NA</code> none.</p></dd>
 
 
 <dt id="arg-rivers">rivers<a class="anchor" aria-label="anchor" href="#arg-rivers"></a></dt>
-<dd><p>river size categories to draw, 1 (largest) to 5; <code>NULL</code>
-for none.</p></dd>
+<dd><p>river size categories to draw, 1 (largest) to 5. <code>TRUE</code>
+draws the major rivers (categories 1 and 2), <code>FALSE</code> (default) or <code>NA</code>
+none.</p></dd>
 
 
 <dt id="arg-col">col<a class="anchor" aria-label="anchor" href="#arg-col"></a></dt>
@@ -117,7 +118,8 @@ there is none); give it explicitly when the map was drawn otherwise.</p></dd>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="plotMap.html">plotMap</a></span><span class="op">(</span><span class="st">"kanton"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu">addGewaesser</span><span class="op">(</span>lakes <span class="op">=</span> <span class="fl">1</span>, rivers <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">addGewaesser</span><span class="op">(</span><span class="op">)</span>                          <span class="co"># largest lakes</span></span></span>
+<span class="r-in"><span><span class="fu">addGewaesser</span><span class="op">(</span>lakes <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">2</span>, rivers <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="co"># all lakes, major rivers</span></span></span>
 <span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

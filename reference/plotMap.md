@@ -66,12 +66,12 @@ plotMap(
   of labels along `id`, or a list holding such a value (unnamed or as
   `text`) and further arguments of
   [`text()`](https://rdrr.io/r/graphics/text.html) (`cex`, `col`,
-  `font`, `adj`, `pos`, `offset`); `FALSE` draws none.
+  `font`, `adj`, `pos`, `offset`); `FALSE` or `NA` draw none.
 
 - vegetation:
 
   the vegetation area of ThemaKart maps: `TRUE` draws it with default
-  colours, `FALSE`, `NULL` or `NA` draw none, a list
+  colours, `FALSE` or `NA` draw none, a list
   `list(col = , border = , lwd = )` sets its style.
 
 - add:
@@ -80,8 +80,8 @@ plotMap(
 
 - stamp:
 
-  source note of ThemaKart maps: `TRUE` draws it, `FALSE`, `NULL` or
-  `NA` suppress it, a list passes arguments to
+  source note of ThemaKart maps: `TRUE` draws it, `FALSE` or `NA`
+  suppress it, a list passes arguments to
   [`stampBfs()`](https://andrisignorell.github.io/helvetia/reference/stampBfs.md).
   Ignored with `add = TRUE` and for maps of other sources.
 
@@ -93,8 +93,8 @@ plotMap(
 
 ## Value
 
-Invisibly, a data.frame with the id and the label coordinates `x`, `y`
-of the units in `id`, for use with
+Invisibly, a data.frame with the id and the label coordinates `x_n`,
+`y_n` of the units in `id`, for use with
 [`text()`](https://rdrr.io/r/graphics/text.html).
 
 ## Details

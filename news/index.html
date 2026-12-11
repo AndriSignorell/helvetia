@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">helvetia</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -35,6 +35,21 @@
       <small>Source: <a href="https://github.com/AndriSignorell/helvetia/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.1.9" id="helvetia-019">helvetia 0.1.9<a class="anchor" aria-label="anchor" href="#helvetia-019"></a></h2>
+<p>Compliance with the suite design rules 0.7.6. All changes are breaking.</p>
+<ul><li>Flexible arguments (rules 6.3): <code>FALSE</code> and <code>NA</code> mean “nothing”, <code>NULL</code> no longer does. <code>plotMap(vegetation = , stamp = )</code> reject <code>NULL</code>; <code>labels</code> and <code>main</code> also accept <code>NA</code>.</li>
+<li>
+<code>addGewaesser(lakes = TRUE, rivers = FALSE)</code>: <code>TRUE</code> draws the default selection (lakes: category 1; rivers: categories 1 and 2), <code>FALSE</code> or <code>NA</code> none, a vector exactly these categories. Before, the defaults were <code>lakes = 1, rivers = 1:5</code> and <code>NULL</code> meant none. Invalid categories are an error.</li>
+<li>Data columns carry a type suffix (rules 3.4): <code>x</code>, <code>y</code> are now <code>x_n</code>, <code>y_n</code> in <code><a href="../reference/geocode.html">geocode()</a></code>, <code><a href="../reference/locate.html">locate()</a></code> and the return value of <code><a href="../reference/plotMap.html">plotMap()</a></code>; <code><a href="../reference/themakartSets.html">themakartSets()</a></code> returns <code>url_x</code> instead of <code>url</code>; <code><a href="../reference/arealGemeinde.html">arealGemeinde()</a></code> returns <code>area_ha_n</code> instead of <code>area_ha</code> (and <code>diff_ha_n</code> in the attribute <code>"sumCheck"</code>).</li>
+<li>
+<code><a href="../reference/combineRegions.html">combineRegions()</a></code> returns the group in <code>region_id</code> instead of <code>groups</code>, like the regions of <code><a href="../reference/geoThemakart.html">geoThemakart()</a></code>.</li>
+<li>Codes the package defines are kebab-case (rules 3.4): the standards of <code><a href="../reference/stdPop.html">stdPop()</a></code> are <code>"esp-2013"</code>, <code>"esp-1976"</code>, <code>"who-2000"</code>, <code>"segi-1960"</code> (were <code>"ESP2013"</code>, …); <code><a href="../reference/stdPopCH.html">stdPopCH()</a></code> gives <code>standard_c = "ch-2024"</code> (was <code>"CH2024"</code>). This applies to <code>standard</code> and <code>breaks</code> as well.</li>
+<li>
+<code><a href="../reference/geo-boundaries.html">geoGemeinde()</a></code>, <code><a href="../reference/geo-boundaries.html">geoBezirk()</a></code> and <code><a href="../reference/geo-boundaries.html">geoKanton()</a></code> default to <code>crs = 2056</code>, like <code><a href="../reference/geoThemakart.html">geoThemakart()</a></code> and <code><a href="../reference/geoGewaesser.html">geoGewaesser()</a></code>; the default is visible in the signature instead of behind <code>NULL</code>.</li>
+<li>Concepts from the suite vocabulary only: <code>standardization</code> (was <code>standardisation</code>); <code>mortality</code> dropped from <code><a href="../reference/popBalance.html">popBalance()</a></code>.</li>
+<li>The package overview lists <code><a href="../reference/popKanton.html">popKanton()</a></code>, <code><a href="../reference/stdPop.html">stdPop()</a></code> and <code><a href="../reference/stdPopCH.html">stdPopCH()</a></code>.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.7" id="helvetia-017">helvetia 0.1.7<a class="anchor" aria-label="anchor" href="#helvetia-017"></a></h2>
 <ul><li>New <code><a href="../reference/stdPop.html">stdPop()</a></code>: standard populations for direct age-standardisation, shipped with the package: European Standard Population 2013 (Eurostat, default) and 1976, WHO World Standard 2000–2025 and Segi 1960. Columns <code>age_from_n</code>, <code>age_to_n</code> (<code>NA</code> for the open top class), <code>weight_n</code> as published and <code>prop_n</code> (normalised; the WHO weights add up to 100 035).</li>

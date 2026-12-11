@@ -11,7 +11,7 @@ geocoded addresses to municipalities, or to identify a unit on a map."><meta pro
 
     <a class="navbar-brand me-2" href="../index.html">helvetia</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -83,8 +83,8 @@ the row order of <code>map</code>, <code>"na"</code> assigns none, <code>"error"
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A data.frame with one row per point, in input order: <code>x</code>, <code>y</code>,
-<code>n_treffer_n</code> (number of units containing the point) and the
+    <p>A data.frame with one row per point, in input order: <code>x_n</code>,
+<code>y_n</code>, <code>n_treffer_n</code> (number of units containing the point) and the
 attributes of the assigned unit. Points outside all units and points
 with missing coordinates (e.g. failed <code><a href="geocode.html">geocode()</a></code> matches) get <code>NA</code>
 attributes; the latter have <code>n_treffer_n = NA</code>.</p>

@@ -1,5 +1,57 @@
 # Changelog
 
+## helvetia 0.1.9
+
+Compliance with the suite design rules 0.7.6. All changes are breaking.
+
+- Flexible arguments (rules 6.3): `FALSE` and `NA` mean “nothing”,
+  `NULL` no longer does. `plotMap(vegetation = , stamp = )` reject
+  `NULL`; `labels` and `main` also accept `NA`.
+- `addGewaesser(lakes = TRUE, rivers = FALSE)`: `TRUE` draws the default
+  selection (lakes: category 1; rivers: categories 1 and 2), `FALSE` or
+  `NA` none, a vector exactly these categories. Before, the defaults
+  were `lakes = 1, rivers = 1:5` and `NULL` meant none. Invalid
+  categories are an error.
+- Data columns carry a type suffix (rules 3.4): `x`, `y` are now `x_n`,
+  `y_n` in
+  [`geocode()`](https://andrisignorell.github.io/helvetia/reference/geocode.md),
+  [`locate()`](https://andrisignorell.github.io/helvetia/reference/locate.md)
+  and the return value of
+  [`plotMap()`](https://andrisignorell.github.io/helvetia/reference/plotMap.md);
+  [`themakartSets()`](https://andrisignorell.github.io/helvetia/reference/themakartSets.md)
+  returns `url_x` instead of `url`;
+  [`arealGemeinde()`](https://andrisignorell.github.io/helvetia/reference/arealGemeinde.md)
+  returns `area_ha_n` instead of `area_ha` (and `diff_ha_n` in the
+  attribute `"sumCheck"`).
+- [`combineRegions()`](https://andrisignorell.github.io/helvetia/reference/combineRegions.md)
+  returns the group in `region_id` instead of `groups`, like the regions
+  of
+  [`geoThemakart()`](https://andrisignorell.github.io/helvetia/reference/geoThemakart.md).
+- Codes the package defines are kebab-case (rules 3.4): the standards of
+  [`stdPop()`](https://andrisignorell.github.io/helvetia/reference/stdPop.md)
+  are `"esp-2013"`, `"esp-1976"`, `"who-2000"`, `"segi-1960"` (were
+  `"ESP2013"`, …);
+  [`stdPopCH()`](https://andrisignorell.github.io/helvetia/reference/stdPopCH.md)
+  gives `standard_c = "ch-2024"` (was `"CH2024"`). This applies to
+  `standard` and `breaks` as well.
+- [`geoGemeinde()`](https://andrisignorell.github.io/helvetia/reference/geo-boundaries.md),
+  [`geoBezirk()`](https://andrisignorell.github.io/helvetia/reference/geo-boundaries.md)
+  and
+  [`geoKanton()`](https://andrisignorell.github.io/helvetia/reference/geo-boundaries.md)
+  default to `crs = 2056`, like
+  [`geoThemakart()`](https://andrisignorell.github.io/helvetia/reference/geoThemakart.md)
+  and
+  [`geoGewaesser()`](https://andrisignorell.github.io/helvetia/reference/geoGewaesser.md);
+  the default is visible in the signature instead of behind `NULL`.
+- Concepts from the suite vocabulary only: `standardization` (was
+  `standardisation`); `mortality` dropped from
+  [`popBalance()`](https://andrisignorell.github.io/helvetia/reference/popBalance.md).
+- The package overview lists
+  [`popKanton()`](https://andrisignorell.github.io/helvetia/reference/popKanton.md),
+  [`stdPop()`](https://andrisignorell.github.io/helvetia/reference/stdPop.md)
+  and
+  [`stdPopCH()`](https://andrisignorell.github.io/helvetia/reference/stdPopCH.md).
+
 ## helvetia 0.1.7
 
 - New

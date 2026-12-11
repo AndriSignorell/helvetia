@@ -43,7 +43,7 @@ locate(
 
 ## Value
 
-A data.frame with one row per point, in input order: `x`, `y`,
+A data.frame with one row per point, in input order: `x_n`, `y_n`,
 `n_treffer_n` (number of units containing the point) and the attributes
 of the assigned unit. Points outside all units and points with missing
 coordinates (e.g. failed
