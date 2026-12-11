@@ -1,3 +1,17 @@
+# helvetia 0.1.7
+
+* New `stdPop()`: standard populations for direct age-standardisation,
+  shipped with the package: European Standard Population 2013 (Eurostat,
+  default) and 1976, WHO World Standard 2000--2025 and Segi 1960. Columns
+  `age_from_n`, `age_to_n` (`NA` for the open top class), `weight_n` as
+  published and `prop_n` (normalised; the WHO weights add up to 100 035).
+* New `stdPopCH()`: the Swiss permanent resident population of a year
+  (sum of `popKanton()` over the cantons) as standard population, by age
+  or by sex and age, weights scaled to 100 000.
+* Both take `breaks` to merge age classes (never split), given as lower
+  bounds or as the name of a standard, e.g. `stdPopCH(2024, breaks =
+  "ESP2013")` or `stdPop("ESP2013", breaks = "ESP1976")` for a top class 85+.
+
 # helvetia 0.1.3
 
 * New `popBalance()`: the demographic balance of Switzerland by year,

@@ -52,7 +52,7 @@
 #'
 #' @importFrom graphics par plot strheight strwidth text title locator
 #' @importFrom grDevices col2rgb rgb xy.coords
-#' @importFrom stats na.omit setNames
+#' @importFrom stats aggregate na.omit setNames
 #' @importFrom utils capture.output head modifyList packageVersion read.csv
 #'   read.csv2 unzip
 #' @keywords internal

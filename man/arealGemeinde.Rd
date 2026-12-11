@@ -84,7 +84,9 @@ Other swiss.statistics:
 \code{\link[=noas]{noas()}},
 \code{\link[=popBalance]{popBalance()}},
 \code{\link[=popGemeinde]{popGemeinde()}},
-\code{\link[=popKanton]{popKanton()}}
+\code{\link[=popKanton]{popKanton()}},
+\code{\link[=stdPop]{stdPop()}},
+\code{\link[=stdPopCH]{stdPopCH()}}
 }
 \concept{land-use}
 \concept{missing-value}

@@ -2,7 +2,7 @@ Package: helvetia
 Type: Package
 Title: Consistent Access to Swiss Public Statistics, Regional
         Classifications and Spatial Data
-Version: 0.1.6
+Version: 0.1.8
 Authors@R: c(
     person("Andri", "Signorell", email = "andri@signorell.net",
            role = c("aut", "cre"), comment = c(ORCID = "0000-0003-4311-1969")),
@@ -16,8 +16,10 @@ Description: Standardised access to official Swiss municipality registers
     use statistics ('Arealstatistik', nomenclature 'NOAS04'), together with
     the generalised map geometries of the Swiss Federal Statistical Office
     ('ThemaKart') with tools to draw thematic maps, and the health insurance
-    premium regions of the Federal Office of Public Health; supersedes
-    'bfsMaps'.
+    premium regions of the Federal Office of Public Health, and standard
+    populations for age-standardisation (European Standard Population 2013
+    and 1976, WHO and Segi world standards, Swiss population of a year);
+    supersedes 'bfsMaps'.
     All sources are mapped to a common, historicisable data model with
     explicit reference dates, validated keys, local caching and source
     metadata.

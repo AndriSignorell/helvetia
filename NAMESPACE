@@ -26,6 +26,8 @@ export(praemienregion)
 export(raumgliederung)
 export(sourceInfo)
 export(stampBfs)
+export(stdPop)
+export(stdPopCH)
 export(themakartSets)
 importFrom(grDevices,
   col2rgb,
@@ -42,6 +44,7 @@ importFrom(graphics,
   title
 )
 importFrom(stats,
+  aggregate,
   na.omit,
   setNames
 )

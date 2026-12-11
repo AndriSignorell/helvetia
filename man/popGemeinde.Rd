@@ -92,7 +92,9 @@ Other swiss.statistics:
 \code{\link[=arealGemeinde]{arealGemeinde()}},
 \code{\link[=noas]{noas()}},
 \code{\link[=popBalance]{popBalance()}},
-\code{\link[=popKanton]{popKanton()}}
+\code{\link[=popKanton]{popKanton()}},
+\code{\link[=stdPop]{stdPop()}},
+\code{\link[=stdPopCH]{stdPopCH()}}
 }
 \concept{demographics}
 \concept{municipality}

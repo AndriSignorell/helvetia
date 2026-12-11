@@ -79,7 +79,9 @@ Other swiss.statistics:
 \code{\link[=arealGemeinde]{arealGemeinde()}},
 \code{\link[=noas]{noas()}},
 \code{\link[=popBalance]{popBalance()}},
-\code{\link[=popGemeinde]{popGemeinde()}}
+\code{\link[=popGemeinde]{popGemeinde()}},
+\code{\link[=stdPop]{stdPop()}},
+\code{\link[=stdPopCH]{stdPopCH()}}
 }
 \concept{canton}
 \concept{demographics}
