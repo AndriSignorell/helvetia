@@ -2,8 +2,17 @@
 #'
 #' Geocodes addresses with the search service of the Swiss federal geoportal
 #' (api3.geo.admin.ch, origin `address`, based on the federal building and
-#' dwelling register). Use it to place customers, patients or sites on a map
-#' and, with [locate()], to assign them to municipalities.
+#' dwelling register). Use it to place sites such as practices, hospitals or
+#' schools on a map and, with [locate()], to assign them to municipalities.
+#'
+#' **Every address is sent to an external service.** Each element of `x`
+#' is transmitted to api3.geo.admin.ch as a separate request. Do not
+#' geocode addresses of persons (patients, insured persons, customers)
+#' this way unless the legal basis and data protection rules of the data
+#' permit a transfer to this service. Error messages name the host, the
+#' HTTP status and the position of the address in `x`, never the address
+#' itself or the response of the service, so that logs of automated runs
+#' do not contain it.
 #'
 #' Coordinates are returned in LV95 (EPSG:2056) with `x_n` as easting and
 #' `y_n` as northing, matching the maps of this package, and as WGS84 latitude and
@@ -34,10 +43,13 @@ geocode <- function(x, output = c("data.frame", "sf")) {
   if (!is.character(x) || !length(x))
     stop("Argument 'x' must be a non-empty character vector.", call. = FALSE)
   url <- "https://api3.geo.admin.ch/rest/services/api/SearchServer"
-  rows <- lapply(x, function(a) {
+  rows <- lapply(seq_along(x), function(i) {
+    a <- x[[i]]
     if (is.na(a)) return(.parseGeocode(list(), NA_character_))
-    js <- .httpJson(url, query = list(searchText = a, origins = "address",
-                                      type = "locations", sr = "2056"))
+    js <- tryCatch(
+      .httpJson(url, query = list(searchText = a, origins = "address",
+                                  type = "locations", sr = "2056")),
+      error = function(e) .geocodeError(e, i, length(x)))
     .parseGeocode(js, a)
   })
   out <- .attachSourceMetadata(.resetRownames(do.call(rbind, rows)),
@@ -70,4 +82,19 @@ geocode <- function(x, output = c("data.frame", "sf")) {
   out$lat_n <- num(a$lat)
   out$lon_n <- num(a$lon)
   out
+}
+
+
+# The original condition carries the request URL (with the address as
+# searchText) and possibly the response body echoing it; report only host,
+# HTTP status and position.
+.geocodeError <- function(e, i, n) {
+  status <- regmatches(conditionMessage(e),
+                       regexpr("(?<=HTTP )[0-9]{3}", conditionMessage(e),
+                               perl = TRUE))
+  stop(sprintf(paste("Argument 'x': geocoding of address %d of %d failed",
+                     "(api3.geo.admin.ch, %s)."), i, n,
+               if (length(status)) paste("HTTP status", status)
+               else "no connection"),
+       call. = FALSE)
 }

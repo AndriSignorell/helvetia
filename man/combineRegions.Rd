@@ -21,7 +21,11 @@ regions (\code{split_l} in \code{\link[=praemienregion]{praemienregion()}}).}
 }
 \value{
 An \code{sf} object with one row per group: the column \code{region_id}
-(the group, sorted) and the unioned geometry.
+(the group, sorted) and the unioned geometry, in the CRS of \code{map}.
+Without any group (all \code{NA}) the result has no rows. Ids in \code{id} that
+are not in the map are reported by a warning and ignored. A map
+derived from ThemaKart geometries keeps their source metadata, and
+\code{\link[=plotMap]{plotMap()}} adds the source note for it.
 }
 \description{
 Unions the geometries of a map by a grouping, e.g. municipalities to

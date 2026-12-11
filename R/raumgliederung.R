@@ -44,7 +44,7 @@ raumgliederung <- function(date = NULL, typology = NULL,
                   cache = cache, refresh = refresh, fetch = function() {
     raw <- .agvchRequest("levels", labelLanguages = lang,
                          date = .agvchDate(date))
-    .attachSourceMetadata(raw, .agvchMeta(attr(raw, "url"), format(date)))
+    .attachSourceMetadata(raw, .agvchMeta(attr(raw, "url", exact = TRUE), format(date)))
   })
   .parseAgvchLevels(wide, date, typology)
 }

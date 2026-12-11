@@ -16,4 +16,8 @@ skip_if_not_live <- function() {
 }
 
 # design rules 3.3 (I): surface partial argument matches in the tests
-options(warnPartialMatchArgs = TRUE)
+# partial matching of arguments, attributes and list elements must not
+# go unnoticed (design rules 3.3 I): attr(x, "themakart") once returned
+# the attribute "themakartBase"
+options(warnPartialMatchArgs = TRUE, warnPartialMatchAttr = TRUE,
+        warnPartialMatchDollar = TRUE)

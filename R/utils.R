@@ -19,14 +19,39 @@
 
 
 # Coerce a reference date argument (Date or "YYYY-MM-DD") to a single Date.
+# Strings must be exactly YYYY-MM-DD and a valid calendar date: as.Date()
+# alone reads "01-02-2024" as the year 1 and ignores trailing text.
 .asDate <- function(x, name = "date", default = Sys.Date()) {
   if (is.null(x)) return(as.Date(default))
   if (inherits(x, "POSIXt")) x <- as.Date(x)
-  if (is.character(x)) x <- as.Date(x, optional = TRUE)
+  if (is.character(x) && length(x) == 1L && !is.na(x) &&
+      grepl("^[0-9]{4}-[0-9]{2}-[0-9]{2}$", x)) {
+    d <- as.Date(x, format = "%Y-%m-%d", optional = TRUE)
+    x <- if (!is.na(d) && format(d, "%Y-%m-%d") == x) d else as.Date(NA)
+  }
   if (!inherits(x, "Date") || length(x) != 1L || is.na(x))
     stop(sprintf("Argument '%s' must be a single Date or \"YYYY-MM-DD\".",
                  name), call. = FALSE)
   x
+}
+
+
+# Resolve a multiple selection against its choices element by element.
+# match.arg(several.ok = TRUE) silently drops invalid entries as long as
+# one is valid; here every entry must match a choice exactly or as an
+# unambiguous abbreviation, otherwise the call stops naming the argument
+# and the offending values.
+.matchChoices <- function(x, choices, name) {
+  if (!is.character(x) || !length(x) || anyNA(x))
+    stop(sprintf("Argument '%s' must be a character vector without NA.",
+                 name), call. = FALSE)
+  i <- pmatch(x, choices, duplicates.ok = TRUE)
+  if (anyNA(i))
+    stop(sprintf("Argument '%s': unknown or ambiguous value(s) %s; use %s.",
+                 name, paste(dQuote(x[is.na(i)], FALSE), collapse = ", "),
+                 paste(dQuote(choices, FALSE), collapse = ", ")),
+         call. = FALSE)
+  unique(choices[i])
 }
 
 

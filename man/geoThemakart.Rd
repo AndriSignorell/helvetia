@@ -65,9 +65,13 @@ downloads it anew and replaces the cached archive only after the new one
 has been verified; on failure the cached set is kept with a warning.
 A set holds the geometries of its own stand (and possibly a few older
 ones). Without \code{setYear}, the sets are searched for the most recent stand
-on or before \code{date}: first the set of the year of \code{date}, then the newer
-sets, then the older ones; each set searched is downloaded once. Without
-\code{date} the most recent set is used. The stand found is returned in
+on or before \code{date}: the set of the year of \code{date}, all newer sets (a
+newer set can hold an intermediate stand) and the older sets, stopping
+at an exact match and before older sets that cannot hold a later stand
+than the one found. A set that cannot be read (e.g. offline and not
+cached) is skipped with a warning naming it. Each set searched is
+downloaded once. Without \code{date} the most
+recent set is used. The stand found is returned in
 \code{stand_d} and reported by a message if it differs from \code{date}. To use an already
 unpacked set, e.g. from a former bfsMaps installation, set
 \verb{options(helvetia.themakartDir = <path>)} and optionally

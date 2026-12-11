@@ -75,14 +75,15 @@ arealGemeinde <- function(period = NULL, nClasses = 17, checkSums = TRUE,
   nom <- noas(c(4L, nClasses), cache = cache, refresh = refresh)
 
   out <- .cached("area", per$x,
-                 c("level", nClasses, st$regionCodelist), cache = cache,
-                 refresh = refresh, fetch = function() {
+                 c("level", nClasses, st$regionCodelist, .areaFormat),
+                 cache = cache, refresh = refresh, validate = .validAreaBlock,
+                 fetch = function() {
     key <- list(NOAS = nom$noas_c, PERIOD = per$code)
     raw <- .sdmxData(.areaFlow, key, st$dims$id)
     res <- .parseArea(raw, nom, per$x, st$gemStand)
     .attachSourceMetadata(res, .sourceMeta(
       "BFS Arealstatistik, SDMX dataflow CH1.AREA/DF_AREA_NOAS 1.1.0",
-      attr(raw, "url"), version = per$x,
+      attr(raw, "url", exact = TRUE), version = per$x,
       notes = sprintf("region codelist %s", st$regionCodelist)))
   })
 
@@ -94,7 +95,7 @@ arealGemeinde <- function(period = NULL, nClasses = 17, checkSums = TRUE,
 
   .validateUniqueKey(res, c("period_x", "gem_stand_d", "gem_id", "noas_c"),
                      "arealGemeinde()")
-  sc <- attr(res, "sumCheck")
+  sc <- attr(res, "sumCheck", exact = TRUE)
   res <- .attachSourceMetadata(.resetRownames(res), sourceInfo(out))
   attr(res, "sumCheck") <- sc
   res
@@ -102,6 +103,19 @@ arealGemeinde <- function(period = NULL, nClasses = 17, checkSums = TRUE,
 
 
 .areaFlow <- "CH1.AREA,DF_AREA_NOAS,1.1.0"
+
+# Format version of the cached results; increase it whenever the columns
+# change, so entries of older package versions are not read (v2: area_ha_n).
+.areaFormat <- "v2"
+
+.areaCols <- c("period_x", "gem_stand_d", "gem_id", "noas_c", "noas_n",
+               "noas_x", "area_ha_n", "value_status_c", "obs_status_c",
+               "flight_year_x")
+
+.validAreaBlock <- function(x) {
+  is.data.frame(x) && identical(names(x), .areaCols) &&
+    inherits(sourceInfo(x), "SourceInfo")
+}
 
 
 .areaStructure <- function() {

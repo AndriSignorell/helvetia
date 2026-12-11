@@ -295,3 +295,69 @@ test_that(".isNone reads FALSE and a single NA as nothing, NULL not", {
   expect_false(isNone(c(NA, NA)))
   expect_false(isNone(list(NA)))
 })
+
+
+test_that("stampBfs writes no invented year", {
+  expect_identical(helvetia:::.bfsNote(NA),
+                   "Kartengrundlage:\n\u00a9 BFS, ThemaKart")
+  expect_match(helvetia:::.bfsNote(2023L), "ThemaKart, 2023$")
+  withr::local_pdf(NULL)
+  plot(1)
+  old <- helvetia:::.helvetiaEnv$lastSet
+  withr::defer(assign("lastSet", old, envir = helvetia:::.helvetiaEnv))
+  assign("lastSet", NULL, envir = helvetia:::.helvetiaEnv)
+  expect_silent(stampBfs())
+  expect_silent(stampBfs(year = NA))
+  expect_error(stampBfs(year = "2023x"), "'year'")
+})
+
+
+test_that("a derived map is told apart from its ThemaKart base map", {
+  local_themakart()
+  reg <- combineRegions(geoKanton(), c("A", "A", "B"))
+  expect_null(attr(reg, "themakart", exact = TRUE))
+  expect_null(helvetia:::.mapCompanion(reg))     # no label points of the base
+  expect_identical(helvetia:::.mapThemakartYear(reg), 2023L)
+  withr::local_pdf(NULL)
+  expect_no_warning(plotMap(reg))                # partial matching is on
+})
+
+test_that("an older set with a later stand is still searched", {
+  local_no_themakart_dir()
+  root <- withr::local_tempdir()
+  write_layer <- function(year, day) {
+    d <- file.path(root, year)
+    dir.create(d)
+    sf::st_write(sf::st_sf(id = 1L, geometry = square_sfc(2600000, 1200000)),
+                 file.path(d, paste0("K4polg", day, "gf_ch2007Poly.shp")),
+                 quiet = TRUE)
+  }
+  write_layer(2021, "20210101")
+  write_layer(2022, "20200101")
+  local_mocked_bindings(
+    themakartSets = function(...) data.frame(set_n = c(2021L, 2022L)),
+    .themakartDir = function(setYear, cache, refresh)
+      list(dir = file.path(root, setYear),
+           set = list(set_n = setYear, url_x = "x")))
+  g <- suppressMessages(geoGemeinde("2022-06-01"))
+  expect_equal(unique(g$stand_d), as.Date("2021-01-01"))
+})
+
+test_that("an unreachable newer set does not end the search", {
+  local_no_themakart_dir()
+  root <- withr::local_tempdir()
+  d <- file.path(root, "2022")
+  dir.create(d)
+  sf::st_write(sf::st_sf(id = 1L, geometry = square_sfc(2600000, 1200000)),
+               file.path(d, "K4polg20220101gf_ch2007Poly.shp"), quiet = TRUE)
+  local_mocked_bindings(
+    themakartSets = function(...) data.frame(set_n = c(2022L, 2023L)),
+    .themakartDir = function(setYear, cache, refresh) {
+      if (setYear == 2023L) stop("offline, set 2023 not cached")
+      list(dir = file.path(root, setYear),
+           set = list(set_n = setYear, url_x = "x"))
+    })
+  expect_warning(g <- suppressMessages(geoGemeinde("2022-06-01")),
+                 "set 2023 \\(offline")
+  expect_equal(unique(g$stand_d), as.Date("2022-01-01"))
+})

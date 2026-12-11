@@ -52,10 +52,13 @@ local_balance_mocks <- function(env = parent.frame()) {
   calls$n <- 0L
   local_mocked_bindings(
     .bfsMetadata = function(url) balMeta(),
+    # a complete grid of the requested cells; the parser itself is tested
+    # with the (partial) response fixture above
     .bfsQuery = function(url, query) {
       calls$n <- calls$n + 1L
       calls$query <- query
-      df <- helvetia:::.parseBfsData(read_fixture_json("pxweb_balance_data.json"))
+      df <- expand.grid(query, stringsAsFactors = FALSE)
+      df$value <- seq_len(nrow(df))
       attr(df, "queries") <- "{\"query\":[]}"
       df
     }, .env = env)
@@ -67,8 +70,9 @@ test_that("popBalance: deaths by default, filters on the cached year", {
   d <- popBalance(2025)
   expect_identical(unique(d$component_c), "deaths")
   expect_identical(unique(d$nat_c), "total")
-  expect_identical(nrow(d), 6L)
-  expect_identical(sum(d$ch_n, na.rm = TRUE), 3168L)
+  expect_identical(nrow(d), 8L)                   # 2 sexes x 4 age codes
+  expect_identical(unique(d$jahr_n), 2025L)
+  expect_false(anyNA(d$ch_n))
   # the whole year is requested once, all components and nationalities
   expect_identical(lengths(unname(calls$query)), c(1L, 3L, 2L, 4L, 14L))
 
@@ -84,8 +88,8 @@ test_that("popBalance: deaths by default, filters on the cached year", {
 test_that("popBalance: arguments are validated", {
   local_balance_mocks()
   expect_error(popBalance(2025.5), "'year'")
-  expect_error(popBalance(2025, component = "death-rate"), "should be one of")
-  expect_error(popBalance(2025, nationality = "eu"), "should be one of")
+  expect_error(popBalance(2025, component = "death-rate"), "'component'")
+  expect_error(popBalance(2025, nationality = "eu"), "'nationality'")
   expect_error(popBalance(1960), "not available")
 })
 

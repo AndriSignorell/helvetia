@@ -49,7 +49,8 @@ gemeinde <- function(date = NULL, cache = TRUE, refresh = FALSE) {
           refresh = refresh, fetch = function() {
     raw <- .agvchRequest("snapshot", date = .agvchDate(date))
     out <- .parseAgvchSnapshot(raw, date)
-    .attachSourceMetadata(out, .agvchMeta(attr(raw, "url"), format(date)))
+    .attachSourceMetadata(out, .agvchMeta(attr(raw, "url", exact = TRUE),
+                                          format(date)))
   })
 }
 

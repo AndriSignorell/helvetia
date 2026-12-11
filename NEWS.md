@@ -1,3 +1,103 @@
+# helvetia 0.1.11
+
+Fixes from the second review.
+
+* Attributes the package sets are read with `exact = TRUE`. With partial
+  matching, `attr(map, "themakart")` returned the attribute
+  `themakartBase` of a map derived with `combineRegions()`, so that
+  `plotMap()` looked for label points and the vegetation area of the base
+  map. The tests now run with `warnPartialMatchAttr`,
+  `warnPartialMatchDollar` and `warnPartialMatchArgs`.
+* `cacheList()` and `cacheClear()` accept only the version directories
+  each source writes (e.g. `pxweb/px-x-*`, `area/2013_18`,
+  `themakart/2023`) and, for ThemaKart, only `set.zip`, `set.rds` and
+  `index.rds`. A file such as `area/analysis/my-model.rds` is no longer
+  taken for a cache entry.
+* ThemaKart stand search: older sets are searched as long as they can hold
+  a later stand than the one found (a set holds no stand after the end of
+  its year). A set that cannot be read, e.g. offline and not cached, is
+  skipped with a warning naming it instead of ending the search.
+* The ThemaKart archive is downloaded to a unique temporary file and its
+  metadata written atomically, as the other cache entries.
+
+# helvetia 0.1.10
+
+Fixes from the code review of 0.1.9.
+
+## Data safety
+
+* `cacheList()` and `cacheClear()` touch only files helvetia writes itself:
+  `<source>/<version>/*.rds` for the known sources and the ThemaKart
+  archives `themakart/<set>/set.zip` (now also listed). Other files in the
+  cache directory or its source folders are left alone; symbolic links
+  are not followed. Before, `cacheClear()` removed every file below the
+  cache directory, which with `options(helvetia.cacheDir = ".")` could hit
+  unrelated work.
+* Cache entries are written to a temporary file and moved into place;
+  downloads use a unique partial file. Concurrent sessions no longer read
+  half-written entries or collide on `.part` files.
+* `geocode()` no longer reports the address in error messages (it was part
+  of the request URL and could be echoed in the response): only host,
+  HTTP status and position in `x`. The help states that every address is
+  sent to api3.geo.admin.ch; the example of patients is removed.
+
+## Validation
+
+* `popBalance()` checks every year block for completeness and consistency
+  before caching and when reading it, as `popGemeinde()` does: requested
+  year, columns, known codes, open age class, unique key and one row per
+  component, nationality, sex and age. An incomplete block or one of
+  another year is an error and is not cached; a failed refresh keeps a
+  valid cached block.
+* Multiple selections are matched element by element:
+  `stdPop(c("esp-2013", "esp-2103"))` and
+  `popBalance(component = c("deaths", "birhts"))` (also `nationality`) are
+  errors naming the argument and the unknown values. Before,
+  `match.arg(several.ok = TRUE)` silently dropped them. Unambiguous
+  abbreviations still work; duplicates are dropped. Duplicate years in
+  `popBalance()` are dropped as in `popGemeinde()`.
+* Date arguments must be exactly `"YYYY-MM-DD"` and a valid calendar date.
+  `"01-02-2024"` was read as the year 1, trailing text was ignored.
+* `noas(cache = NA)` and `noas(refresh = 1)` are argument errors instead
+  of falling back to the shipped copy with a message about an unreachable
+  source.
+* PXWeb metadata whose codes and labels differ in length are an error
+  naming the variable.
+
+## Cache formats
+
+* `arealGemeinde()` results are cached under a format version and checked
+  for the current columns; entries written before the renaming to
+  `area_ha_n` are not read.
+* The cached ThemaKart index is checked for `url_x` and source metadata;
+  an index of an older version is not used as offline fallback.
+
+## Maps
+
+* `geoThemakart()` (and thus `geoGemeinde()` etc.) searches the set of the
+  year of `date` and all newer sets for the most recent stand on or before
+  `date`, stopping at an exact match; the older sets only if none holds
+  such a stand. Before, it took the first set with any matching stand. The
+  set catalogue is read once per search.
+* `combineRegions()` returns an empty `sf` in the CRS of the map when all
+  groups are `NA`, warns about ids not in the map, and keeps the source
+  metadata. `plotMap()` adds the ThemaKart source note to maps derived
+  this way.
+* A locally unpacked set without known year: `plotMap()` no longer fails
+  on the source note, which is then written without a year; `stampBfs()`
+  never invents the current year.
+* `geoGewaesser()` reports the time and checksum of the original download.
+* `themakartSets()` carries source metadata.
+
+## Other
+
+* `stdPopCH(population = "non-permanent")` has the code
+  `"ch-YYYY-non-permanent"`, so it cannot be confused with the permanent
+  population after a merge.
+* Examples (help, README, vignette) aggregate with `na.action = na.pass`,
+  report events without age apart, and join the standard population from
+  the standard side.
+
 # helvetia 0.1.9
 
 Compliance with the suite design rules 0.7.6. All changes are breaking.

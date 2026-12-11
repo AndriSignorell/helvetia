@@ -91,19 +91,26 @@
 #' xtabs(prop_n ~ age_from_n + standard_c, std)
 #'
 #' \dontrun{
-#' # direct standardisation of the death rates 2024 with the ESP 2013
+#' # direct standardisation of the death rates 2024 with the ESP 2013;
+#' # its top class 95+ takes the open class 99+ of popBalance()
 #' b <- popBalance(2024, component = c("deaths", "stock-start", "stock-end"))
+#' sum(b$ch_n[is.na(b$age_n) & b$component_c == "deaths"])  # without age
+#' b <- b[!is.na(b$age_n), ]
 #' b$age_from_n <- esp$age_from_n[findInterval(b$age_n, esp$age_from_n)]
-#' a <- aggregate(ch_n ~ component_c + age_from_n, data = b, FUN = sum)
+#' # sum numerators and denominators per class first, then divide
+#' a <- aggregate(ch_n ~ component_c + age_from_n, data = b, FUN = sum,
+#'                na.action = na.pass)
 #' w <- reshape(a, idvar = "age_from_n", timevar = "component_c",
 #'              direction = "wide")
 #' w$rate <- w$ch_n.deaths / ((w$`ch_n.stock-start` + w$`ch_n.stock-end`) / 2)
-#' w <- merge(w, esp)
+#' # left join from the standard: no class and no weight may get lost
+#' w <- merge(esp, w, by = "age_from_n", all.x = TRUE)
+#' stopifnot(!anyNA(w$rate), all(is.finite(w$rate)))
 #' 1e5 * sum(w$rate * w$prop_n)      # deaths per 100 000, ESP 2013
 #' }
 #' @export
 stdPop <- function(standard = "esp-2013", breaks = NULL) {
-  standard <- match.arg(standard, names(.stdPopSources), several.ok = TRUE)
+  standard <- .matchChoices(standard, names(.stdPopSources), "standard")
   tab <- .stdPopTable()
 
   out <- do.call(rbind, lapply(standard, function(s) {
@@ -161,7 +168,8 @@ stdPop <- function(standard = "esp-2013", breaks = NULL) {
 #' @inheritParams popKanton
 #'
 #' @return A data.frame with the columns `standard_c` (`"ch-"` followed by
-#'   the year, e.g. `"ch-2024"`), `jahr_n`, `sex_c` (only with
+#'   the year, e.g. `"ch-2024"`, and `"-non-permanent"` for the
+#'   non-permanent population), `jahr_n`, `sex_c` (only with
 #'   `sex = TRUE`), `age_from_n`,
 #'   `age_to_n` (`NA` for the open top class), `age_open_l`, `ch_n`
 #'   (persons), `weight_n` (scaled to 100 000) and `prop_n` (share, summing
@@ -206,7 +214,10 @@ stdPopCH <- function(year = NULL, sex = FALSE, breaks = NULL,
   names(ch)[names(ch) == "age_n"] <- "age_from_n"
   ch$age_to_n <- ifelse(ch$age_open_l, NA_integer_, ch$age_from_n)
   ch$age_open_l <- NULL
-  ch$standard_c <- paste0("ch-", ch$jahr_n)
+  # the population type is part of the code: both types of a year must stay
+  # distinguishable after a merge
+  ch$standard_c <- paste0("ch-", ch$jahr_n,
+                          if (population == "non-permanent") "-non-permanent")
 
   grp <- c("standard_c", if (sex) "sex_c")
   if (!is.null(breaks)) {

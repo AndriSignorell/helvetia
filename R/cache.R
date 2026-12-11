@@ -61,11 +61,20 @@
     stop(sprintf("Unexpected structure of the %s result.", source),
          call. = FALSE)
 
-  if (cache && (is.null(store) || isTRUE(store(res)))) {
-    dir.create(dirname(path), recursive = TRUE, showWarnings = FALSE)
-    saveRDS(res, path)
-  }
+  if (cache && (is.null(store) || isTRUE(store(res)))) .saveAtomic(res, path)
   res
+}
+
+
+# Write to a temporary file in the same directory and move it into place,
+# so that a concurrent reader never sees a half-written entry.
+.saveAtomic <- function(x, path) {
+  dir.create(dirname(path), recursive = TRUE, showWarnings = FALSE)
+  tmp <- tempfile(paste0(basename(path), "."), tmpdir = dirname(path),
+                  fileext = ".part")
+  on.exit(unlink(tmp), add = TRUE)
+  saveRDS(x, tmp)
+  .moveFile(tmp, path)
 }
 
 
@@ -81,13 +90,21 @@
 #' single result is refreshed with the argument `refresh = TRUE` of the
 #' respective data function.
 #'
+#' Only files helvetia writes itself are listed and removed: the `.rds`
+#' entries in the version directories that each source creates (e.g.
+#' `pxweb/px-x-0102010000_101/`) and the ThemaKart archives (`set.zip`).
+#' Other files and directories, also inside the cache directory or a
+#' source directory, are left alone, and symbolic links are not followed.
+#'
 #' @param source optional source name to restrict the operation to, one of
 #'   `"agvch"`, `"pxweb"`, `"sdmx"`, `"area"`, `"geometry"`, `"themakart"`,
 #'   `"priminfo"`; `NULL` for all sources.
 #'
 #' @return `cacheList()` returns a data.frame with the columns `source`,
-#'   `version`, `file`, `sizeMb` and `modified`. `cacheClear()` returns the
-#'   number of removed files invisibly.
+#'   `version`, `file`, `sizeMb` and `modified`; it is an administrative
+#'   table, not part of the data model, and its columns follow the general
+#'   naming rule. `cacheClear()` returns the number of removed files
+#'   invisibly.
 #'
 #' @family swiss.source
 #' @concept caching
@@ -96,20 +113,15 @@
 #' cacheList()
 #' @export
 cacheList <- function(source = NULL) {
-  root <- .cacheDir()
-  dir <- .cacheSourceDir(source)
-  files <- list.files(dir, pattern = "\\.rds$", recursive = TRUE,
-                      full.names = TRUE)
-  if (!length(files))
+  f <- .cacheFiles(source)
+  if (!nrow(f))
     return(data.frame(source = character(), version = character(),
                       file = character(), sizeMb = numeric(),
                       modified = as.POSIXct(character())))
-  rel <- substring(files, nchar(root) + 2L)
-  parts <- strsplit(rel, "[/\\\\]")
-  info <- file.info(files)
-  data.frame(source   = vapply(parts, `[`, "", 1L),
-             version  = vapply(parts, `[`, "", 2L),
-             file     = vapply(parts, function(p) p[length(p)], ""),
+  info <- file.info(f$path)
+  data.frame(source   = f$source,
+             version  = f$version,
+             file     = basename(f$path),
              sizeMb   = round(info$size / 2^20, 2),
              modified = info$mtime)
 }
@@ -118,15 +130,8 @@ cacheList <- function(source = NULL) {
 #' @rdname cacheList
 #' @export
 cacheClear <- function(source = NULL) {
-  root <- normalizePath(.cacheDir(), winslash = "/", mustWork = FALSE)
-  dir <- .cacheSourceDir(source)
-  files <- list.files(dir, recursive = TRUE, full.names = TRUE)
-  files <- normalizePath(files, winslash = "/", mustWork = FALSE)
-  inside <- startsWith(files, paste0(root, "/"))
-  if (!all(inside))
-    stop("Refusing to remove files outside the cache directory.",
-         call. = FALSE)
-  n <- sum(file.remove(files))
+  f <- .cacheFiles(source)
+  n <- sum(file.remove(f$path))
   message(sprintf("%d cached file(s) removed.", n))
   invisible(n)
 }
@@ -145,13 +150,66 @@ cacheClear <- function(source = NULL) {
 .cacheSources <- c("agvch", "pxweb", "sdmx", "area", "geometry", "themakart",
                    "priminfo")
 
-.cacheSourceDir <- function(source) {
-  root <- .cacheDir()
-  if (is.null(source)) return(root)
+# Version directories each source writes (after .cachePath() cleaning), and
+# the files allowed in them. A directory or file of another name in the
+# cache is not helvetia's and is never listed or removed. Keep in step with
+# the .cached() calls and .themakartDir().
+.cacheLayout <- list(
+  agvch     = list(version = "^(snapshot|mutations|levels)$"),
+  pxweb     = list(version = "^px-x-[0-9]+_[0-9]+$"),
+  sdmx      = list(version = "^(DF|CL)_[A-Z0-9_]+$"),
+  area      = list(version = "^[0-9]{4}_[0-9]{2}$"),
+  geometry  = list(version = "^(stac|swissboundaries3d[A-Za-z0-9._-]*)$"),
+  themakart = list(version = "^(sets|[0-9]{4})$",
+                   file = "^(index\\.rds|set\\.(zip|rds))$"),
+  priminfo  = list(version = "^[0-9]{4}$"))
+
+.checkCacheSource <- function(source) {
+  if (is.null(source)) return(.cacheSources)
   if (!is.character(source) || length(source) != 1L || is.na(source) ||
       !source %in% .cacheSources)
     stop(sprintf("Argument 'source' must be NULL or one of %s.",
                  paste(sprintf("\"%s\"", .cacheSources), collapse = ", ")),
          call. = FALSE)
-  file.path(root, source)
+  source
+}
+
+
+# The files helvetia owns in the cache: <root>/<source>/<version>/<key>.rds
+# for every source, and <root>/themakart/<set>/set.zip. Everything else is
+# not touched, even inside the cache directory: the cache may be set to a
+# directory shared with other files. Paths are checked after normalisation
+# (no symbolic links out of the source directory). Returns a data.frame
+# with path, source and version.
+.cacheFiles <- function(source = NULL) {
+  root <- normalizePath(.cacheDir(), winslash = "/", mustWork = FALSE)
+  out <- lapply(.checkCacheSource(source), function(src) {
+    base <- file.path(root, src)
+    if (!dir.exists(base) || .isLink(base)) return(NULL)
+    lay <- .cacheLayout[[src]]
+    vers <- list.dirs(base, recursive = FALSE, full.names = TRUE)
+    vers <- vers[grepl(lay$version, basename(vers)) & !.isLink(vers)]
+    files <- unlist(lapply(vers, function(v) {
+      f <- list.files(v, pattern = lay$file %||% "\\.rds$", full.names = TRUE)
+      f[!dir.exists(f) & !.isLink(f)]
+    }), use.names = FALSE)
+    if (!length(files)) return(NULL)
+    norm <- normalizePath(files, winslash = "/", mustWork = FALSE)
+    if (!all(startsWith(norm, paste0(normalizePath(base, winslash = "/"), "/"))))
+      stop("Refusing to touch files outside the cache directory.",
+           call. = FALSE)
+    data.frame(path = files, source = src,
+               version = basename(dirname(files)), stringsAsFactors = FALSE)
+  })
+  out <- do.call(rbind, out)
+  if (is.null(out))
+    out <- data.frame(path = character(), source = character(),
+                      version = character(), stringsAsFactors = FALSE)
+  out
+}
+
+
+.isLink <- function(path) {
+  l <- Sys.readlink(path)
+  !is.na(l) & nzchar(l)
 }

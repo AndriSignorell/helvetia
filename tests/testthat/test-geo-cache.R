@@ -50,16 +50,16 @@ test_that("cache: hit, refresh, offline fallback, cache = FALSE", {
   withr::local_options(helvetia.cacheDir = withr::local_tempdir())
   n <- 0
   f <- function() { n <<- n + 1; n }
-  expect_identical(helvetia:::.cached("agvch", "v", "k", f), 1)
-  expect_identical(helvetia:::.cached("agvch", "v", "k", f), 1)            # hit
-  expect_identical(helvetia:::.cached("agvch", "v", "k", f, refresh = TRUE), 2)
+  expect_identical(helvetia:::.cached("agvch", "snapshot", "k", f), 1)
+  expect_identical(helvetia:::.cached("agvch", "snapshot", "k", f), 1)            # hit
+  expect_identical(helvetia:::.cached("agvch", "snapshot", "k", f, refresh = TRUE), 2)
   expect_warning(
-    r <- helvetia:::.cached("agvch", "v", "k", function() stop("offline"),
+    r <- helvetia:::.cached("agvch", "snapshot", "k", function() stop("offline"),
                             refresh = TRUE), "cached copy")
   expect_identical(as.vector(r), 2)
   expect_true(attr(r, "cacheFallback"))
-  expect_identical(helvetia:::.cached("agvch", "v", "k2", f, cache = FALSE), 3)
-  expect_false(file.exists(helvetia:::.cachePath("agvch", "v", "k2")))
+  expect_identical(helvetia:::.cached("agvch", "snapshot", "k2", f, cache = FALSE), 3)
+  expect_false(file.exists(helvetia:::.cachePath("agvch", "snapshot", "k2")))
   expect_identical(nrow(cacheList("agvch")), 1L)
   expect_message(cacheClear("agvch"), "1 cached")
 })
@@ -103,4 +103,41 @@ test_that("live: geoGemeinde()", {
   g <- geoGemeinde(as.Date("2021-01-01"))
   expect_gt(nrow(g), 2000)
   expect_identical(sf::st_crs(g)$epsg, 2056L)
+})
+
+
+test_that("the cache touches only its own files, also in source folders", {
+  root <- withr::local_tempdir()
+  withr::local_options(helvetia.cacheDir = root)
+  helvetia:::.cached("agvch", "snapshot", "2024-01-01", function() 1L)
+  dir.create(file.path(root, "themakart", "2023"), recursive = TRUE)
+  writeLines("zip", file.path(root, "themakart", "2023", "set.zip"))
+  foreign <- c(file.path(root, "agvch", "snapshot", "notes.txt"),
+               file.path(root, "agvch", "readme.rds"),     # not in a version
+               file.path(root, "other", "x.rds"),
+               file.path(root, "area", "analysis", "my-model.rds"),
+               file.path(root, "themakart", "2023", "my-notes.rds"))
+  dir.create(file.path(root, "other"))
+  dir.create(file.path(root, "area", "analysis"), recursive = TRUE)
+  for (f in foreign) writeLines("x", f)
+
+  l <- cacheList()
+  expect_setequal(l$file, c("2024-01-01.rds", "set.zip"))
+  expect_identical(nrow(cacheList("themakart")), 1L)
+  suppressMessages(n <- cacheClear("agvch"))
+  expect_identical(n, 1L)
+  expect_true(all(file.exists(foreign)))
+  suppressMessages(cacheClear())
+  expect_true(all(file.exists(foreign)))
+  expect_identical(nrow(cacheList()), 0L)
+  # no partial files are left behind by the atomic write
+  expect_length(list.files(root, "\\.part$", recursive = TRUE), 0L)
+})
+
+
+test_that("dates must be exact calendar dates", {
+  expect_identical(helvetia:::.asDate("2024-02-29"), as.Date("2024-02-29"))
+  expect_error(helvetia:::.asDate("2023-02-29"), "date")
+  expect_error(helvetia:::.asDate(c("2024-01-01", "2024-01-02")), "date")
+  expect_error(helvetia:::.asDate(NA_character_), "date")
 })

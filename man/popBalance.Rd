@@ -93,10 +93,13 @@ Zivilstandsamt (Zugang, Abgang)}
 \examples{
 \dontrun{
 d <- popBalance(2024)                              # deaths
-aggregate(ch_n ~ sex_c, data = d, FUN = sum)
+# na.pass: a missing cell gives an unknown total, not a smaller one
+aggregate(ch_n ~ sex_c, data = d, FUN = sum, na.action = na.pass)
 
-# age-specific death rates per 1000
+# age-specific death rates per 1000; events without age reported apart
 b <- popBalance(2024, component = c("deaths", "stock-start", "stock-end"))
+sum(b$ch_n[is.na(b$age_n) & b$component_c == "deaths"])
+b <- b[!is.na(b$age_n), ]
 w <- reshape(b[, c("sex_c", "age_n", "component_c", "ch_n")],
              idvar = c("sex_c", "age_n"), timevar = "component_c",
              direction = "wide")

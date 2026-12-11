@@ -23,6 +23,14 @@
     valueTexts  = unlist(v$valueTexts),
     elimination = isTRUE(v$elimination),
     time        = isTRUE(v$time)))
+  # codes and labels are matched by position, so they must pair up
+  bad <- vapply(vars, function(v) length(v$values) != length(v$valueTexts),
+                TRUE)
+  if (any(bad))
+    stop(sprintf(paste("PXWeb metadata: values and value texts of variable(s)",
+                       "%s differ in length."),
+                 paste(sQuote(vapply(vars[bad], `[[`, "", "code"), FALSE),
+                       collapse = ", ")), call. = FALSE)
   list(title = js$title %||% NA_character_, variables = vars)
 }
 

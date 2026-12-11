@@ -74,10 +74,13 @@
 #' @examples
 #' \dontrun{
 #' d <- popBalance(2024)                              # deaths
-#' aggregate(ch_n ~ sex_c, data = d, FUN = sum)
+#' # na.pass: a missing cell gives an unknown total, not a smaller one
+#' aggregate(ch_n ~ sex_c, data = d, FUN = sum, na.action = na.pass)
 #'
-#' # age-specific death rates per 1000
+#' # age-specific death rates per 1000; events without age reported apart
 #' b <- popBalance(2024, component = c("deaths", "stock-start", "stock-end"))
+#' sum(b$ch_n[is.na(b$age_n) & b$component_c == "deaths"])
+#' b <- b[!is.na(b$age_n), ]
 #' w <- reshape(b[, c("sex_c", "age_n", "component_c", "ch_n")],
 #'              idvar = c("sex_c", "age_n"), timevar = "component_c",
 #'              direction = "wide")
@@ -89,10 +92,10 @@ popBalance <- function(year = NULL,
                        component = "deaths",
                        nationality = "total",
                        cache = TRUE, refresh = FALSE) {
-  component <- match.arg(component, names(.balanceComponents),
-                         several.ok = TRUE)
-  nationality <- match.arg(nationality, names(.balanceNationality),
-                           several.ok = TRUE)
+  component <- .matchChoices(component, names(.balanceComponents),
+                             "component")
+  nationality <- .matchChoices(nationality, names(.balanceNationality),
+                               "nationality")
   .checkWhole(year, "year")
 
   px  <- "px-x-0102020000_103"
@@ -104,15 +107,22 @@ popBalance <- function(year = NULL,
 
   parts <- lapply(sel$years, function(y) {
     .cached("pxweb", px, y, cache = cache, refresh = refresh,
-            validate = .validBalanceBlock, fetch = function() {
+            validate = .validBalanceBlock(sel, y), fetch = function() {
       query <- setNames(
         list(y, sel$nat, sel$sex, sel$age, sel$component),
         c(sel$var$year, sel$var$nat, sel$var$sex, sel$var$age,
           sel$var$component))
       raw <- .bfsQuery(url, query)
-      .attachSourceMetadata(.parseBalance(raw, sel), .sourceMeta(
+      out <- .parseBalance(raw, sel)
+      # checked inside fetch(): an incomplete block is neither cached nor
+      # does it replace a valid cached block on a failed refresh
+      prob <- .balanceBlockProblem(out, sel, y)
+      if (!is.null(prob))
+        stop(sprintf("Incomplete PXWeb response for %s (%s); it is not cached.",
+                     y, prob), call. = FALSE)
+      .attachSourceMetadata(out, .sourceMeta(
         sprintf("BFS PXWeb %s: %s", px, meta$title), url, version = y,
-        query = attr(raw, "queries")))
+        query = attr(raw, "queries", exact = TRUE)))
     })
   })
   metas <- lapply(parts, sourceInfo)
@@ -137,10 +147,35 @@ popBalance <- function(year = NULL,
 # Format version of the cached cube metadata and of the year blocks.
 .balanceMetaFormat <- "v1"
 
-.validBalanceBlock <- function(x) {
-  is.data.frame(x) && all(c("component_c", "nat_c") %in% names(x)) &&
-    inherits(sourceInfo(x), "SourceInfo")
+# Reason why a year block is incomplete or inconsistent, NULL if it is
+# complete: exactly one row per component, nationality, sex and age of the
+# selection (age_n = NA is the own key "Ohne Angabe"), all of the requested
+# year. A present cell with ch_n = NA is valid.
+.balanceBlockProblem <- function(x, sel, y) {
+  key  <- c("jahr_n", "component_c", "nat_c", "sex_c", "age_n")
+  cols <- c(key, "age_open_l", "ch_n")
+  if (!is.data.frame(x) || !all(cols %in% names(x)))
+    return("columns missing")
+  n <- length(sel$component) * length(sel$nat) * length(sel$sex) *
+    length(sel$age)
+  if (!all(x$jahr_n %in% .asInt(y))) return("rows of other years")
+  if (!all(x$component_c %in% sel$componentMap)) return("unknown components")
+  if (!all(x$nat_c %in% sel$natMap)) return("unknown nationalities")
+  if (!all(x$sex_c %in% sel$sexMap)) return("unknown sex codes")
+  ageKnown <- x$age_n %in% sel$ageMap
+  if (!all(ageKnown)) return("unknown age codes")
+  open <- unname(sel$ageOpen[match(x$age_n, sel$ageMap)])
+  if (!identical(as.logical(x$age_open_l), open))
+    return("open age class inconsistent")
+  if (anyDuplicated(x[key])) return("duplicated keys")
+  if (nrow(x) != n) return(sprintf("%d of %d cells", nrow(x), n))
+  NULL
 }
+
+# Cache validator: only complete blocks with source metadata are read.
+.validBalanceBlock <- function(sel, y) function(x)
+  is.null(.balanceBlockProblem(x, sel, y)) &&
+    inherits(sourceInfo(x), "SourceInfo")
 
 
 # Component code -> pattern on the BFS value text. ASCII-only patterns; an
@@ -174,7 +209,7 @@ popBalance <- function(year = NULL,
   vComp <- .bfsVariable(meta, "Komponente")
 
   avail <- as.integer(vYear$values)
-  years <- if (is.null(year)) max(avail) else as.integer(year)
+  years <- if (is.null(year)) max(avail) else sort(unique(as.integer(year)))
   bad <- setdiff(years, avail)
   if (length(bad))
     stop(sprintf("Argument 'year': %s not available; available are %s.",

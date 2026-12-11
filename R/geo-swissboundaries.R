@@ -90,7 +90,7 @@
 
 
 .prepareBoundaries <- function(g, date) {
-  attrCols <- names(g) != attr(g, "sf_column")
+  attrCols <- names(g) != attr(g, "sf_column", exact = TRUE)
   names(g)[attrCols] <- tolower(names(g)[attrCols])
   .requireCols(g, c("bfs_nummer", "name"), "swissBOUNDARIES3D Hoheitsgebiet")
   if ("objektart" %in% names(g)) {

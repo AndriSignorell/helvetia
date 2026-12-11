@@ -48,9 +48,10 @@ with default colours, \code{FALSE} or \code{NA} draw none, a list
 
 \item{add}{logical; if \code{TRUE}, the map is added to the current plot.}
 
-\item{stamp}{source note of ThemaKart maps: \code{TRUE} draws it, \code{FALSE} or
-\code{NA} suppress it, a list passes arguments to \code{\link[=stampBfs]{stampBfs()}}.
-Ignored with \code{add = TRUE} and for maps of other sources.}
+\item{stamp}{source note of ThemaKart maps, including maps derived from
+them with \code{\link[=combineRegions]{combineRegions()}}: \code{TRUE} draws it, \code{FALSE} or \code{NA}
+suppress it, a list passes arguments to \code{\link[=stampBfs]{stampBfs()}}. Ignored with
+\code{add = TRUE} and for maps of other sources.}
 
 \item{...}{further graphical parameters passed to \code{\link[=plot]{plot()}} for the
 geometry.}
@@ -80,7 +81,8 @@ addGewaesser()
 # choropleth of the population by municipality
 pop <- popGemeinde(2021)
 geo <- geoGemeinde(unique(pop$gem_stand_d))   # stand of the population cube
-pop <- aggregate(ch_n ~ gem_id, data = pop, FUN = sum)
+# na.pass: a missing cell gives an unknown total, not a smaller one
+pop <- aggregate(ch_n ~ gem_id, data = pop, FUN = sum, na.action = na.pass)
 br  <- cut(log10(pop$ch_n), 6)
 plotMap(geo, id = pop$gem_id,
         col = hcl.colors(6, "Blues 3", rev = TRUE)[br], border = NA)

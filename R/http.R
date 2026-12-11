@@ -82,7 +82,9 @@
 #' @importFrom tools md5sum
 .downloadChecked <- function(url, dest, tries = 3L) {
   dir.create(dirname(dest), recursive = TRUE, showWarnings = FALSE)
-  tmp <- paste0(dest, ".part")
+  # unique per call: concurrent downloads of the same file do not collide
+  tmp <- tempfile(paste0(basename(dest), "."), tmpdir = dirname(dest),
+                  fileext = ".part")
   on.exit(unlink(tmp), add = TRUE)
   for (i in seq_len(tries)) {
     h <- .newHandle(download = TRUE, failonerror = TRUE)

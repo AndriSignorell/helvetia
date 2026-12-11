@@ -22,7 +22,8 @@ any CRS, or an x coordinate in the CRS of the plot.}
 \item{y}{y coordinate if \code{x} is numeric.}
 
 \item{year}{year of the ThemaKart set. By default the set of the last
-map read, else the current year.}
+map read; \code{NA}, or no map read, writes the note without a year rather
+than an invented one.}
 
 \item{text}{text to use instead of the default note.}
 

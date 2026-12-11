@@ -16,8 +16,10 @@ cacheClear(source = NULL)
 }
 \value{
 \code{cacheList()} returns a data.frame with the columns \code{source},
-\code{version}, \code{file}, \code{sizeMb} and \code{modified}. \code{cacheClear()} returns the
-number of removed files invisibly.
+\code{version}, \code{file}, \code{sizeMb} and \code{modified}; it is an administrative
+table, not part of the data model, and its columns follow the general
+naming rule. \code{cacheClear()} returns the number of removed files
+invisibly.
 }
 \description{
 Downloads are kept in a local cache so that repeated calls are fast and
@@ -30,6 +32,12 @@ The cache lives in \code{\link[tools:R_user_dir]{tools::R_user_dir()}}\verb{("he
 \verb{options(helvetia.cacheDir = <path>)} to use another directory. A
 single result is refreshed with the argument \code{refresh = TRUE} of the
 respective data function.
+
+Only files helvetia writes itself are listed and removed: the \code{.rds}
+entries in the version directories that each source creates (e.g.
+\verb{pxweb/px-x-0102010000_101/}) and the ThemaKart archives (\code{set.zip}).
+Other files and directories, also inside the cache directory or a
+source directory, are left alone, and symbolic links are not followed.
 }
 \examples{
 cacheList()

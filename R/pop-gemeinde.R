@@ -79,7 +79,7 @@ popGemeinde <- function(year = NULL, id = NULL,
   # metadata and spatial reference are fetched and cached as one unit;
   # an unreadable table page gives an unknown stand, never an older one
   meta  <- .popMeta(px, url, cache, refresh)
-  stale <- isTRUE(attr(meta, "cacheFallback"))
+  stale <- isTRUE(attr(meta, "cacheFallback", exact = TRUE))
   sel   <- .popSelection(meta, year, population, level = "municipality")
   stand <- meta$spatial$date
   known <- !is.na(stand)
@@ -195,7 +195,7 @@ popGemeinde <- function(year = NULL, id = NULL,
                  y, prob), call. = FALSE)
   .attachSourceMetadata(out, .sourceMeta(
     sprintf("BFS PXWeb %s: %s", px, meta$title), url, version = y,
-    query = attr(raw, "queries")))
+    query = attr(raw, "queries", exact = TRUE)))
 }
 
 # Check the key and attach the combined source metadata of all year blocks.

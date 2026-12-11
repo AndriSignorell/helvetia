@@ -37,7 +37,8 @@ cached copy exists.}
 }
 \value{
 A data.frame with the columns \code{standard_c} (\code{"ch-"} followed by
-the year, e.g. \code{"ch-2024"}), \code{jahr_n}, \code{sex_c} (only with
+the year, e.g. \code{"ch-2024"}, and \code{"-non-permanent"} for the
+non-permanent population), \code{jahr_n}, \code{sex_c} (only with
 \code{sex = TRUE}), \code{age_from_n},
 \code{age_to_n} (\code{NA} for the open top class), \code{age_open_l}, \code{ch_n}
 (persons), \code{weight_n} (scaled to 100 000) and \code{prop_n} (share, summing

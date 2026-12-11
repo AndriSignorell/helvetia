@@ -6,7 +6,7 @@ metaKanton <- function(ab = helvetia:::.kantonAbbrev) {
   m <- meta()
   i <- which(vapply(m$variables, `[[`, "", "code") == regVar)
   m$variables[[i]]$values <- c("8100", ab, "0001")
-  m$variables[[i]]$valueTexts <- c("Schweiz", paste("-", ab),
+  m$variables[[i]]$valueTexts <- c("Schweiz", paste("-", ab, recycle0 = TRUE),
                                    "......0001 Aeugst am Albis")
   m
 }

@@ -28,15 +28,29 @@
 }
 
 
-# Companion layer (vegetation area or label points) of a ThemaKart map.
+# Companion layer (vegetation area or label points) of a ThemaKart map. A
+# locally unpacked set may have no known year (NA): then the set is not
+# named and the local set is used.
 .mapCompanion <- function(map, area = "total", output = "polygon") {
-  tk <- attr(map, "themakart")
+  tk <- attr(map, "themakart", exact = TRUE)
   if (is.null(tk)) return(NULL)
+  setYear <- if (length(tk$setYear) && !is.na(tk$setYear)) tk$setYear
   tryCatch(
     suppressMessages(geoThemakart(tk$code, date = tk$date, area = area,
-                                  output = output, setYear = tk$setYear,
+                                  output = output, setYear = setYear,
                                   crs = sf::st_crs(map))),
     error = function(e) NULL)
+}
+
+
+# ThemaKart set year a map is based on: its own layer, or the base map of
+# a map derived with combineRegions(); NULL if the map is not from
+# ThemaKart, NA if the set year is unknown (local set without year).
+.mapThemakartYear <- function(map) {
+  tk <- attr(map, "themakart", exact = TRUE) %||%
+    attr(map, "themakartBase", exact = TRUE)
+  if (is.null(tk)) return(NULL)
+  if (length(tk$setYear) && !is.na(tk$setYear)) tk$setYear else NA_integer_
 }
 
 
@@ -105,9 +119,10 @@
 #'   with default colours, `FALSE` or `NA` draw none, a list
 #'   `list(col = , border = , lwd = )` sets its style.
 #' @param add logical; if `TRUE`, the map is added to the current plot.
-#' @param stamp source note of ThemaKart maps: `TRUE` draws it, `FALSE` or
-#'   `NA` suppress it, a list passes arguments to [stampBfs()].
-#'   Ignored with `add = TRUE` and for maps of other sources.
+#' @param stamp source note of ThemaKart maps, including maps derived from
+#'   them with [combineRegions()]: `TRUE` draws it, `FALSE` or `NA`
+#'   suppress it, a list passes arguments to [stampBfs()]. Ignored with
+#'   `add = TRUE` and for maps of other sources.
 #' @param ... further graphical parameters passed to [plot()] for the
 #'   geometry.
 #'
@@ -127,7 +142,8 @@
 #' # choropleth of the population by municipality
 #' pop <- popGemeinde(2021)
 #' geo <- geoGemeinde(unique(pop$gem_stand_d))   # stand of the population cube
-#' pop <- aggregate(ch_n ~ gem_id, data = pop, FUN = sum)
+#' # na.pass: a missing cell gives an unknown total, not a smaller one
+#' pop <- aggregate(ch_n ~ gem_id, data = pop, FUN = sum, na.action = na.pass)
 #' br  <- cut(log10(pop$ch_n), 6)
 #' plotMap(geo, id = pop$gem_id,
 #'         col = hcl.colors(6, "Blues 3", rev = TRUE)[br], border = NA)
@@ -190,8 +206,9 @@ plotMap <- function(map, id = NULL,
   }
 
   if (!add) {
-    if (!is.null(stampSpec) && !is.null(attr(map, "themakart"))) {
-      stampSpec$year <- stampSpec$year %||% attr(map, "themakart")$setYear
+    tkYear <- .mapThemakartYear(map)
+    if (!is.null(stampSpec) && !is.null(tkYear)) {
+      stampSpec$year <- stampSpec$year %||% tkYear
       do.call(stampBfs, stampSpec)
     }
     if (!(is.null(main) || .isNone(main) || identical(main, "")))
@@ -276,6 +293,13 @@ addGewaesser <- function(lakes = TRUE, rivers = FALSE, col = NULL,
 }
 
 
+# Source note of ThemaKart maps; without a known set year no year at all.
+.bfsNote <- function(year) {
+  if (is.na(year)) "Kartengrundlage:\n\u00a9 BFS, ThemaKart"
+  else sprintf("Kartengrundlage:\n\u00a9 BFS, ThemaKart, %s", year)
+}
+
+
 # Opaque mix of a colour with white (amount = share of white).
 .lighten <- function(col, amount) {
   m <- col2rgb(col) / 255
@@ -295,7 +319,8 @@ addGewaesser <- function(lakes = TRUE, rivers = FALSE, col = NULL,
 #'   any CRS, or an x coordinate in the CRS of the plot.
 #' @param y y coordinate if `x` is numeric.
 #' @param year year of the ThemaKart set. By default the set of the last
-#'   map read, else the current year.
+#'   map read; `NA`, or no map read, writes the note without a year rather
+#'   than an invented one.
 #' @param text text to use instead of the default note.
 #' @param cex text size.
 #' @param adj text adjustment, see [text()].
@@ -315,10 +340,13 @@ addGewaesser <- function(lakes = TRUE, rivers = FALSE, col = NULL,
 #' @export
 stampBfs <- function(x = "bottomright", y = NULL, year = NULL, text = NULL,
                      cex = 0.6, adj = c(1, 0), ...) {
-  year <- .asYear(year) %||% .helvetiaEnv$lastSet %||%
-    as.integer(format(Sys.Date(), "%Y"))
-  if (is.null(text))
-    text <- sprintf("Kartengrundlage:\n\u00a9 BFS, ThemaKart, %s", year)
+  if (is.null(year)) {
+    year <- .helvetiaEnv$lastSet
+    if (!length(year)) year <- NA_integer_
+  } else if (!(length(year) == 1L && is.na(year))) {
+    year <- .asYear(year)
+  }
+  if (is.null(text)) text <- .bfsNote(year)
   if (is.null(x) || identical(x, "bottomright")) {
     usr <- par("usr")
     x <- usr[2L] - cex * strwidth("m")
@@ -348,7 +376,11 @@ stampBfs <- function(x = "bottomright", y = NULL, year = NULL, text = NULL,
 #'   regions (`split_l` in [praemienregion()]).
 #'
 #' @return An `sf` object with one row per group: the column `region_id`
-#'   (the group, sorted) and the unioned geometry.
+#'   (the group, sorted) and the unioned geometry, in the CRS of `map`.
+#'   Without any group (all `NA`) the result has no rows. Ids in `id` that
+#'   are not in the map are reported by a warning and ignored. A map
+#'   derived from ThemaKart geometries keeps their source metadata, and
+#'   [plotMap()] adds the source note for it.
 #'
 #' @note Based on code by Juerg Guggenbuehl, adapted to conform to package
 #'   standards.
@@ -371,10 +403,18 @@ combineRegions <- function(map, groups, id = NULL) {
   .checkMap(map)
   key <- .mapKey(map)
   if (!is.null(id)) {
-    id <- .mapIds(map, id, key)
     if (length(id) != length(groups))
       stop("Arguments 'id' and 'groups' must have the same length.",
            call. = FALSE)
+    idIn <- id
+    id <- .mapIds(map, id, key)
+    unknown <- is.na(match(id, map[[key]]))
+    if (any(unknown))
+      warning(sprintf("Argument 'id': unit(s) %s not in the map; ignored.",
+                      paste(head(unique(idIn[unknown]), 10), collapse = ", ")),
+              call. = FALSE)
+    id <- id[!unknown]
+    groups <- groups[!unknown]
     u <- !duplicated(data.frame(id = id, groups = groups))
     id <- id[u]
     groups <- groups[u]
@@ -392,9 +432,22 @@ combineRegions <- function(map, groups, id = NULL) {
   keep <- !is.na(groups)
   lev <- sort(unique(groups[keep]))
   geom <- sf::st_geometry(map)[keep]
-  parts <- split(seq_along(geom), factor(groups[keep], levels = lev))
-  u <- do.call(c, lapply(parts, function(i) sf::st_union(geom[i])))
-  sf::st_sf(region_id = lev, geometry = sf::st_set_crs(u, sf::st_crs(map)))
+  u <- if (length(lev)) {
+    parts <- split(seq_along(geom), factor(groups[keep], levels = lev))
+    sf::st_set_crs(do.call(c, lapply(parts, function(i) sf::st_union(geom[i]))),
+                   sf::st_crs(map))
+  } else {
+    sf::st_sfc(crs = sf::st_crs(map))
+  }
+  out <- sf::st_sf(region_id = lev, geometry = u)
+  # the provenance of the base map, not its layer: the regions have other
+  # ids and label points, so attr "themakart" is not carried over
+  tk <- attr(map, "themakart", exact = TRUE) %||%
+    attr(map, "themakartBase", exact = TRUE)
+  if (!is.null(tk)) attr(out, "themakartBase") <- list(setYear = tk$setYear)
+  if (!is.null(sourceInfo(map)))
+    out <- .attachSourceMetadata(out, sourceInfo(map))
+  out
 }
 
 

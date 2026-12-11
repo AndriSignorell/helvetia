@@ -37,8 +37,18 @@
 #' }
 #' @export
 themakartSets <- function(cache = TRUE, refresh = FALSE) {
+  # a search over several sets reads the catalogue once (see geoThemakart())
+  if (!is.null(.helvetiaEnv$catalogue)) return(.helvetiaEnv$catalogue)
   .cached("themakart", "sets", "index", cache = cache, refresh = refresh,
-          mode = "remote-first", fetch = .fetchThemakartSets)
+          mode = "remote-first", fetch = .fetchThemakartSets,
+          validate = .validThemakartSets)
+}
+
+
+# Cached indexes of older package versions (column url) are not read.
+.validThemakartSets <- function(x) {
+  is.data.frame(x) && all(c("set_n", "dam_id", "published_d", "url_x") %in%
+                            names(x)) && inherits(sourceInfo(x), "SourceInfo")
 }
 
 
@@ -52,7 +62,8 @@ themakartSets <- function(cache = TRUE, refresh = FALSE) {
     skip <- skip + length(js$data)
     if (!length(js$data) || skip >= (js$total %||% 0L) || skip > 500L) break
   }
-  .parseThemakartSets(items)
+  .attachSourceMetadata(.parseThemakartSets(items), .sourceMeta(
+    "BFS data catalogue (dam-api): Kartengeometrien ThemaKart", .damApi))
 }
 
 
@@ -172,7 +183,8 @@ themakartSets <- function(cache = TRUE, refresh = FALSE) {
     # download next to the old copy, verify, then replace: a failed refresh
     # leaves the existing set untouched
     dir.create(dir, recursive = TRUE, showWarnings = FALSE)
-    new <- file.path(dir, "set.zip.new")
+    # unique per call: concurrent sessions do not share a partial file
+    new <- tempfile("set.zip.", tmpdir = dir, fileext = ".new")
     on.exit(unlink(new), add = TRUE)
     dl <- tryCatch({
       d <- .downloadChecked(set$url_x, new)
@@ -187,8 +199,8 @@ themakartSets <- function(cache = TRUE, refresh = FALSE) {
                       set$set_n, conditionMessage(dl)), call. = FALSE)
     } else {
       .moveFile(new, zip)
-      saveRDS(list(url = dl$url, retrievedAt = dl$retrievedAt,
-                   md5 = unname(tools::md5sum(zip))), metaFile)
+      .saveAtomic(list(url = dl$url, retrievedAt = dl$retrievedAt,
+                       md5 = unname(tools::md5sum(zip))), metaFile)
     }
   }
   list(zip = zip, set = set, download = readRDS(metaFile))
@@ -224,9 +236,13 @@ themakartSets <- function(cache = TRUE, refresh = FALSE) {
 #' has been verified; on failure the cached set is kept with a warning.
 #' A set holds the geometries of its own stand (and possibly a few older
 #' ones). Without `setYear`, the sets are searched for the most recent stand
-#' on or before `date`: first the set of the year of `date`, then the newer
-#' sets, then the older ones; each set searched is downloaded once. Without
-#' `date` the most recent set is used. The stand found is returned in
+#' on or before `date`: the set of the year of `date`, all newer sets (a
+#' newer set can hold an intermediate stand) and the older sets, stopping
+#' at an exact match and before older sets that cannot hold a later stand
+#' than the one found. A set that cannot be read (e.g. offline and not
+#' cached) is skipped with a warning naming it. Each set searched is
+#' downloaded once. Without `date` the most
+#' recent set is used. The stand found is returned in
 #' `stand_d` and reported by a message if it differs from `date`. To use an already
 #' unpacked set, e.g. from a former bfsMaps installation, set
 #' `options(helvetia.themakartDir = <path>)` and optionally
@@ -282,20 +298,54 @@ geoThemakart <- function(unit = "gemeinde", date = NULL,
   setYear <- .asYear(setYear, "setYear")
 
   # a set holds only its own stand (and possibly a few older ones), so the
-  # stand valid at `date` is searched over the sets
-  tried <- character()
-  for (sy in .tkCandidateSets(setYear, date, cache, refresh)) {
-    src <- .themakartDir(sy, cache, refresh)
-    idx <- .themakartIndex(src)
-    lyr <- .tkFindLayer(idx, u$code, date, area, output)
-    if (!is.null(lyr)) break
-    tried <- c(tried, as.character(src$set$set_n))
+  # stand valid at `date` is searched over the sets; the catalogue is read
+  # once for the whole search
+  if (is.null(getOption("helvetia.themakartDir")) && is.null(setYear)) {
+    .helvetiaEnv$catalogue <- themakartSets(cache = cache, refresh = refresh)
+    on.exit(.helvetiaEnv$catalogue <- NULL, add = TRUE)
   }
-  if (is.null(lyr))
+  tried <- character()
+  failed <- list()
+  lyr <- src <- NULL
+  for (sy in .tkCandidateSets(setYear, date, cache, refresh)) {
+    # a set holds no stand after the end of its year: once the best stand
+    # found is later, no older set can do better
+    if (isTRUE(attr(sy, "older", exact = TRUE)) && !is.null(lyr) &&
+        .tkLater(lyr$date, as.Date(sprintf("%d-12-31", as.integer(sy)))))
+      break
+    # one unreachable set (e.g. offline, not cached) does not end the
+    # search; it is reported below
+    l <- tryCatch({
+      s <- .themakartDir(sy, cache, refresh)
+      .tkFindLayer(.themakartIndex(s), u$code, date, area, output)
+    }, error = function(e) e)
+    if (inherits(l, "error")) {
+      failed[[as.character(sy)]] <- conditionMessage(l)
+      next
+    }
+    tried <- c(tried, as.character(s$set$set_n))
+    if (!is.null(l) && (is.null(lyr) || .tkLater(l$date, lyr$date))) {
+      lyr <- l
+      src <- s
+    }
+    # exact stand found: no other set can do better
+    if (!is.null(lyr) && (is.null(date) || isTRUE(lyr$date == date))) break
+  }
+  failText <- paste(sprintf("set %s (%s)", names(failed), unlist(failed)),
+                    collapse = "; ")
+  if (is.null(lyr)) {
+    if (length(failed) && !length(tried)) stop(failed[[1L]], call. = FALSE)
     stop(sprintf(paste("Argument 'date': no %s layer (%s area, %s) on or",
-                       "before %s in ThemaKart set(s) %s."),
+                       "before %s in ThemaKart set(s) %s.%s"),
                  u$code, area, output, format(date %||% Sys.Date()),
-                 paste(tried, collapse = ", ")), call. = FALSE)
+                 paste(tried, collapse = ", "),
+                 if (length(failed)) paste(" Not searched:", failText) else ""),
+         call. = FALSE)
+  }
+  if (length(failed))
+    warning(sprintf(paste("ThemaKart: stand %s of set %s used; not searched,",
+                          "so a more recent stand may exist: %s."),
+                    lyr$date, src$set$set_n, failText), call. = FALSE)
   if (!is.null(date) && !is.na(lyr$date) && lyr$date != date)
     message(sprintf("%s: stand %s of set %s used for %s.", u$code, lyr$date,
                     src$set$set_n, date))
@@ -319,6 +369,8 @@ geoThemakart <- function(unit = "gemeinde", date = NULL,
 # Sets to search, in order: a given set only; else the set of the year of
 # `date`, then the newer sets, then the older ones; without `date` the most
 # recent set. A locally unpacked set (option) is the only candidate.
+# The older sets carry the attribute "older": geoThemakart() stops before
+# one that cannot hold a stand later than the best found so far.
 .tkCandidateSets <- function(setYear, date, cache, refresh) {
   if (!is.null(getOption("helvetia.themakartDir")))
     return(list(setYear %||% getOption("helvetia.themakartSet")))
@@ -326,7 +378,16 @@ geoThemakart <- function(unit = "gemeinde", date = NULL,
   sets <- themakartSets(cache = cache, refresh = refresh)$set_n
   if (is.null(date)) return(list(max(sets)))
   y <- as.integer(format(date, "%Y"))
-  as.list(c(sort(sets[sets >= y]), sort(sets[sets < y], decreasing = TRUE)))
+  older <- lapply(sort(sets[sets < y], decreasing = TRUE),
+                  function(s) structure(s, older = TRUE))
+  c(as.list(sort(sets[sets >= y])), older)
+}
+
+
+# Is stand a later than stand b? An undated layer (NA) ranks last.
+.tkLater <- function(a, b) {
+  if (is.na(a)) return(FALSE)
+  is.na(b) || a > b
 }
 
 
@@ -359,7 +420,7 @@ geoThemakart <- function(unit = "gemeinde", date = NULL,
 
 
 .tkNormalise <- function(g, u, date, crs) {
-  attrCols <- setdiff(names(g), attr(g, "sf_column"))
+  attrCols <- setdiff(names(g), attr(g, "sf_column", exact = TRUE))
   names(g)[match(attrCols, names(g))] <- tolower(attrCols)
   g <- .fixEncoding(g)
   if (!"id" %in% names(g))
@@ -469,5 +530,7 @@ geoGewaesser <- function(type = c("see", "fluss"), category = NULL,
   out <- do.call(rbind, parts)
   .attachSourceMetadata(out, .sourceMeta(
     sprintf("BFS Kartengeometrien ThemaKart, Set %s", src$set$set_n),
-    c(src$set$url_x, idx$path)))
+    c(src$set$url_x, idx$path),
+    retrievedAt = src$download$retrievedAt %||% Sys.time(),
+    checksum = src$download$md5 %||% NA_character_))
 }

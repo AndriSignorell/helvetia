@@ -42,12 +42,15 @@
 #' @export
 noas <- function(nClasses = 17, cache = TRUE, refresh = FALSE) {
   nClasses <- .checkNClasses(nClasses)
+  # argument errors must not be mistaken for an unreachable source below
+  .checkFlag(cache)
+  .checkFlag(refresh)
   cl <- tryCatch(
     .cached("sdmx", "CL_AREA_NOAS", "latest", cache = cache,
             refresh = refresh, fetch = function() {
       raw <- .sdmxCodelist("CL_AREA_NOAS")
       .attachSourceMetadata(raw, .sourceMeta(
-        "BFS SDMX codelist CL_AREA_NOAS (NOAS04)", attr(raw, "url")))
+        "BFS SDMX codelist CL_AREA_NOAS (NOAS04)", attr(raw, "url", exact = TRUE)))
     }),
     error = function(e) {
       message("The NOAS04 codelist is not reachable (", conditionMessage(e),

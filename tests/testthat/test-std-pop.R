@@ -104,3 +104,16 @@ test_that("stdPopCH works live", {
   expect_identical(ch$age_from_n, stdPop()$age_from_n)
   expect_gt(sum(ch$ch_n), 8e6)
 })
+
+
+test_that("the non-permanent population gets its own standard code", {
+  local_popkanton_mock(fakePopKanton())
+  expect_identical(unique(stdPopCH(2024, population = "non-permanent")$standard_c),
+                   "ch-2024-non-permanent")
+})
+
+test_that("abbreviations are resolved, duplicates dropped", {
+  expect_identical(unique(stdPop(c("who", "esp-2013", "who-2000"))$standard_c),
+                   c("who-2000", "esp-2013"))
+  expect_error(stdPop("esp"), "ambiguous")
+})

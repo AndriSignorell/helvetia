@@ -73,7 +73,8 @@ gemeindeMutationen <- function(from = NULL, to = NULL,
                           endPeriod = .agvchDate(to))
     out <- .parseAgvchMutations(raw)
     .attachSourceMetadata(out, .agvchMeta(
-      attr(raw, "url"), paste(format(from), format(to), sep = "/")))
+      attr(raw, "url", exact = TRUE),
+      paste(format(from), format(to), sep = "/")))
   })
 }
 
@@ -104,7 +105,7 @@ gemeindeMutationen <- function(from = NULL, to = NULL,
 
   out <- data.frame(mutation_id = .asInt(raw$MutationNumber),
                     mutation_d = .parseDateAny(raw$MutationDate),
-                    mutation_type_c = NA_character_,
+                    mutation_type_c = rep(NA_character_, nrow(raw)),
                     old, new, stringsAsFactors = FALSE)
   if (nrow(out)) {
     grp <- split(seq_len(nrow(out)), out$mutation_id)
