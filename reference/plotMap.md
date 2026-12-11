@@ -80,8 +80,10 @@ plotMap(
 
 - stamp:
 
-  source note of ThemaKart maps: `TRUE` draws it, `FALSE` or `NA`
-  suppress it, a list passes arguments to
+  source note of ThemaKart maps, including maps derived from them with
+  [`combineRegions()`](https://andrisignorell.github.io/helvetia/reference/combineRegions.md):
+  `TRUE` draws it, `FALSE` or `NA` suppress it, a list passes arguments
+  to
   [`stampBfs()`](https://andrisignorell.github.io/helvetia/reference/stampBfs.md).
   Ignored with `add = TRUE` and for maps of other sources.
 
@@ -127,7 +129,8 @@ addGewaesser()
 # choropleth of the population by municipality
 pop <- popGemeinde(2021)
 geo <- geoGemeinde(unique(pop$gem_stand_d))   # stand of the population cube
-pop <- aggregate(ch_n ~ gem_id, data = pop, FUN = sum)
+# na.pass: a missing cell gives an unknown total, not a smaller one
+pop <- aggregate(ch_n ~ gem_id, data = pop, FUN = sum, na.action = na.pass)
 br  <- cut(log10(pop$ch_n), 6)
 plotMap(geo, id = pop$gem_id,
         col = hcl.colors(6, "Blues 3", rev = TRUE)[br], border = NA)

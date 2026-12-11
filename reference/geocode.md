@@ -2,8 +2,8 @@
 
 Geocodes addresses with the search service of the Swiss federal
 geoportal (api3.geo.admin.ch, origin `address`, based on the federal
-building and dwelling register). Use it to place customers, patients or
-sites on a map and, with
+building and dwelling register). Use it to place sites such as
+practices, hospitals or schools on a map and, with
 [`locate()`](https://andrisignorell.github.io/helvetia/reference/locate.md),
 to assign them to municipalities.
 
@@ -31,6 +31,15 @@ address), `n_treffer_n` (number of hits), `x_n`, `y_n` (LV95), `lat_n`
 and `lon_n`.
 
 ## Details
+
+**Every address is sent to an external service.** Each element of `x` is
+transmitted to api3.geo.admin.ch as a separate request. Do not geocode
+addresses of persons (patients, insured persons, customers) this way
+unless the legal basis and data protection rules of the data permit a
+transfer to this service. Error messages name the host, the HTTP status
+and the position of the address in `x`, never the address itself or the
+response of the service, so that logs of automated runs do not contain
+it.
 
 Coordinates are returned in LV95 (EPSG:2056) with `x_n` as easting and
 `y_n` as northing, matching the maps of this package, and as WGS84

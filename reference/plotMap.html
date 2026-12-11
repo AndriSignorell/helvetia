@@ -11,7 +11,7 @@ of municipal or cantonal statistics, and to highlight single units."><meta prope
 
     <a class="navbar-brand me-2" href="../index.html">helvetia</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.11</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -117,9 +117,10 @@ with default colours, <code>FALSE</code> or <code>NA</code> draw none, a list
 
 
 <dt id="arg-stamp">stamp<a class="anchor" aria-label="anchor" href="#arg-stamp"></a></dt>
-<dd><p>source note of ThemaKart maps: <code>TRUE</code> draws it, <code>FALSE</code> or
-<code>NA</code> suppress it, a list passes arguments to <code><a href="stampBfs.html">stampBfs()</a></code>.
-Ignored with <code>add = TRUE</code> and for maps of other sources.</p></dd>
+<dd><p>source note of ThemaKart maps, including maps derived from
+them with <code><a href="combineRegions.html">combineRegions()</a></code>: <code>TRUE</code> draws it, <code>FALSE</code> or <code>NA</code>
+suppress it, a list passes arguments to <code><a href="stampBfs.html">stampBfs()</a></code>. Ignored with
+<code>add = TRUE</code> and for maps of other sources.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -158,7 +159,8 @@ mandatory source note (see <code><a href="stampBfs.html">stampBfs()</a></code>).
 <span class="r-in"><span><span class="co"># choropleth of the population by municipality</span></span></span>
 <span class="r-in"><span><span class="va">pop</span> <span class="op">&lt;-</span> <span class="fu"><a href="popGemeinde.html">popGemeinde</a></span><span class="op">(</span><span class="fl">2021</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">geo</span> <span class="op">&lt;-</span> <span class="fu"><a href="geo-boundaries.html">geoGemeinde</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">pop</span><span class="op">$</span><span class="va">gem_stand_d</span><span class="op">)</span><span class="op">)</span>   <span class="co"># stand of the population cube</span></span></span>
-<span class="r-in"><span><span class="va">pop</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html" class="external-link">aggregate</a></span><span class="op">(</span><span class="va">ch_n</span> <span class="op">~</span> <span class="va">gem_id</span>, data <span class="op">=</span> <span class="va">pop</span>, FUN <span class="op">=</span> <span class="va">sum</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># na.pass: a missing cell gives an unknown total, not a smaller one</span></span></span>
+<span class="r-in"><span><span class="va">pop</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html" class="external-link">aggregate</a></span><span class="op">(</span><span class="va">ch_n</span> <span class="op">~</span> <span class="va">gem_id</span>, data <span class="op">=</span> <span class="va">pop</span>, FUN <span class="op">=</span> <span class="va">sum</span>, na.action <span class="op">=</span> <span class="va">na.pass</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">br</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cut.html" class="external-link">cut</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log10</a></span><span class="op">(</span><span class="va">pop</span><span class="op">$</span><span class="va">ch_n</span><span class="op">)</span>, <span class="fl">6</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">plotMap</span><span class="op">(</span><span class="va">geo</span>, id <span class="op">=</span> <span class="va">pop</span><span class="op">$</span><span class="va">gem_id</span>,</span></span>
 <span class="r-in"><span>        col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/palettes.html" class="external-link">hcl.colors</a></span><span class="op">(</span><span class="fl">6</span>, <span class="st">"Blues 3"</span>, rev <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">[</span><span class="va">br</span><span class="op">]</span>, border <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span></span></span>

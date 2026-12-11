@@ -13,7 +13,7 @@ and available for many spatial units besides the institutional ones."><meta prop
 
     <a class="navbar-brand me-2" href="../index.html">helvetia</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.11</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -128,9 +128,13 @@ downloads it anew and replaces the cached archive only after the new one
 has been verified; on failure the cached set is kept with a warning.
 A set holds the geometries of its own stand (and possibly a few older
 ones). Without <code>setYear</code>, the sets are searched for the most recent stand
-on or before <code>date</code>: first the set of the year of <code>date</code>, then the newer
-sets, then the older ones; each set searched is downloaded once. Without
-<code>date</code> the most recent set is used. The stand found is returned in
+on or before <code>date</code>: the set of the year of <code>date</code>, all newer sets (a
+newer set can hold an intermediate stand) and the older sets, stopping
+at an exact match and before older sets that cannot hold a later stand
+than the one found. A set that cannot be read (e.g. offline and not
+cached) is skipped with a warning naming it. Each set searched is
+downloaded once. Without <code>date</code> the most
+recent set is used. The stand found is returned in
 <code>stand_d</code> and reported by a message if it differs from <code>date</code>. To use an already
 unpacked set, e.g. from a former bfsMaps installation, set
 <code>options(helvetia.themakartDir = &lt;path&gt;)</code> and optionally

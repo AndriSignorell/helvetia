@@ -84,13 +84,16 @@ downloads it anew and replaces the cached archive only after the new one
 has been verified; on failure the cached set is kept with a warning. A
 set holds the geometries of its own stand (and possibly a few older
 ones). Without `setYear`, the sets are searched for the most recent
-stand on or before `date`: first the set of the year of `date`, then the
-newer sets, then the older ones; each set searched is downloaded once.
-Without `date` the most recent set is used. The stand found is returned
-in `stand_d` and reported by a message if it differs from `date`. To use
-an already unpacked set, e.g. from a former bfsMaps installation, set
-`options(helvetia.themakartDir = <path>)` and optionally
-`options(helvetia.themakartSet = <year>)`.
+stand on or before `date`: the set of the year of `date`, all newer sets
+(a newer set can hold an intermediate stand) and the older sets,
+stopping at an exact match and before older sets that cannot hold a
+later stand than the one found. A set that cannot be read (e.g. offline
+and not cached) is skipped with a warning naming it. Each set searched
+is downloaded once. Without `date` the most recent set is used. The
+stand found is returned in `stand_d` and reported by a message if it
+differs from `date`. To use an already unpacked set, e.g. from a former
+bfsMaps installation, set `options(helvetia.themakartDir = <path>)` and
+optionally `options(helvetia.themakartSet = <year>)`.
 
 Maps published with these geometries must carry the source note
 "Kartengrundlage: (c) BFS, ThemaKart"; see

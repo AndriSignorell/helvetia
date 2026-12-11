@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="index.html">helvetia</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.11</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -191,7 +191,9 @@
 <span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">geo</span><span class="op">$</span><span class="va">stand_d</span><span class="op">)</span>                        <span class="co"># geometry stand actually used</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/sets.html" class="external-link">setdiff</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">pop</span><span class="op">$</span><span class="va">gem_id</span><span class="op">)</span>, <span class="va">geo</span><span class="op">$</span><span class="va">gem_id</span><span class="op">)</span>    <span class="co"># ids only, not boundaries</span></span>
 <span></span>
-<span><span class="va">popTotal</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html" class="external-link">aggregate</a></span><span class="op">(</span><span class="va">ch_n</span> <span class="op">~</span> <span class="va">gem_id</span>, data <span class="op">=</span> <span class="va">pop</span>, FUN <span class="op">=</span> <span class="va">sum</span><span class="op">)</span></span>
+<span><span class="co"># na.pass: a missing cell gives an unknown total, not a smaller one</span></span>
+<span><span class="va">popTotal</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html" class="external-link">aggregate</a></span><span class="op">(</span><span class="va">ch_n</span> <span class="op">~</span> <span class="va">gem_id</span>, data <span class="op">=</span> <span class="va">pop</span>, FUN <span class="op">=</span> <span class="va">sum</span>,</span>
+<span>                      na.action <span class="op">=</span> <span class="va">na.pass</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/plotMap.html">plotMap</a></span><span class="op">(</span><span class="va">geo</span>, id <span class="op">=</span> <span class="va">popTotal</span><span class="op">$</span><span class="va">gem_id</span>,</span>
 <span>        col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/palettes.html" class="external-link">hcl.colors</a></span><span class="op">(</span><span class="fl">6</span>, <span class="st">"Blues 3"</span>, rev <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/cut.html" class="external-link">cut</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log10</a></span><span class="op">(</span><span class="va">popTotal</span><span class="op">$</span><span class="va">ch_n</span><span class="op">)</span>, <span class="fl">6</span><span class="op">)</span><span class="op">]</span>,</span>
 <span>        border <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span></span>

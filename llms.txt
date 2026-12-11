@@ -125,7 +125,9 @@ geo   <- geoGemeinde(date = stand)         # geometries of that stand
 unique(geo$stand_d)                        # geometry stand actually used
 setdiff(unique(pop$gem_id), geo$gem_id)    # ids only, not boundaries
 
-popTotal <- aggregate(ch_n ~ gem_id, data = pop, FUN = sum)
+# na.pass: a missing cell gives an unknown total, not a smaller one
+popTotal <- aggregate(ch_n ~ gem_id, data = pop, FUN = sum,
+                      na.action = na.pass)
 plotMap(geo, id = popTotal$gem_id,
         col = hcl.colors(6, "Blues 3", rev = TRUE)[cut(log10(popTotal$ch_n), 6)],
         border = NA)

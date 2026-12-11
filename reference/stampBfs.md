@@ -34,8 +34,9 @@ stampBfs(
 
 - year:
 
-  year of the ThemaKart set. By default the set of the last map read,
-  else the current year.
+  year of the ThemaKart set. By default the set of the last map read;
+  `NA`, or no map read, writes the note without a year rather than an
+  invented one.
 
 - text:
 

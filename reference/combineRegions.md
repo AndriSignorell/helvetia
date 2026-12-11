@@ -37,7 +37,12 @@ combineRegions(map, groups, id = NULL)
 ## Value
 
 An `sf` object with one row per group: the column `region_id` (the
-group, sorted) and the unioned geometry.
+group, sorted) and the unioned geometry, in the CRS of `map`. Without
+any group (all `NA`) the result has no rows. Ids in `id` that are not in
+the map are reported by a warning and ignored. A map derived from
+ThemaKart geometries keeps their source metadata, and
+[`plotMap()`](https://andrisignorell.github.io/helvetia/reference/plotMap.md)
+adds the source note for it.
 
 ## Note
 

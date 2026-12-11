@@ -58,11 +58,12 @@ stdPopCH(
 ## Value
 
 A data.frame with the columns `standard_c` (`"ch-"` followed by the
-year, e.g. `"ch-2024"`), `jahr_n`, `sex_c` (only with `sex = TRUE`),
-`age_from_n`, `age_to_n` (`NA` for the open top class), `age_open_l`,
-`ch_n` (persons), `weight_n` (scaled to 100 000) and `prop_n` (share,
-summing to 1). The key is `standard_c` + `sex_c` + `age_from_n`. The
-columns from `age_from_n` on match those of
+year, e.g. `"ch-2024"`, and `"-non-permanent"` for the non-permanent
+population), `jahr_n`, `sex_c` (only with `sex = TRUE`), `age_from_n`,
+`age_to_n` (`NA` for the open top class), `age_open_l`, `ch_n`
+(persons), `weight_n` (scaled to 100 000) and `prop_n` (share, summing
+to 1). The key is `standard_c` + `sex_c` + `age_from_n`. The columns
+from `age_from_n` on match those of
 [`stdPop()`](https://andrisignorell.github.io/helvetia/reference/stdPop.md).
 
 ## Details

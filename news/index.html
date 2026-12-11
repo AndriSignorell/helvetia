@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">helvetia</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.11</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -35,6 +35,61 @@
       <small>Source: <a href="https://github.com/AndriSignorell/helvetia/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.1.11" id="helvetia-0111">helvetia 0.1.11<a class="anchor" aria-label="anchor" href="#helvetia-0111"></a></h2>
+<p>Fixes from the second review.</p>
+<ul><li>Attributes the package sets are read with <code>exact = TRUE</code>. With partial matching, <code>attr(map, "themakart")</code> returned the attribute <code>themakartBase</code> of a map derived with <code><a href="../reference/combineRegions.html">combineRegions()</a></code>, so that <code><a href="../reference/plotMap.html">plotMap()</a></code> looked for label points and the vegetation area of the base map. The tests now run with <code>warnPartialMatchAttr</code>, <code>warnPartialMatchDollar</code> and <code>warnPartialMatchArgs</code>.</li>
+<li>
+<code><a href="../reference/cacheList.html">cacheList()</a></code> and <code><a href="../reference/cacheList.html">cacheClear()</a></code> accept only the version directories each source writes (e.g. <code>pxweb/px-x-*</code>, <code>area/2013_18</code>, <code>themakart/2023</code>) and, for ThemaKart, only <code>set.zip</code>, <code>set.rds</code> and <code>index.rds</code>. A file such as <code>area/analysis/my-model.rds</code> is no longer taken for a cache entry.</li>
+<li>ThemaKart stand search: older sets are searched as long as they can hold a later stand than the one found (a set holds no stand after the end of its year). A set that cannot be read, e.g. offline and not cached, is skipped with a warning naming it instead of ending the search.</li>
+<li>The ThemaKart archive is downloaded to a unique temporary file and its metadata written atomically, as the other cache entries.</li>
+</ul></div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.1.10" id="helvetia-0110">helvetia 0.1.10<a class="anchor" aria-label="anchor" href="#helvetia-0110"></a></h2>
+<p>Fixes from the code review of 0.1.9.</p>
+<div class="section level3">
+<h3 id="data-safety-0-1-10">Data safety<a class="anchor" aria-label="anchor" href="#data-safety-0-1-10"></a></h3>
+<ul><li>
+<code><a href="../reference/cacheList.html">cacheList()</a></code> and <code><a href="../reference/cacheList.html">cacheClear()</a></code> touch only files helvetia writes itself: <code>&lt;source&gt;/&lt;version&gt;/*.rds</code> for the known sources and the ThemaKart archives <code>themakart/&lt;set&gt;/set.zip</code> (now also listed). Other files in the cache directory or its source folders are left alone; symbolic links are not followed. Before, <code><a href="../reference/cacheList.html">cacheClear()</a></code> removed every file below the cache directory, which with <code>options(helvetia.cacheDir = ".")</code> could hit unrelated work.</li>
+<li>Cache entries are written to a temporary file and moved into place; downloads use a unique partial file. Concurrent sessions no longer read half-written entries or collide on <code>.part</code> files.</li>
+<li>
+<code><a href="../reference/geocode.html">geocode()</a></code> no longer reports the address in error messages (it was part of the request URL and could be echoed in the response): only host, HTTP status and position in <code>x</code>. The help states that every address is sent to api3.geo.admin.ch; the example of patients is removed.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="validation-0-1-10">Validation<a class="anchor" aria-label="anchor" href="#validation-0-1-10"></a></h3>
+<ul><li>
+<code><a href="../reference/popBalance.html">popBalance()</a></code> checks every year block for completeness and consistency before caching and when reading it, as <code><a href="../reference/popGemeinde.html">popGemeinde()</a></code> does: requested year, columns, known codes, open age class, unique key and one row per component, nationality, sex and age. An incomplete block or one of another year is an error and is not cached; a failed refresh keeps a valid cached block.</li>
+<li>Multiple selections are matched element by element: <code>stdPop(c("esp-2013", "esp-2103"))</code> and <code>popBalance(component = c("deaths", "birhts"))</code> (also <code>nationality</code>) are errors naming the argument and the unknown values. Before, <code>match.arg(several.ok = TRUE)</code> silently dropped them. Unambiguous abbreviations still work; duplicates are dropped. Duplicate years in <code><a href="../reference/popBalance.html">popBalance()</a></code> are dropped as in <code><a href="../reference/popGemeinde.html">popGemeinde()</a></code>.</li>
+<li>Date arguments must be exactly <code>"YYYY-MM-DD"</code> and a valid calendar date. <code>"01-02-2024"</code> was read as the year 1, trailing text was ignored.</li>
+<li>
+<code>noas(cache = NA)</code> and <code>noas(refresh = 1)</code> are argument errors instead of falling back to the shipped copy with a message about an unreachable source.</li>
+<li>PXWeb metadata whose codes and labels differ in length are an error naming the variable.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="cache-formats-0-1-10">Cache formats<a class="anchor" aria-label="anchor" href="#cache-formats-0-1-10"></a></h3>
+<ul><li>
+<code><a href="../reference/arealGemeinde.html">arealGemeinde()</a></code> results are cached under a format version and checked for the current columns; entries written before the renaming to <code>area_ha_n</code> are not read.</li>
+<li>The cached ThemaKart index is checked for <code>url_x</code> and source metadata; an index of an older version is not used as offline fallback.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="maps-0-1-10">Maps<a class="anchor" aria-label="anchor" href="#maps-0-1-10"></a></h3>
+<ul><li>
+<code><a href="../reference/geoThemakart.html">geoThemakart()</a></code> (and thus <code><a href="../reference/geo-boundaries.html">geoGemeinde()</a></code> etc.) searches the set of the year of <code>date</code> and all newer sets for the most recent stand on or before <code>date</code>, stopping at an exact match; the older sets only if none holds such a stand. Before, it took the first set with any matching stand. The set catalogue is read once per search.</li>
+<li>
+<code><a href="../reference/combineRegions.html">combineRegions()</a></code> returns an empty <code>sf</code> in the CRS of the map when all groups are <code>NA</code>, warns about ids not in the map, and keeps the source metadata. <code><a href="../reference/plotMap.html">plotMap()</a></code> adds the ThemaKart source note to maps derived this way.</li>
+<li>A locally unpacked set without known year: <code><a href="../reference/plotMap.html">plotMap()</a></code> no longer fails on the source note, which is then written without a year; <code><a href="../reference/stampBfs.html">stampBfs()</a></code> never invents the current year.</li>
+<li>
+<code><a href="../reference/geoGewaesser.html">geoGewaesser()</a></code> reports the time and checksum of the original download.</li>
+<li>
+<code><a href="../reference/themakartSets.html">themakartSets()</a></code> carries source metadata.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="other-0-1-10">Other<a class="anchor" aria-label="anchor" href="#other-0-1-10"></a></h3>
+<ul><li>
+<code>stdPopCH(population = "non-permanent")</code> has the code <code>"ch-YYYY-non-permanent"</code>, so it cannot be confused with the permanent population after a merge.</li>
+<li>Examples (help, README, vignette) aggregate with <code>na.action = na.pass</code>, report events without age apart, and join the standard population from the standard side.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.9" id="helvetia-019">helvetia 0.1.9<a class="anchor" aria-label="anchor" href="#helvetia-019"></a></h2>
 <p>Compliance with the suite design rules 0.7.6. All changes are breaking.</p>

@@ -195,14 +195,21 @@ xtabs(prop_n ~ age_from_n + standard_c, std)
 #>         85 0.010000000 0.025000000 0.005000000 0.006347778
 
 if (FALSE) { # \dontrun{
-# direct standardisation of the death rates 2024 with the ESP 2013
+# direct standardisation of the death rates 2024 with the ESP 2013;
+# its top class 95+ takes the open class 99+ of popBalance()
 b <- popBalance(2024, component = c("deaths", "stock-start", "stock-end"))
+sum(b$ch_n[is.na(b$age_n) & b$component_c == "deaths"])  # without age
+b <- b[!is.na(b$age_n), ]
 b$age_from_n <- esp$age_from_n[findInterval(b$age_n, esp$age_from_n)]
-a <- aggregate(ch_n ~ component_c + age_from_n, data = b, FUN = sum)
+# sum numerators and denominators per class first, then divide
+a <- aggregate(ch_n ~ component_c + age_from_n, data = b, FUN = sum,
+               na.action = na.pass)
 w <- reshape(a, idvar = "age_from_n", timevar = "component_c",
              direction = "wide")
 w$rate <- w$ch_n.deaths / ((w$`ch_n.stock-start` + w$`ch_n.stock-end`) / 2)
-w <- merge(w, esp)
+# left join from the standard: no class and no weight may get lost
+w <- merge(esp, w, by = "age_from_n", all.x = TRUE)
+stopifnot(!anyNA(w$rate), all(is.finite(w$rate)))
 1e5 * sum(w$rate * w$prop_n)      # deaths per 100 000, ESP 2013
 } # }
 ```
