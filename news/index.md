@@ -1,5 +1,20 @@
 # Changelog
 
+## helvetia 0.2.1
+
+- [`themakartSets()`](https://andrisignorell.github.io/helvetia/reference/themakartSets.md)
+  (and thus
+  [`geoThemakart()`](https://andrisignorell.github.io/helvetia/reference/geoThemakart.md))
+  reuses a cached catalogue of up to 7 days instead of querying the BFS
+  data catalogue on every call; `refresh = TRUE` updates it at once, and
+  an unreachable server falls back to the cached copy as before.
+- Internal: the cache takes a maximum age (`maxAge`, days) instead of
+  the modes “cache-first” / “remote-first”.
+- [`plotMap()`](https://andrisignorell.github.io/helvetia/reference/plotMap.md)
+  gets the argument `mar`, by default narrow margins `c(1, 1, 1, 1)`
+  (top at least 2.5 lines with a title); `NULL` keeps the current
+  margins.
+
 ## helvetia 0.2.0
 
 First release on CRAN. helvetia supersedes bfsMaps, which will be

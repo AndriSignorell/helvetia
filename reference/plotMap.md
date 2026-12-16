@@ -19,6 +19,7 @@ plotMap(
   vegetation = FALSE,
   add = FALSE,
   stamp = TRUE,
+  mar = c(1, 1, 1, 1),
   ...
 )
 ```
@@ -87,6 +88,13 @@ plotMap(
   [`stampBfs()`](https://andrisignorell.github.io/helvetia/reference/stampBfs.md).
   Ignored with `add = TRUE` and for maps of other sources.
 
+- mar:
+
+  figure margins in lines (bottom, left, top, right), see
+  [`par()`](https://rdrr.io/r/graphics/par.html); with a title the top
+  margin is at least 2.5 lines. `NULL` keeps the current margins.
+  Ignored with `add = TRUE`.
+
 - ...:
 
   further graphical parameters passed to
@@ -108,6 +116,16 @@ otherwise at
 [`sf::st_point_on_surface()`](https://r-spatial.github.io/sf/reference/geos_unary.html).
 ThemaKart maps get the mandatory source note (see
 [`stampBfs()`](https://andrisignorell.github.io/helvetia/reference/stampBfs.md)).
+
+The margins `mar` are set with
+[`par()`](https://rdrr.io/r/graphics/par.html) and, unlike most
+graphical parameters, deliberately not restored on exit: layers added
+afterwards
+([`addGewaesser()`](https://andrisignorell.github.io/helvetia/reference/addGewaesser.md),
+`plotMap(add = TRUE)`, [`text()`](https://rdrr.io/r/graphics/text.html))
+must use the same plot region, which would shift if the margins changed
+back. Reset them with `par(mar = c(5.1, 4.1, 4.1, 2.1))` before an
+ordinary plot.
 
 ## See also
 
