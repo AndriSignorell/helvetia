@@ -15,7 +15,7 @@ aggregate fine classes to coarser ones reproducibly."><meta property="og:image" 
 
     <a class="navbar-brand me-2" href="../index.html">helvetia</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.11</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -109,14 +109,68 @@ appends the two-digit class number of that level, e.g. <code>"1"</code> -&gt; <c
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span><span class="fu">noas</span><span class="op">(</span><span class="fl">17</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    level_n noas_c noas_n parent_c                        noas_x_de</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1       17    101      1        1      Industrie- und Gewerbeareal</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2       17    102      2        1                     Gebäudeareal</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3       17    103      3        1                  Verkehrsflächen</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4       17    104      4        1       Besondere Siedlungsflächen</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5       17    105      5        1       Erholungs- und Grünanlagen</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6       17    206      6        2 Obst-, Reb- und Gartenbauflächen</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7       17    207      7        2                        Ackerland</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8       17    208      8        2          Naturwiesen, Heimweiden</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9       17    209      9        2            Alpwirtschaftsflächen</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10      17    310     10        3          Wald (ohne Gebüschwald)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11      17    311     11        3                      Gebüschwald</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12      17    312     12        3                          Gehölze</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13      17    413     13        4                Stehende Gewässer</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14      17    414     14        4                   Fliessgewässer</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15      17    415     15        4          Unproduktive Vegetation</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16      17    416     16        4          Vegetationslose Flächen</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17      17    417     17        4                  Gletscher, Firn</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                             noas_x_fr</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1                  Aires industrielles et artisanales</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2                                  Aires de bâtiments</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3                               Surfaces de transport</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4                  Surfaces d’infrastructure spéciale</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5                   Espaces verts et lieux de détente</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  Arboriculture fruitière, viticulture, horticulture</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7                                      Terres arables</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8               Prairies naturelles, pâturages locaux</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9                                             Alpages</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10                    Forêt (sans forêt buissonnante)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11                                 Forêt buissonnante</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12                            Autres surfaces boisées</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13                                               Lacs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14                                        Cours d’eau</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15                            Végétation improductive</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16                           Surfaces sans végétation</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17                                    Glaciers, névés</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                            noas_x_it                                noas_x_en</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     Area industriale e artigianale          Industrial and commercial areas</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2                     Area edificata                           Building areas</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3             Superfici del traffico                     Transportation areas</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  Superfici d'insediamento speciali                      Special urban areas</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5             Zone verdi e di riposo        Recreational areas and cemeteries</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6           Frutteti, vigneti e orti Orchard, vineyard and horticulture areas</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7                              Campi                              Arable land</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8    Prati naturali e pascoli locali                   Meadows, farm pastures</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9                            Alpeggi                 Alpine agriculural areas</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10     Bosco (senza Bosco arbustivo)            Forest (without Brush Forest)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11                   Bosco arbustivo                             Brush forest</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12                         Boschetto                                    Woods</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13                             Laghi                                    Lakes</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14                     Corsi d'acqua                                   Rivers</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15          Vegetazione improduttiva                  Unproductive vegetation</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16         Terreni senza vegetazione                                Bare land</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17                  Ghiacciai, nevai                 Glaciers, perpetual snow</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># base category (17 classes) of each of the 72 basic categories</span></span></span>
 <span class="r-in"><span><span class="va">n72</span> <span class="op">&lt;-</span> <span class="fu">noas</span><span class="op">(</span><span class="fl">72</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">n27</span> <span class="op">&lt;-</span> <span class="fu">noas</span><span class="op">(</span><span class="fl">27</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">n72</span><span class="op">$</span><span class="va">noas17_c</span> <span class="op">&lt;-</span> <span class="va">n27</span><span class="op">$</span><span class="va">parent_c</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/match.html" class="external-link">match</a></span><span class="op">(</span><span class="va">n72</span><span class="op">$</span><span class="va">parent_c</span>, <span class="va">n27</span><span class="op">$</span><span class="va">noas_c</span><span class="op">)</span><span class="op">]</span></span></span>
-<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
+<span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

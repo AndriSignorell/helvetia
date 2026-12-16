@@ -17,7 +17,7 @@ crosses a municipality merger."><meta property="og:image" content="https://andri
 
     <a class="navbar-brand me-2" href="../index.html">helvetia</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.11</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -130,10 +130,15 @@ checked and a violation is an error.</p>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span><span class="va">gem</span> <span class="op">&lt;-</span> <span class="fu">gemeinde</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2021-01-01"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">gem</span><span class="op">$</span><span class="va">kanton_c</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  AG  AI  AR  BE  BL  BS  FR  GE  GL  GR  JU  LU  NE  NW  OW  SG  SH  SO  SZ  TG </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 210   6  20 339  86   3 128  45   3 101  53  80  27  11   7  77  26 107  30  80 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  TI  UR  VD  VS  ZG  ZH </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 111  19 308 122  11 162 </span>
+<span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

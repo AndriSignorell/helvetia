@@ -51,6 +51,18 @@ Other swiss.source:
 
 ``` r
 cacheList()
-#> [1] source   version  file     sizeMb   modified
-#> <0 rows> (or 0-length row.names)
+#>      source      version                                          file sizeMb
+#> 1      sdmx CL_AREA_NOAS                                    latest.rds   0.00
+#> 2      sdmx DF_AREA_NOAS                                 structure.rds   0.00
+#> 3      area      2013_18 level_17_CL_AREA_HIER_REGION_2026_DIFF_v2.rds   0.20
+#> 4 themakart         2026                                       set.rds   0.00
+#> 5 themakart         2026                                       set.zip  11.29
+#> 6 themakart         sets                                     index.rds   0.00
+#>              modified
+#> 1 2026-12-16 07:50:44
+#> 2 2026-12-16 07:50:43
+#> 3 2026-12-16 07:50:46
+#> 4 2026-12-16 07:50:29
+#> 5 2026-12-16 07:50:29
+#> 6 2026-12-16 07:50:42
 ```

@@ -1,18 +1,17 @@
 # 📦 helvetia
 
-**Title:** Consistent Access to Swiss Public Statistics, Regional
-Classifications and Spatial Data  
-**License:** GPL (≥ 2)
-
 ## 🧩 Overview
 
 `helvetia` gives you Swiss municipal registers, population, land use,
 premium regions and map geometries from official sources (BFS,
-swisstopo, BAG/priminfo) through one consistent interface.
+swisstopo, BAG/priminfo) through one consistent interface, together with
+standard populations for age standardisation and tools for thematic
+maps.
 
 Every result has an explicit time reference, carries its source metadata
 and is cached locally, so analyses stay reproducible and work offline.
-The package succeeds `bfsMaps`, whose map functions it has taken over.
+helvetia supersedes `bfsMaps`; a translation table of the functions is
+in [NEWS](https://andrisignorell.github.io/helvetia/NEWS.md).
 
 📖 **Documentation:** <https://andrisignorell.github.io/helvetia/>
 
@@ -45,8 +44,9 @@ remotes::install_github("AndriSignorell/helvetia")
 
 ### 🔹 Statistics
 
-- [`popGemeinde()`](https://andrisignorell.github.io/helvetia/reference/popGemeinde.md):
-  STATPOP population by municipality, sex and age
+- [`popGemeinde()`](https://andrisignorell.github.io/helvetia/reference/popGemeinde.md),
+  [`popKanton()`](https://andrisignorell.github.io/helvetia/reference/popKanton.md):
+  STATPOP population by municipality or canton, sex and age
 - [`popBalance()`](https://andrisignorell.github.io/helvetia/reference/popBalance.md):
   deaths, births and migration of Switzerland by sex and age
   (demographic balance)
@@ -55,6 +55,10 @@ remotes::install_github("AndriSignorell/helvetia")
   land use statistics (Arealstatistik) and the NOAS04 nomenclature
 - [`praemienregion()`](https://andrisignorell.github.io/helvetia/reference/praemienregion.md):
   premium regions of the mandatory health insurance
+- [`stdPop()`](https://andrisignorell.github.io/helvetia/reference/stdPop.md),
+  [`stdPopCH()`](https://andrisignorell.github.io/helvetia/reference/stdPopCH.md):
+  standard populations (ESP 2013 and 1976, WHO 2000, Segi 1960, Swiss
+  population of a year)
 
 ### 🔹 Geometries
 

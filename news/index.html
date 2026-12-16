@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">helvetia</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.11</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,128 +36,20 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.1.11" id="helvetia-0111">helvetia 0.1.11<a class="anchor" aria-label="anchor" href="#helvetia-0111"></a></h2>
-<p>Fixes from the second review.</p>
-<ul><li>Attributes the package sets are read with <code>exact = TRUE</code>. With partial matching, <code>attr(map, "themakart")</code> returned the attribute <code>themakartBase</code> of a map derived with <code><a href="../reference/combineRegions.html">combineRegions()</a></code>, so that <code><a href="../reference/plotMap.html">plotMap()</a></code> looked for label points and the vegetation area of the base map. The tests now run with <code>warnPartialMatchAttr</code>, <code>warnPartialMatchDollar</code> and <code>warnPartialMatchArgs</code>.</li>
-<li>
-<code><a href="../reference/cacheList.html">cacheList()</a></code> and <code><a href="../reference/cacheList.html">cacheClear()</a></code> accept only the version directories each source writes (e.g. <code>pxweb/px-x-*</code>, <code>area/2013_18</code>, <code>themakart/2023</code>) and, for ThemaKart, only <code>set.zip</code>, <code>set.rds</code> and <code>index.rds</code>. A file such as <code>area/analysis/my-model.rds</code> is no longer taken for a cache entry.</li>
-<li>ThemaKart stand search: older sets are searched as long as they can hold a later stand than the one found (a set holds no stand after the end of its year). A set that cannot be read, e.g. offline and not cached, is skipped with a warning naming it instead of ending the search.</li>
-<li>The ThemaKart archive is downloaded to a unique temporary file and its metadata written atomically, as the other cache entries.</li>
-</ul></div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.1.10" id="helvetia-0110">helvetia 0.1.10<a class="anchor" aria-label="anchor" href="#helvetia-0110"></a></h2>
-<p>Fixes from the code review of 0.1.9.</p>
+<h2 class="pkg-version" data-toc-text="0.2.0" id="helvetia-020">helvetia 0.2.0<a class="anchor" aria-label="anchor" href="#helvetia-020"></a></h2>
+<p>First release on CRAN. helvetia supersedes bfsMaps, which will be archived.</p>
 <div class="section level3">
-<h3 id="data-safety-0-1-10">Data safety<a class="anchor" aria-label="anchor" href="#data-safety-0-1-10"></a></h3>
-<ul><li>
-<code><a href="../reference/cacheList.html">cacheList()</a></code> and <code><a href="../reference/cacheList.html">cacheClear()</a></code> touch only files helvetia writes itself: <code>&lt;source&gt;/&lt;version&gt;/*.rds</code> for the known sources and the ThemaKart archives <code>themakart/&lt;set&gt;/set.zip</code> (now also listed). Other files in the cache directory or its source folders are left alone; symbolic links are not followed. Before, <code><a href="../reference/cacheList.html">cacheClear()</a></code> removed every file below the cache directory, which with <code>options(helvetia.cacheDir = ".")</code> could hit unrelated work.</li>
-<li>Cache entries are written to a temporary file and moved into place; downloads use a unique partial file. Concurrent sessions no longer read half-written entries or collide on <code>.part</code> files.</li>
-<li>
-<code><a href="../reference/geocode.html">geocode()</a></code> no longer reports the address in error messages (it was part of the request URL and could be echoed in the response): only host, HTTP status and position in <code>x</code>. The help states that every address is sent to api3.geo.admin.ch; the example of patients is removed.</li>
-</ul></div>
-<div class="section level3">
-<h3 id="validation-0-1-10">Validation<a class="anchor" aria-label="anchor" href="#validation-0-1-10"></a></h3>
-<ul><li>
-<code><a href="../reference/popBalance.html">popBalance()</a></code> checks every year block for completeness and consistency before caching and when reading it, as <code><a href="../reference/popGemeinde.html">popGemeinde()</a></code> does: requested year, columns, known codes, open age class, unique key and one row per component, nationality, sex and age. An incomplete block or one of another year is an error and is not cached; a failed refresh keeps a valid cached block.</li>
-<li>Multiple selections are matched element by element: <code>stdPop(c("esp-2013", "esp-2103"))</code> and <code>popBalance(component = c("deaths", "birhts"))</code> (also <code>nationality</code>) are errors naming the argument and the unknown values. Before, <code>match.arg(several.ok = TRUE)</code> silently dropped them. Unambiguous abbreviations still work; duplicates are dropped. Duplicate years in <code><a href="../reference/popBalance.html">popBalance()</a></code> are dropped as in <code><a href="../reference/popGemeinde.html">popGemeinde()</a></code>.</li>
-<li>Date arguments must be exactly <code>"YYYY-MM-DD"</code> and a valid calendar date. <code>"01-02-2024"</code> was read as the year 1, trailing text was ignored.</li>
-<li>
-<code>noas(cache = NA)</code> and <code>noas(refresh = 1)</code> are argument errors instead of falling back to the shipped copy with a message about an unreachable source.</li>
-<li>PXWeb metadata whose codes and labels differ in length are an error naming the variable.</li>
-</ul></div>
-<div class="section level3">
-<h3 id="cache-formats-0-1-10">Cache formats<a class="anchor" aria-label="anchor" href="#cache-formats-0-1-10"></a></h3>
-<ul><li>
-<code><a href="../reference/arealGemeinde.html">arealGemeinde()</a></code> results are cached under a format version and checked for the current columns; entries written before the renaming to <code>area_ha_n</code> are not read.</li>
-<li>The cached ThemaKart index is checked for <code>url_x</code> and source metadata; an index of an older version is not used as offline fallback.</li>
-</ul></div>
-<div class="section level3">
-<h3 id="maps-0-1-10">Maps<a class="anchor" aria-label="anchor" href="#maps-0-1-10"></a></h3>
-<ul><li>
-<code><a href="../reference/geoThemakart.html">geoThemakart()</a></code> (and thus <code><a href="../reference/geo-boundaries.html">geoGemeinde()</a></code> etc.) searches the set of the year of <code>date</code> and all newer sets for the most recent stand on or before <code>date</code>, stopping at an exact match; the older sets only if none holds such a stand. Before, it took the first set with any matching stand. The set catalogue is read once per search.</li>
-<li>
-<code><a href="../reference/combineRegions.html">combineRegions()</a></code> returns an empty <code>sf</code> in the CRS of the map when all groups are <code>NA</code>, warns about ids not in the map, and keeps the source metadata. <code><a href="../reference/plotMap.html">plotMap()</a></code> adds the ThemaKart source note to maps derived this way.</li>
-<li>A locally unpacked set without known year: <code><a href="../reference/plotMap.html">plotMap()</a></code> no longer fails on the source note, which is then written without a year; <code><a href="../reference/stampBfs.html">stampBfs()</a></code> never invents the current year.</li>
-<li>
-<code><a href="../reference/geoGewaesser.html">geoGewaesser()</a></code> reports the time and checksum of the original download.</li>
-<li>
-<code><a href="../reference/themakartSets.html">themakartSets()</a></code> carries source metadata.</li>
-</ul></div>
-<div class="section level3">
-<h3 id="other-0-1-10">Other<a class="anchor" aria-label="anchor" href="#other-0-1-10"></a></h3>
-<ul><li>
-<code>stdPopCH(population = "non-permanent")</code> has the code <code>"ch-YYYY-non-permanent"</code>, so it cannot be confused with the permanent population after a merge.</li>
-<li>Examples (help, README, vignette) aggregate with <code>na.action = na.pass</code>, report events without age apart, and join the standard population from the standard side.</li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.1.9" id="helvetia-019">helvetia 0.1.9<a class="anchor" aria-label="anchor" href="#helvetia-019"></a></h2>
-<p>Compliance with the suite design rules 0.7.6. All changes are breaking.</p>
-<ul><li>Flexible arguments (rules 6.3): <code>FALSE</code> and <code>NA</code> mean “nothing”, <code>NULL</code> no longer does. <code>plotMap(vegetation = , stamp = )</code> reject <code>NULL</code>; <code>labels</code> and <code>main</code> also accept <code>NA</code>.</li>
-<li>
-<code>addGewaesser(lakes = TRUE, rivers = FALSE)</code>: <code>TRUE</code> draws the default selection (lakes: category 1; rivers: categories 1 and 2), <code>FALSE</code> or <code>NA</code> none, a vector exactly these categories. Before, the defaults were <code>lakes = 1, rivers = 1:5</code> and <code>NULL</code> meant none. Invalid categories are an error.</li>
-<li>Data columns carry a type suffix (rules 3.4): <code>x</code>, <code>y</code> are now <code>x_n</code>, <code>y_n</code> in <code><a href="../reference/geocode.html">geocode()</a></code>, <code><a href="../reference/locate.html">locate()</a></code> and the return value of <code><a href="../reference/plotMap.html">plotMap()</a></code>; <code><a href="../reference/themakartSets.html">themakartSets()</a></code> returns <code>url_x</code> instead of <code>url</code>; <code><a href="../reference/arealGemeinde.html">arealGemeinde()</a></code> returns <code>area_ha_n</code> instead of <code>area_ha</code> (and <code>diff_ha_n</code> in the attribute <code>"sumCheck"</code>).</li>
-<li>
-<code><a href="../reference/combineRegions.html">combineRegions()</a></code> returns the group in <code>region_id</code> instead of <code>groups</code>, like the regions of <code><a href="../reference/geoThemakart.html">geoThemakart()</a></code>.</li>
-<li>Codes the package defines are kebab-case (rules 3.4): the standards of <code><a href="../reference/stdPop.html">stdPop()</a></code> are <code>"esp-2013"</code>, <code>"esp-1976"</code>, <code>"who-2000"</code>, <code>"segi-1960"</code> (were <code>"ESP2013"</code>, …); <code><a href="../reference/stdPopCH.html">stdPopCH()</a></code> gives <code>standard_c = "ch-2024"</code> (was <code>"CH2024"</code>). This applies to <code>standard</code> and <code>breaks</code> as well.</li>
-<li>
-<code><a href="../reference/geo-boundaries.html">geoGemeinde()</a></code>, <code><a href="../reference/geo-boundaries.html">geoBezirk()</a></code> and <code><a href="../reference/geo-boundaries.html">geoKanton()</a></code> default to <code>crs = 2056</code>, like <code><a href="../reference/geoThemakart.html">geoThemakart()</a></code> and <code><a href="../reference/geoGewaesser.html">geoGewaesser()</a></code>; the default is visible in the signature instead of behind <code>NULL</code>.</li>
-<li>Concepts from the suite vocabulary only: <code>standardization</code> (was <code>standardisation</code>); <code>mortality</code> dropped from <code><a href="../reference/popBalance.html">popBalance()</a></code>.</li>
-<li>The package overview lists <code><a href="../reference/popKanton.html">popKanton()</a></code>, <code><a href="../reference/stdPop.html">stdPop()</a></code> and <code><a href="../reference/stdPopCH.html">stdPopCH()</a></code>.</li>
-</ul></div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.1.7" id="helvetia-017">helvetia 0.1.7<a class="anchor" aria-label="anchor" href="#helvetia-017"></a></h2>
-<ul><li>New <code><a href="../reference/stdPop.html">stdPop()</a></code>: standard populations for direct age-standardisation, shipped with the package: European Standard Population 2013 (Eurostat, default) and 1976, WHO World Standard 2000–2025 and Segi 1960. Columns <code>age_from_n</code>, <code>age_to_n</code> (<code>NA</code> for the open top class), <code>weight_n</code> as published and <code>prop_n</code> (normalised; the WHO weights add up to 100 035).</li>
-<li>New <code><a href="../reference/stdPopCH.html">stdPopCH()</a></code>: the Swiss permanent resident population of a year (sum of <code><a href="../reference/popKanton.html">popKanton()</a></code> over the cantons) as standard population, by age or by sex and age, weights scaled to 100 000.</li>
-<li>Both take <code>breaks</code> to merge age classes (never split), given as lower bounds or as the name of a standard, e.g. <code>stdPopCH(2024, breaks = "ESP2013")</code> or <code>stdPop("ESP2013", breaks = "ESP1976")</code> for a top class 85+.</li>
-</ul></div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.1.3" id="helvetia-013">helvetia 0.1.3<a class="anchor" aria-label="anchor" href="#helvetia-013"></a></h2>
-<ul><li>New <code><a href="../reference/popBalance.html">popBalance()</a></code>: the demographic balance of Switzerland by year, nationality, sex and age from the BFS cube <code>px-x-0102020000_103</code> (1971 onwards). Default are the deaths; the other components (live births, migration, naturalisations, population on 1 January and 31 December, …) are selected with <code>component</code>. The age is read from the value labels (the codes of the cube are shifted), the open class “99 Jahre und mehr” is flagged in <code>age_open_l</code>, events without age are kept with <code>age_n = NA</code>.</li>
-</ul></div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.1.1" id="helvetia-011">helvetia 0.1.1<a class="anchor" aria-label="anchor" href="#helvetia-011"></a></h2>
-<div class="section level3">
-<h3 id="source-metadata-second-review-0-1-1">Source metadata (second review)<a class="anchor" aria-label="anchor" href="#source-metadata-second-review-0-1-1"></a></h3>
-<ul><li>
-<code><a href="../reference/popGemeinde.html">popGemeinde()</a></code>: an unreadable spatial reference gives <code>gem_stand_d = NA</code> with a warning, as documented (it used to fail in the key check). Such results and their metadata are not cached.</li>
-<li>
-<code><a href="../reference/popGemeinde.html">popGemeinde()</a></code> never labels new data with an older, unverified stand: metadata and spatial reference are cached as one unit, and if only a cached copy of the metadata is available, only year blocks cached with that stand are returned.</li>
-<li>Cached cube metadata carry a format version; entries of 0.1.0 (without spatial reference) are ignored instead of failing.</li>
-<li>Whole-number arguments reject <code>Inf</code> and values outside the integer range.</li>
-</ul></div>
-<div class="section level3">
-<h3 id="hardening-after-the-first-review-0-1-1">Hardening after the first review<a class="anchor" aria-label="anchor" href="#hardening-after-the-first-review-0-1-1"></a></h3>
-<ul><li>
-<code><a href="../reference/popGemeinde.html">popGemeinde()</a></code> returns <code>gem_stand_d</code>, the municipality stand of the cube (“Raumbezug”), read from the BFS table page; the counts refer to 31 December of <code>jahr_n</code>, the municipalities to <code>gem_stand_d</code>. Years and ids must be whole numbers.</li>
-<li>
-<code><a href="../reference/sourceInfo.html">sourceInfo()</a></code> keeps the original download time per cached block and the PXWeb POST selections (<code>query</code>).</li>
-<li>
-<code><a href="../reference/combineRegions.html">combineRegions()</a></code> stops if a unit is assigned to different groups; identical duplicates are dropped.</li>
-<li>
-<code><a href="../reference/cacheList.html">cacheClear()</a></code>/<code><a href="../reference/cacheList.html">cacheList()</a></code> accept only the known source names.</li>
-<li>
-<code><a href="../reference/arealGemeinde.html">arealGemeinde()</a></code>: duplicated raw observations are an error; incomplete class sums are reported as not checkable (<code>attr(, "sumCheck")</code>); the cache key includes the region codelist (municipality stand).</li>
-<li>ThemaKart: a refresh replaces the cached set only after a verified download; layers without id column or with conflicting duplicate ids are an error, multipart rows are unioned.</li>
-<li>
-<code><a href="../reference/locate.html">locate()</a></code> keeps points with missing coordinates, reports <code>n_treffer_n</code> and has <code>multiple = c("first", "na", "error")</code>.</li>
-<li>
-<code><a href="../reference/addGewaesser.html">addGewaesser()</a></code> follows the CRS of the last map drawn (or <code>crs</code>); <code><a href="../reference/stampBfs.html">stampBfs()</a></code> defaults to <code>"bottomright"</code>.</li>
-<li>HTTP requests use explicit timeouts (options <code>helvetia.connectTimeout</code>, <code>helvetia.timeout</code>) and retry on connection errors.</li>
-</ul></div>
-</div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.1.0" id="helvetia-010">helvetia 0.1.0<a class="anchor" aria-label="anchor" href="#helvetia-010"></a></h2>
-<p>First version.</p>
-<ul><li>Registers: <code><a href="../reference/gemeinde.html">gemeinde()</a></code>, <code><a href="../reference/gemeindeMutationen.html">gemeindeMutationen()</a></code>, <code><a href="../reference/raumgliederung.html">raumgliederung()</a></code> (experimental), <code><a href="../reference/praemienregion.html">praemienregion()</a></code>, <code><a href="../reference/kanton.html">kanton()</a></code>.</li>
-<li>Statistics: <code><a href="../reference/popGemeinde.html">popGemeinde()</a></code>, <code><a href="../reference/arealGemeinde.html">arealGemeinde()</a></code>, <code><a href="../reference/noas.html">noas()</a></code>.</li>
+<h3 id="functions-0-2-0">Functions<a class="anchor" aria-label="anchor" href="#functions-0-2-0"></a></h3>
+<ul><li>Registers: <code><a href="../reference/gemeinde.html">gemeinde()</a></code>, <code><a href="../reference/gemeindeMutationen.html">gemeindeMutationen()</a></code>, <code><a href="../reference/raumgliederung.html">raumgliederung()</a></code> (experimental), <code><a href="../reference/kanton.html">kanton()</a></code>, <code><a href="../reference/praemienregion.html">praemienregion()</a></code>.</li>
+<li>Statistics: <code><a href="../reference/popGemeinde.html">popGemeinde()</a></code>, <code><a href="../reference/popKanton.html">popKanton()</a></code>, <code><a href="../reference/popBalance.html">popBalance()</a></code>, <code><a href="../reference/arealGemeinde.html">arealGemeinde()</a></code>, <code><a href="../reference/noas.html">noas()</a></code>.</li>
+<li>Standard populations: <code><a href="../reference/stdPop.html">stdPop()</a></code> (ESP 2013 and 1976, WHO 2000, Segi 1960), <code><a href="../reference/stdPopCH.html">stdPopCH()</a></code> (Swiss population of a year).</li>
 <li>Geometries: <code><a href="../reference/geo-boundaries.html">geoGemeinde()</a></code>, <code><a href="../reference/geo-boundaries.html">geoBezirk()</a></code>, <code><a href="../reference/geo-boundaries.html">geoKanton()</a></code>, <code><a href="../reference/geoThemakart.html">geoThemakart()</a></code>, <code><a href="../reference/geoGewaesser.html">geoGewaesser()</a></code>, <code><a href="../reference/themakartSets.html">themakartSets()</a></code>.</li>
 <li>Maps and spatial tools: <code><a href="../reference/plotMap.html">plotMap()</a></code>, <code><a href="../reference/addGewaesser.html">addGewaesser()</a></code>, <code><a href="../reference/stampBfs.html">stampBfs()</a></code>, <code><a href="../reference/combineRegions.html">combineRegions()</a></code>, <code><a href="../reference/neighbours.html">neighbours()</a></code>, <code><a href="../reference/locate.html">locate()</a></code>, <code><a href="../reference/geocode.html">geocode()</a></code>.</li>
-<li>Sources: <code><a href="../reference/sourceInfo.html">sourceInfo()</a></code>, <code><a href="../reference/cacheList.html">cacheList()</a></code>, <code><a href="../reference/cacheList.html">cacheClear()</a></code>.</li>
-</ul><p>Names and signatures follow the suite’s design rules (v0.7.1): lowerCamelCase functions and arguments, kebab-case enum values, one <code>@family</code> and two to four <code>@concept</code> tags per topic.</p>
+<li>Sources and cache: <code><a href="../reference/sourceInfo.html">sourceInfo()</a></code>, <code><a href="../reference/cacheList.html">cacheList()</a></code>, <code><a href="../reference/cacheList.html">cacheClear()</a></code>.</li>
+</ul></div>
 <div class="section level3">
-<h3 id="integration-of-bfsmaps-0-1-0">Integration of bfsMaps<a class="anchor" aria-label="anchor" href="#integration-of-bfsmaps-0-1-0"></a></h3>
-<p>helvetia supersedes bfsMaps (1.99.4). The ThemaKart sets are found in the BFS data catalogue and downloaded into the cache automatically; <code>DownloadBfSMaps()</code>, <code>maps.csv</code> and the option <code>bfsMaps.base</code> are no longer needed. An existing unpacked set can still be used with <code>options(helvetia.themakartDir = &lt;path&gt;, helvetia.themakartSet = &lt;year&gt;)</code>.</p>
+<h3 id="migrating-from-bfsmaps-0-2-0">Migrating from bfsMaps<a class="anchor" aria-label="anchor" href="#migrating-from-bfsmaps-0-2-0"></a></h3>
+<p>The ThemaKart sets are found in the BFS data catalogue and downloaded into the cache automatically; <code>DownloadBfSMaps()</code>, <code>maps.csv</code> and the option <code>bfsMaps.base</code> are no longer needed. An existing unpacked set can still be used with <code>options(helvetia.themakartDir = &lt;path&gt;, helvetia.themakartSet = &lt;year&gt;)</code>.</p>
 <table class="table"><colgroup><col width="50%"><col width="50%"></colgroup><thead><tr><th>bfsMaps</th>
 <th>helvetia</th>
 </tr></thead><tbody><tr><td>
@@ -221,14 +113,14 @@
 <td>dropped: a plain <code><a href="https://rdrr.io/r/graphics/layout.html" class="external-link">layout()</a></code> call</td>
 </tr><tr><td><code>DownloadBfSMaps()</code></td>
 <td>dropped: automatic download</td>
-</tr></tbody></table><p>Behavioural changes compared to bfsMaps:</p>
+</tr></tbody></table><p>Differences in behaviour:</p>
 <ul><li>Premium regions are read from the BAG files on priminfo.admin.ch for any year from 2004, instead of a fixed snapshot of 2023.</li>
-<li>
-<code><a href="../reference/stampBfs.html">stampBfs()</a></code> honours <code>cex</code> and <code>adj</code> and uses the <code>"bottomright"</code> position (both were ignored in <code>BfSStamp()</code>); the default year is the set of the last map read instead of the current year.</li>
 <li>The stand of a layer is chosen by <code>date</code> instead of a fixed file.</li>
 <li>
+<code><a href="../reference/stampBfs.html">stampBfs()</a></code> honours <code>cex</code> and <code>adj</code> and uses the <code>"bottomright"</code> position; the default year is the set of the last map read instead of the current year.</li>
+<li>
 <code><a href="../reference/neighbours.html">neighbours()</a></code> returns all neighbours except the unit itself; <code>Neighbours()</code> additionally dropped all members of <code>id</code>.</li>
-<li>No dependency on DescTools and httr any more.</li>
+<li>No dependency on DescTools and httr.</li>
 </ul></div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

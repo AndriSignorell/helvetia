@@ -77,9 +77,10 @@ Other swiss.map:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+# \donttest{
 plotMap("kanton")
 addGewaesser()                          # largest lakes
 addGewaesser(lakes = 1:2, rivers = TRUE) # all lakes, major rivers
-} # }
+
+# }
 ```

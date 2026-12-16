@@ -113,8 +113,9 @@ Other swiss.geometry:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+# \donttest{
 kt <- geoThemakart("kanton")
 plot(sf::st_geometry(kt))
-} # }
+
+# }
 ```

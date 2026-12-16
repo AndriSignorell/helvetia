@@ -47,7 +47,23 @@ Other swiss.geometry:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+# \donttest{
 themakartSets()
-} # }
+#>   set_n   dam_id published_d
+#> 1  2020 11927607  2020-02-14
+#> 2  2021 15784603  2021-02-02
+#> 3  2022 21245514  2022-01-31
+#> 4  2023 24025646  2023-01-31
+#> 5  2024 30566934  2024-02-01
+#> 6  2025 33807959  2025-02-14
+#> 7  2026 36390072  2026-02-02
+#>                                                             url_x
+#> 1 https://dam-api.bfs.admin.ch/hub/api/dam/assets/11927607/master
+#> 2 https://dam-api.bfs.admin.ch/hub/api/dam/assets/15784603/master
+#> 3 https://dam-api.bfs.admin.ch/hub/api/dam/assets/21245514/master
+#> 4 https://dam-api.bfs.admin.ch/hub/api/dam/assets/24025646/master
+#> 5 https://dam-api.bfs.admin.ch/hub/api/dam/assets/30566934/master
+#> 6 https://dam-api.bfs.admin.ch/hub/api/dam/assets/33807959/master
+#> 7 https://dam-api.bfs.admin.ch/hub/api/dam/assets/36390072/master
+# }
 ```

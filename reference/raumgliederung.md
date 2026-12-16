@@ -2,10 +2,11 @@
 
 Returns, for each municipality valid at a date, its code in the official
 spatial classifications (Raumgliederungen) of the BFS: language regions
-(`SPRGEB2020`), municipality typology (`GDETYP2020_9`, `GDETYP2020_25`),
-agglomerations (`AGGL2020`), the urban-rural typology (`STALAN2020`) and
-others. Use it to aggregate municipal data to regions or to stratify an
-analysis by settlement type.
+(`SPRGEB`), municipality typology (`GDETYP`), agglomerations (`AGGL`),
+the urban-rural typology (`STALAN`) and others, each in the versions
+valid at the date (e.g. `GDETYP2012_9` on 1 January 2021). Use it to
+aggregate municipal data to regions or to stratify an analysis by
+settlement type.
 
 ## Usage
 
@@ -29,8 +30,9 @@ raumgliederung(
 - typology:
 
   optional character vector of classification codes or code prefixes,
-  matched case-insensitively, e.g. `"GDETYP2020"`. The default `NULL`
-  returns all classifications.
+  matched case-insensitively, e.g. `"GDETYP"` for all versions of the
+  municipality typology valid at `date`. The default `NULL` returns all
+  classifications.
 
 - lang:
 
@@ -80,7 +82,9 @@ Other swiss.register:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-rg <- raumgliederung(as.Date("2021-01-01"), typology = "GDETYP2020_9")
-} # }
+# \donttest{
+rg <- raumgliederung(as.Date("2021-01-01"), typology = "GDETYP")
+unique(rg$typ_c)
+#> [1] "GDETYP2012_9"     "GDETYP2012_9_de"  "GDETYP2012_25"    "GDETYP2012_25_de"
+# }
 ```

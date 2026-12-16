@@ -101,8 +101,22 @@ Other swiss.statistics:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+# \donttest{
 area <- arealGemeinde(period = "2013/18", nClasses = 17)
 head(area)
-} # }
+#>   period_x gem_stand_d gem_id noas_c noas_n                           noas_x
+#> 1  2013/18  2026-01-01      1    101      1      Industrie- und Gewerbeareal
+#> 2  2013/18  2026-01-01      1    102      2                     Gebäudeareal
+#> 3  2013/18  2026-01-01      1    103      3                  Verkehrsflächen
+#> 4  2013/18  2026-01-01      1    104      4       Besondere Siedlungsflächen
+#> 5  2013/18  2026-01-01      1    105      5       Erholungs- und Grünanlagen
+#> 6  2013/18  2026-01-01      1    206      6 Obst-, Reb- und Gartenbauflächen
+#>   area_ha_n value_status_c obs_status_c flight_year_x
+#> 1         1       observed            A          2016
+#> 2        55       observed            A          2016
+#> 3        40       observed            A          2016
+#> 4         3       observed            A          2016
+#> 5         5       observed            A          2016
+#> 6         9       observed            A          2016
+# }
 ```

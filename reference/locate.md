@@ -62,9 +62,13 @@ Other swiss.spatial:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+# \donttest{
 locate(2683000, 1248000)
-plotMap("kanton")
-locate()
-} # }
+#>       x_n     y_n n_treffer_n    stand_d gem_id  gem_x
+#> 1 2683000 1248000           1 2026-01-01    261 Zürich
+if (interactive()) {   # click points, finish with Esc
+  plotMap("kanton")
+  locate()
+}
+# }
 ```

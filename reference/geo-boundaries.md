@@ -101,9 +101,10 @@ Other swiss.geometry:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+# \donttest{
 geo <- geoGemeinde(as.Date("2021-01-01"))
 plotMap(geo)
+
 kt <- geoKanton()
-} # }
+# }
 ```

@@ -68,7 +68,7 @@ Other swiss.geometry:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+# \donttest{
 lakes <- geoGewaesser("see", category = 1)
-} # }
+# }
 ```

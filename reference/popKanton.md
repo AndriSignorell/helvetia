@@ -91,13 +91,66 @@ Other swiss.statistics:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+# \donttest{
 pop <- popKanton(year = 2021)
 # na.pass: a missing cell gives an unknown total, not a smaller one
 popTotal <- aggregate(ch_n ~ kanton_c, data = pop, FUN = sum,
                       na.action = na.pass)
 merge(popTotal, kanton())
-zh <- popKanton(year = 2021, id = "ZH")
-pop <- popKanton(year = 2021, id = c("ZH", "BE", "AG"))
-} # }
+#>    kanton_c    ch_n kanton_id            kanton_x_de
+#> 1        AG  703086        19                 Aargau
+#> 2        AI   16360        16  Appenzell Innerrhoden
+#> 3        AR   55585        15 Appenzell Ausserrhoden
+#> 4        BE 1047422         2                   Bern
+#> 5        BL  292817        13       Basel-Landschaft
+#> 6        BS  196036        12            Basel-Stadt
+#> 7        FR  329860        10               Freiburg
+#> 8        GE  509448        25                   Genf
+#> 9        GL   41190         8                 Glarus
+#> 10       GR  201376        18             Graubünden
+#> 11       JU   73798        26                   Jura
+#> 12       LU  420326         3                 Luzern
+#> 13       NE  176166        24              Neuenburg
+#> 14       NW   43894         7              Nidwalden
+#> 15       OW   38435         6               Obwalden
+#> 16       SG  519245        17             St. Gallen
+#> 17       SH   83995        14           Schaffhausen
+#> 18       SO  280245        11              Solothurn
+#> 19       SZ  163689         5                 Schwyz
+#> 20       TG  285964        20                Thurgau
+#> 21       TI  352181        21                 Tessin
+#> 22       UR   37047         4                    Uri
+#> 23       VD  822968        22                  Waadt
+#> 24       VS  353209        23                 Wallis
+#> 25       ZG  129787         9                    Zug
+#> 26       ZH 1564662         1                 Zürich
+#>                     kanton_x_fr        kanton_x_it
+#> 1                       Argovie            Argovia
+#> 2  Appenzell Rhodes-Intérieures Appenzello Interno
+#> 3  Appenzell Rhodes-Extérieures Appenzello Esterno
+#> 4                         Berne              Berna
+#> 5                 Bâle-Campagne   Basilea Campagna
+#> 6                    Bâle-Ville      Basilea Città
+#> 7                      Fribourg           Friburgo
+#> 8                        Genève            Ginevra
+#> 9                        Glaris            Glarona
+#> 10                      Grisons           Grigioni
+#> 11                         Jura              Giura
+#> 12                      Lucerne            Lucerna
+#> 13                    Neuchâtel          Neuchâtel
+#> 14                      Nidwald           Nidvaldo
+#> 15                       Obwald            Obvaldo
+#> 16                   Saint-Gall          San Gallo
+#> 17                  Schaffhouse          Sciaffusa
+#> 18                      Soleure            Soletta
+#> 19                      Schwytz             Svitto
+#> 20                    Thurgovie           Turgovia
+#> 21                       Tessin             Ticino
+#> 22                          Uri                Uri
+#> 23                         Vaud               Vaud
+#> 24                       Valais            Vallese
+#> 25                         Zoug               Zugo
+#> 26                       Zurich             Zurigo
+zh <- popKanton(year = 2021, id = "ZH")   # one canton only
+# }
 ```

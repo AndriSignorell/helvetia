@@ -59,8 +59,11 @@ Other swiss.spatial:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+# \donttest{
 adr <- geocode(c("Bundesplatz 3 Bern", "Quaderaweg 3 Trimmis"))
 locate(adr$x_n, adr$y_n)
-} # }
+#>       x_n     y_n n_treffer_n    stand_d gem_id   gem_x
+#> 1 2600423 1199521           1 2026-01-01    351    Bern
+#> 2 2761941 1196244           1 2026-01-01   3945 Trimmis
+# }
 ```

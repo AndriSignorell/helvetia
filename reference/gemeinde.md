@@ -95,8 +95,13 @@ Other swiss.register:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+# \donttest{
 gem <- gemeinde(as.Date("2021-01-01"))
 table(gem$kanton_c)
-} # }
+#> 
+#>  AG  AI  AR  BE  BL  BS  FR  GE  GL  GR  JU  LU  NE  NW  OW  SG  SH  SO  SZ  TG 
+#> 210   6  20 339  86   3 128  45   3 101  53  80  27  11   7  77  26 107  30  80 
+#>  TI  UR  VD  VS  ZG  ZH 
+#> 111  19 308 122  11 162 
+# }
 ```

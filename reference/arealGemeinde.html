@@ -13,7 +13,7 @@ between survey periods."><meta property="og:image" content="https://andrisignore
 
     <a class="navbar-brand me-2" href="../index.html">helvetia</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.11</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -141,10 +141,24 @@ dataflow is never served from an older cached copy.</p>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span><span class="va">area</span> <span class="op">&lt;-</span> <span class="fu">arealGemeinde</span><span class="op">(</span>period <span class="op">=</span> <span class="st">"2013/18"</span>, nClasses <span class="op">=</span> <span class="fl">17</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">area</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   period_x gem_stand_d gem_id noas_c noas_n                           noas_x</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  2013/18  2026-01-01      1    101      1      Industrie- und Gewerbeareal</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  2013/18  2026-01-01      1    102      2                     Gebäudeareal</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  2013/18  2026-01-01      1    103      3                  Verkehrsflächen</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  2013/18  2026-01-01      1    104      4       Besondere Siedlungsflächen</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  2013/18  2026-01-01      1    105      5       Erholungs- und Grünanlagen</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  2013/18  2026-01-01      1    206      6 Obst-, Reb- und Gartenbauflächen</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   area_ha_n value_status_c obs_status_c flight_year_x</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1         1       observed            A          2016</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2        55       observed            A          2016</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3        40       observed            A          2016</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4         3       observed            A          2016</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5         5       observed            A          2016</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6         9       observed            A          2016</span>
+<span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

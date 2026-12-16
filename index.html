@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="index.html">helvetia</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.11</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -64,12 +64,11 @@
 </div>
 <!-- badges: start -->
 
-<p><strong>Title:</strong> Consistent Access to Swiss Public Statistics, Regional Classifications and Spatial Data<br><strong>License:</strong> GPL (≥ 2)</p>
 <div class="section level2">
 <h2 id="jigsaw-overview">🧩 Overview<a class="anchor" aria-label="anchor" href="#jigsaw-overview"></a>
 </h2>
-<p><code>helvetia</code> gives you Swiss municipal registers, population, land use, premium regions and map geometries from official sources (BFS, swisstopo, BAG/priminfo) through one consistent interface.</p>
-<p>Every result has an explicit time reference, carries its source metadata and is cached locally, so analyses stay reproducible and work offline. The package succeeds <code>bfsMaps</code>, whose map functions it has taken over.</p>
+<p><code>helvetia</code> gives you Swiss municipal registers, population, land use, premium regions and map geometries from official sources (BFS, swisstopo, BAG/priminfo) through one consistent interface, together with standard populations for age standardisation and tools for thematic maps.</p>
+<p>Every result has an explicit time reference, carries its source metadata and is cached locally, so analyses stay reproducible and work offline. helvetia supersedes <code>bfsMaps</code>; a translation table of the functions is in <a href="NEWS.html">NEWS</a>.</p>
 <p>📖 <strong>Documentation:</strong> <a href="https://andrisignorell.github.io/helvetia/" class="uri">https://andrisignorell.github.io/helvetia/</a></p>
 </div>
 <div class="section level2">
@@ -103,13 +102,15 @@
 </h3>
 <ul>
 <li>
-<code><a href="reference/popGemeinde.html">popGemeinde()</a></code>: STATPOP population by municipality, sex and age</li>
+<code><a href="reference/popGemeinde.html">popGemeinde()</a></code>, <code><a href="reference/popKanton.html">popKanton()</a></code>: STATPOP population by municipality or canton, sex and age</li>
 <li>
 <code><a href="reference/popBalance.html">popBalance()</a></code>: deaths, births and migration of Switzerland by sex and age (demographic balance)</li>
 <li>
 <code><a href="reference/arealGemeinde.html">arealGemeinde()</a></code>, <code><a href="reference/noas.html">noas()</a></code>: land use statistics (Arealstatistik) and the NOAS04 nomenclature</li>
 <li>
 <code><a href="reference/praemienregion.html">praemienregion()</a></code>: premium regions of the mandatory health insurance</li>
+<li>
+<code><a href="reference/stdPop.html">stdPop()</a></code>, <code><a href="reference/stdPopCH.html">stdPopCH()</a></code>: standard populations (ESP 2013 and 1976, WHO 2000, Segi 1960, Swiss population of a year)</li>
 </ul>
 </div>
 <div class="section level3">
@@ -249,7 +250,7 @@
 <h2 data-toc-skip>Dev status</h2>
 <ul class="list-unstyled">
 <li><a href="https://CRAN.R-project.org/package=helvetia" class="external-link"><img src="https://www.r-pkg.org/badges/version/helvetia" alt="CRAN status"></a></li>
-<li><a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html" class="external-link"><img src="https://img.shields.io/badge/License-GPL%20v2-blue.svg" alt="License: GPL v2"></a></li>
+<li><a href="https://cran.r-project.org/web/licenses/GPL-2" class="external-link"><img src="https://img.shields.io/badge/License-GPL%20v2-blue.svg" alt="License: GPL v2"></a></li>
 </ul>
 </div>
 

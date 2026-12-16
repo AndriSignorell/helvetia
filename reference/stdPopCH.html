@@ -15,7 +15,7 @@ cantons on a Swiss scale."><meta property="og:image" content="https://andrisigno
 
     <a class="navbar-brand me-2" href="../index.html">helvetia</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.11</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -138,7 +138,7 @@ is an error.</p>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span><span class="va">ch</span> <span class="op">&lt;-</span> <span class="fu">stdPopCH</span><span class="op">(</span><span class="fl">2024</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">ch5</span> <span class="op">&lt;-</span> <span class="fu">stdPopCH</span><span class="op">(</span><span class="fl">2024</span>, breaks <span class="op">=</span> <span class="st">"esp-2013"</span><span class="op">)</span>   <span class="co"># classes of the ESP 2013</span></span></span>
 <span class="r-in"><span></span></span>
@@ -147,9 +147,109 @@ is an error.</p>
 <span class="r-in"><span>             <span class="fu"><a href="stdPop.html">stdPop</a></span><span class="op">(</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"age_from_n"</span>, <span class="st">"prop_n"</span><span class="op">)</span><span class="op">]</span>,</span></span>
 <span class="r-in"><span>             by <span class="op">=</span> <span class="st">"age_from_n"</span>, suffixes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">".ch"</span>, <span class="st">".esp"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">cmp</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    age_from_n   prop_n.ch prop_n.esp</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1           0 0.008424015      0.010</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2           1 0.038161959      0.040</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3           5 0.050964923      0.055</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4          10 0.050849467      0.055</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5          15 0.050354275      0.055</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6          20 0.052218483      0.060</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7          25 0.062269053      0.060</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8          30 0.071097330      0.065</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9          35 0.073325806      0.070</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10         40 0.072005846      0.070</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11         45 0.067472218      0.070</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12         50 0.068404708      0.070</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13         55 0.072430770      0.065</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14         60 0.066545804      0.060</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15         65 0.053148543      0.055</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16         70 0.044532616      0.050</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17         75 0.039963301      0.040</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18         80 0.029819924      0.025</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19         85 0.017601535      0.015</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20         90 0.008140511      0.008</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21         95 0.002268913      0.002</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">stdPopCH</span><span class="op">(</span><span class="fl">2024</span>, sex <span class="op">=</span> <span class="cn">TRUE</span>, breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">90</span>, <span class="fl">5</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    standard_c jahr_n sex_c age_from_n age_to_n age_open_l   ch_n  weight_n</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     ch-2024   2024     m          0        4      FALSE 216647 2393.6173</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2     ch-2024   2024     m          5        9      FALSE 236670 2614.8408</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3     ch-2024   2024     m         10       14      FALSE 236395 2611.8025</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4     ch-2024   2024     m         15       19      FALSE 237973 2629.2370</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5     ch-2024   2024     m         20       24      FALSE 245354 2710.7857</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6     ch-2024   2024     m         25       29      FALSE 289324 3196.5868</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7     ch-2024   2024     m         30       34      FALSE 327569 3619.1355</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8     ch-2024   2024     m         35       39      FALSE 335307 3704.6285</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9     ch-2024   2024     m         40       44      FALSE 328306 3627.2782</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10    ch-2024   2024     m         45       49      FALSE 306149 3382.4773</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11    ch-2024   2024     m         50       54      FALSE 310326 3428.6267</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12    ch-2024   2024     m         55       59      FALSE 329054 3635.5424</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13    ch-2024   2024     m         60       64      FALSE 299827 3312.6289</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14    ch-2024   2024     m         65       69      FALSE 234202 2587.5732</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15    ch-2024   2024     m         70       74      FALSE 190121 2100.5457</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16    ch-2024   2024     m         75       79      FALSE 166685 1841.6138</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17    ch-2024   2024     m         80       84      FALSE 118105 1304.8793</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18    ch-2024   2024     m         85       89      FALSE  62706  692.8052</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19    ch-2024   2024     m         90       NA       TRUE  29669  327.7970</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20    ch-2024   2024     w          0        4      FALSE 205004 2264.9800</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21    ch-2024   2024     w          5        9      FALSE 224615 2481.6515</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 22    ch-2024   2024     w         10       14      FALSE 223845 2473.1442</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 23    ch-2024   2024     w         15       19      FALSE 217785 2406.1905</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 24    ch-2024   2024     w         20       24      FALSE 227277 2511.0626</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 25    ch-2024   2024     w         25       29      FALSE 274275 3030.3184</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 26    ch-2024   2024     w         30       34      FALSE 315935 3490.5976</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 27    ch-2024   2024     w         35       39      FALSE 328367 3627.9521</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 28    ch-2024   2024     w         40       44      FALSE 323421 3573.3064</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 29    ch-2024   2024     w         45       49      FALSE 304544 3364.7445</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 30    ch-2024   2024     w         50       54      FALSE 308807 3411.8441</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 31    ch-2024   2024     w         55       59      FALSE 326519 3607.5346</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 32    ch-2024   2024     w         60       64      FALSE 302481 3341.9515</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 33    ch-2024   2024     w         65       69      FALSE 246847 2727.2811</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 34    ch-2024   2024     w         70       74      FALSE 212945 2352.7159</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 35    ch-2024   2024     w         75       79      FALSE 195024 2154.7163</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 36    ch-2024   2024     w         80       84      FALSE 151796 1677.1132</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 37    ch-2024   2024     w         85       89      FALSE  96606 1067.3483</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 38    ch-2024   2024     w         90       NA       TRUE  64547  713.1454</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         prop_n</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  0.023936173</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  0.026148408</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  0.026118025</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  0.026292370</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  0.027107857</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  0.031965868</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7  0.036191355</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8  0.037046285</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9  0.036272782</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10 0.033824773</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11 0.034286267</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12 0.036355424</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13 0.033126289</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14 0.025875732</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15 0.021005457</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16 0.018416138</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17 0.013048793</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18 0.006928052</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19 0.003277970</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20 0.022649800</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21 0.024816515</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 22 0.024731442</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 23 0.024061905</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 24 0.025110626</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 25 0.030303184</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 26 0.034905976</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 27 0.036279521</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 28 0.035733064</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 29 0.033647445</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 30 0.034118441</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 31 0.036075346</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 32 0.033419515</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 33 0.027272811</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 34 0.023527159</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 35 0.021547163</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 36 0.016771132</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 37 0.010673483</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 38 0.007131454</span>
+<span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

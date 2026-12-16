@@ -13,7 +13,7 @@ the basis for age-standardisation."><meta property="og:image" content="https://a
 
     <a class="navbar-brand me-2" href="../index.html">helvetia</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.11</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -131,15 +131,68 @@ download of each year.</p>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span><span class="va">pop</span> <span class="op">&lt;-</span> <span class="fu">popKanton</span><span class="op">(</span>year <span class="op">=</span> <span class="fl">2021</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="co"># na.pass: a missing cell gives an unknown total, not a smaller one</span></span></span>
 <span class="r-in"><span><span class="va">popTotal</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html" class="external-link">aggregate</a></span><span class="op">(</span><span class="va">ch_n</span> <span class="op">~</span> <span class="va">kanton_c</span>, data <span class="op">=</span> <span class="va">pop</span>, FUN <span class="op">=</span> <span class="va">sum</span>,</span></span>
 <span class="r-in"><span>                      na.action <span class="op">=</span> <span class="va">na.pass</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/merge.html" class="external-link">merge</a></span><span class="op">(</span><span class="va">popTotal</span>, <span class="fu"><a href="kanton.html">kanton</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">zh</span> <span class="op">&lt;-</span> <span class="fu">popKanton</span><span class="op">(</span>year <span class="op">=</span> <span class="fl">2021</span>, id <span class="op">=</span> <span class="st">"ZH"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">pop</span> <span class="op">&lt;-</span> <span class="fu">popKanton</span><span class="op">(</span>year <span class="op">=</span> <span class="fl">2021</span>, id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ZH"</span>, <span class="st">"BE"</span>, <span class="st">"AG"</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    kanton_c    ch_n kanton_id            kanton_x_de</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1        AG  703086        19                 Aargau</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2        AI   16360        16  Appenzell Innerrhoden</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3        AR   55585        15 Appenzell Ausserrhoden</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4        BE 1047422         2                   Bern</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5        BL  292817        13       Basel-Landschaft</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6        BS  196036        12            Basel-Stadt</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7        FR  329860        10               Freiburg</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8        GE  509448        25                   Genf</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9        GL   41190         8                 Glarus</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10       GR  201376        18             Graubünden</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11       JU   73798        26                   Jura</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12       LU  420326         3                 Luzern</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13       NE  176166        24              Neuenburg</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14       NW   43894         7              Nidwalden</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15       OW   38435         6               Obwalden</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16       SG  519245        17             St. Gallen</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17       SH   83995        14           Schaffhausen</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18       SO  280245        11              Solothurn</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19       SZ  163689         5                 Schwyz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20       TG  285964        20                Thurgau</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21       TI  352181        21                 Tessin</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 22       UR   37047         4                    Uri</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 23       VD  822968        22                  Waadt</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 24       VS  353209        23                 Wallis</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 25       ZG  129787         9                    Zug</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 26       ZH 1564662         1                 Zürich</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                     kanton_x_fr        kanton_x_it</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1                       Argovie            Argovia</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  Appenzell Rhodes-Intérieures Appenzello Interno</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  Appenzell Rhodes-Extérieures Appenzello Esterno</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4                         Berne              Berna</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5                 Bâle-Campagne   Basilea Campagna</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6                    Bâle-Ville      Basilea Città</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7                      Fribourg           Friburgo</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8                        Genève            Ginevra</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9                        Glaris            Glarona</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10                      Grisons           Grigioni</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11                         Jura              Giura</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12                      Lucerne            Lucerna</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13                    Neuchâtel          Neuchâtel</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14                      Nidwald           Nidvaldo</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15                       Obwald            Obvaldo</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16                   Saint-Gall          San Gallo</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17                  Schaffhouse          Sciaffusa</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18                      Soleure            Soletta</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19                      Schwytz             Svitto</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20                    Thurgovie           Turgovia</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21                       Tessin             Ticino</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 22                          Uri                Uri</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 23                         Vaud               Vaud</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 24                       Valais            Vallese</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 25                         Zoug               Zugo</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 26                       Zurich             Zurigo</span>
+<span class="r-in"><span><span class="va">zh</span> <span class="op">&lt;-</span> <span class="fu">popKanton</span><span class="op">(</span>year <span class="op">=</span> <span class="fl">2021</span>, id <span class="op">=</span> <span class="st">"ZH"</span><span class="op">)</span>   <span class="co"># one canton only</span></span></span>
+<span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

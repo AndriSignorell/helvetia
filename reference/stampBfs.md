@@ -1,8 +1,8 @@
 # Add the ThemaKart Source Note to a Map
 
-Writes the source note "Kartengrundlage: (c) BFS, ThemaKart, " into the
-current plot. The note is mandatory for published maps based on the BFS
-ThemaKart geometries;
+Writes the source note `"Kartengrundlage: (c) BFS, ThemaKart, <year>"`
+into the current plot. The note is mandatory for published maps based on
+the BFS ThemaKart geometries;
 [`plotMap()`](https://andrisignorell.github.io/helvetia/reference/plotMap.md)
 adds it by default.
 
@@ -70,8 +70,9 @@ Other swiss.map:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+# \donttest{
 plot(sf::st_geometry(geoKanton()))
 stampBfs()
-} # }
+
+# }
 ```

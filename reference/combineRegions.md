@@ -62,12 +62,14 @@ Other swiss.spatial:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+# \donttest{
 preg <- praemienregion(2023)
 geo  <- geoGemeinde(as.Date("2023-01-01"))
 # municipalities split over several regions: own group "mehrere"
 preg$preg_x[preg$split_l] <- "mehrere"
 reg  <- combineRegions(geo, preg$preg_x, id = preg$gem_id)
+#> Warning: Argument 'id': unit(s) 21, 30, 32, 536, 4133, 4166, 4179, 6744, 6787, 6793 not in the map; ignored.
 plotMap(reg)
-} # }
+
+# }
 ```

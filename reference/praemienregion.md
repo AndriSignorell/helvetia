@@ -80,8 +80,11 @@ Other swiss.register:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+# \donttest{
 preg <- praemienregion(2026)
 table(preg$preg_x[preg$kanton_c == "ZH"])
-} # }
+#> 
+#> ZH1 ZH2 ZH3 
+#>   1  37 122 
+# }
 ```

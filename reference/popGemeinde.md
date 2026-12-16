@@ -105,12 +105,13 @@ Other swiss.statistics:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+# \donttest{
 pop <- popGemeinde(year = 2021)
 unique(pop$gem_stand_d)               # spatial reference of the cube
+#> [1] "2025-04-06"
 # na.pass: a missing cell gives an unknown total, not a smaller one
 popTotal <- aggregate(ch_n ~ gem_id, data = pop, FUN = sum,
                       na.action = na.pass)
 geo <- geoGemeinde(unique(pop$gem_stand_d))
-} # }
+# }
 ```

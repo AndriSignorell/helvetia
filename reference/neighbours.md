@@ -38,7 +38,14 @@ Other swiss.spatial:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+# \donttest{
 neighbours(geoKanton(), "ZH")
-} # }
+#>   kanton_id nb_kanton_id
+#> 1         1            5
+#> 2         1            9
+#> 3         1           14
+#> 4         1           17
+#> 5         1           19
+#> 6         1           20
+# }
 ```

@@ -156,19 +156,23 @@ Other swiss.statistics:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+# \donttest{
 d <- popBalance(2024)                              # deaths
 # na.pass: a missing cell gives an unknown total, not a smaller one
 aggregate(ch_n ~ sex_c, data = d, FUN = sum, na.action = na.pass)
+#>   sex_c  ch_n
+#> 1     m 35215
+#> 2     w 36727
 
 # age-specific death rates per 1000; events without age reported apart
 b <- popBalance(2024, component = c("deaths", "stock-start", "stock-end"))
 sum(b$ch_n[is.na(b$age_n) & b$component_c == "deaths"])
+#> [1] 0
 b <- b[!is.na(b$age_n), ]
 w <- reshape(b[, c("sex_c", "age_n", "component_c", "ch_n")],
              idvar = c("sex_c", "age_n"), timevar = "component_c",
              direction = "wide")
 w$rate <- 1000 * w$ch_n.deaths /
   ((w$`ch_n.stock-start` + w$`ch_n.stock-end`) / 2)
-} # }
+# }
 ```
