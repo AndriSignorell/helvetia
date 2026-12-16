@@ -69,7 +69,7 @@ arealGemeinde <- function(period = NULL, nClasses = 17, checkSums = TRUE,
          call. = FALSE)
 
   st <- .cached("sdmx", "DF_AREA_NOAS", "structure", cache = cache,
-                refresh = refresh, mode = "remote-first",
+                refresh = refresh, maxAge = 0,
                 fetch = .areaStructure)
   per <- .areaPeriod(st$periods, period)
   nom <- noas(c(4L, nClasses), cache = cache, refresh = refresh)

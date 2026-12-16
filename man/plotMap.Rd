@@ -16,6 +16,7 @@ plotMap(
   vegetation = FALSE,
   add = FALSE,
   stamp = TRUE,
+  mar = c(1, 1, 1, 1),
   ...
 )
 }
@@ -53,6 +54,10 @@ them with \code{\link[=combineRegions]{combineRegions()}}: \code{TRUE} draws it,
 suppress it, a list passes arguments to \code{\link[=stampBfs]{stampBfs()}}. Ignored with
 \code{add = TRUE} and for maps of other sources.}
 
+\item{mar}{figure margins in lines (bottom, left, top, right), see
+\code{\link[=par]{par()}}; with a title the top margin is at least 2.5 lines. \code{NULL}
+keeps the current margins. Ignored with \code{add = TRUE}.}
+
 \item{...}{further graphical parameters passed to \code{\link[=plot]{plot()}} for the
 geometry.}
 }
@@ -71,6 +76,12 @@ border (unless \code{add = TRUE}). With a ThemaKart map the vegetation area
 can be overlaid and labels are placed at the official label points;
 otherwise at \code{\link[sf:st_point_on_surface]{sf::st_point_on_surface()}}. ThemaKart maps get the
 mandatory source note (see \code{\link[=stampBfs]{stampBfs()}}).
+
+The margins \code{mar} are set with \code{\link[=par]{par()}} and, unlike most graphical
+parameters, deliberately not restored on exit: layers added afterwards
+(\code{\link[=addGewaesser]{addGewaesser()}}, \code{plotMap(add = TRUE)}, \code{\link[=text]{text()}}) must use the same
+plot region, which would shift if the margins changed back. Reset them
+with \code{par(mar = c(5.1, 4.1, 4.1, 2.1))} before an ordinary plot.
 }
 \examples{
 \dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}

@@ -101,7 +101,7 @@ popBalance <- function(year = NULL,
   px  <- "px-x-0102020000_103"
   url <- .bfsUrl(px)
   meta <- .cached("pxweb", px, c("metadata", .balanceMetaFormat),
-                  cache = cache, refresh = refresh, mode = "remote-first",
+                  cache = cache, refresh = refresh, maxAge = 0,
                   fetch = function() .bfsMetadata(url))
   sel <- .balanceSelection(meta, year)
 

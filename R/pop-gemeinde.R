@@ -134,7 +134,7 @@ popGemeinde <- function(year = NULL, id = NULL,
 # Cube metadata together with the spatial reference of the table page.
 .popMeta <- function(px, url, cache, refresh) {
   .cached("pxweb", px, c("metadata", .popMetaFormat), cache = cache,
-          refresh = refresh, mode = "remote-first", validate = .validPopMeta,
+          refresh = refresh, maxAge = 0, validate = .validPopMeta,
           store = function(m) !is.na(m$spatial$date),
           fetch = function() {
             m <- .bfsMetadata(url)

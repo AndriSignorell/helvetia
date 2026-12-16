@@ -19,10 +19,12 @@
 
 
 # Fetch through the cache.
-#   mode = "cache-first":  use a cached copy if present (unless refresh).
-#   mode = "remote-first": always try the source, fall back to the cache
-#                          if the source is unreachable (used for small,
-#                          frequently changing metadata).
+#   maxAge: age in days up to which a cached copy is used without asking
+#           the source (unless refresh). An older copy, or none, means the
+#           source is tried; if it is unreachable, an existing copy is
+#           returned as fallback. maxAge = Inf (default) uses any cached
+#           copy; maxAge = 0 always tries the source first (small,
+#           frequently changing metadata).
 # With cache = FALSE nothing is read from or written to the cache.
 #   validate: optional function(x) -> TRUE/FALSE; a cached entry that fails
 #             it (e.g. written by an older package version) is ignored, as
@@ -32,16 +34,20 @@
 # A cached copy returned because the source failed carries the attribute
 # "cacheFallback" = TRUE, so callers can avoid combining it with new data.
 .cached <- function(source, version, key, fetch, cache = TRUE, refresh = FALSE,
-                    mode = c("cache-first", "remote-first"), validate = NULL,
-                    store = NULL) {
-  mode <- match.arg(mode)
+                    maxAge = Inf, validate = NULL, store = NULL) {
   .checkFlag(cache)
   .checkFlag(refresh)
+  if (!is.numeric(maxAge) || length(maxAge) != 1L || is.na(maxAge) ||
+      maxAge < 0)
+    stop("Argument 'maxAge' must be a single non-negative number (days).",
+         call. = FALSE)
   path <- .cachePath(source, version, key)
   old <- if (cache && file.exists(path)) .readCached(path, validate)
   have <- !is.null(old)
 
-  if (have && !refresh && mode == "cache-first")
+  if (have && !refresh &&
+      as.numeric(difftime(Sys.time(), file.mtime(path), units = "days")) <=
+        maxAge)
     return(old)
 
   res <- tryCatch(fetch(), error = function(e) e)

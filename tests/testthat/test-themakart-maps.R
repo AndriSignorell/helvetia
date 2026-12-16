@@ -91,6 +91,22 @@ test_that("plotMap, addGewaesser and stampBfs draw without error", {
   expect_error(plotMap(data.frame(a = 1)), "sf object")
 })
 
+test_that("plotMap sets the margins, enlarged for a title", {
+  local_themakart()
+  withr::local_pdf(NULL)
+  plotMap(geoKanton(), stamp = NA)
+  expect_equal(par("mar"), c(1, 1, 1, 1))
+  plotMap(geoKanton(), stamp = NA, main = "Test")
+  expect_equal(par("mar"), c(1, 1, 2.5, 1))
+  par(mar = c(2, 2, 2, 2))
+  plotMap(geoKanton(), stamp = NA, mar = NULL)
+  expect_equal(par("mar"), c(2, 2, 2, 2))
+  plotMap(geoKanton(), stamp = NA, add = TRUE, mar = c(0, 0, 0, 0))
+  expect_equal(par("mar"), c(2, 2, 2, 2))                 # add: unchanged
+  expect_error(plotMap(geoKanton(), mar = c(1, 1)), "'mar'")
+  expect_error(plotMap(geoKanton(), mar = c(1, -1, 1, 1)), "'mar'")
+})
+
 test_that("combineRegions, neighbours and locate", {
   local_themakart()
   kt <- geoKanton()

@@ -39,8 +39,10 @@
 themakartSets <- function(cache = TRUE, refresh = FALSE) {
   # a search over several sets reads the catalogue once (see geoThemakart())
   if (!is.null(.helvetiaEnv$catalogue)) return(.helvetiaEnv$catalogue)
+  # a new set appears about once a year: a catalogue of up to a week is
+  # current enough, and repeated calls need no network
   .cached("themakart", "sets", "index", cache = cache, refresh = refresh,
-          mode = "remote-first", fetch = .fetchThemakartSets,
+          maxAge = 7, fetch = .fetchThemakartSets,
           validate = .validThemakartSets)
 }
 

@@ -3,7 +3,7 @@
 
 .geoSwissboundaries <- function(date, cache, refresh) {
   items <- .cached("geometry", "stac", "swissboundaries3d", cache = cache,
-                   refresh = refresh, mode = "remote-first",
+                   refresh = refresh, maxAge = 0,
                    fetch = .stacBoundaries)
   item <- .pickRelease(items, date)
 

@@ -101,6 +101,12 @@
 #' otherwise at [sf::st_point_on_surface()]. ThemaKart maps get the
 #' mandatory source note (see [stampBfs()]).
 #'
+#' The margins `mar` are set with [par()] and, unlike most graphical
+#' parameters, deliberately not restored on exit: layers added afterwards
+#' ([addGewaesser()], `plotMap(add = TRUE)`, [text()]) must use the same
+#' plot region, which would shift if the margins changed back. Reset them
+#' with `par(mar = c(5.1, 4.1, 4.1, 2.1))` before an ordinary plot.
+#'
 #' @param map an `sf` object from [geoGemeinde()], [geoKanton()],
 #'   [geoThemakart()] etc., or a unit name passed to [geoThemakart()], e.g.
 #'   `"kanton"`.
@@ -123,6 +129,9 @@
 #'   them with [combineRegions()]: `TRUE` draws it, `FALSE` or `NA`
 #'   suppress it, a list passes arguments to [stampBfs()]. Ignored with
 #'   `add = TRUE` and for maps of other sources.
+#' @param mar figure margins in lines (bottom, left, top, right), see
+#'   [par()]; with a title the top margin is at least 2.5 lines. `NULL`
+#'   keeps the current margins. Ignored with `add = TRUE`.
 #' @param ... further graphical parameters passed to [plot()] for the
 #'   geometry.
 #'
@@ -157,7 +166,7 @@ plotMap <- function(map, id = NULL,
                     # Features
                     labels = FALSE, vegetation = FALSE,
                     # Framework
-                    add = FALSE, stamp = TRUE, ...) {
+                    add = FALSE, stamp = TRUE, mar = c(1, 1, 1, 1), ...) {
   if (is.character(map)) map <- geoThemakart(map)
   .checkMap(map)
   .checkFlag(add)
@@ -168,6 +177,17 @@ plotMap <- function(map, id = NULL,
   stampSpec <- .elementSpec(stamp, "stamp",
                             list(x = NULL, y = NULL, year = NULL,
                                  text = NULL, cex = 0.6, adj = c(1, 0)))
+
+  hasMain <- !(is.null(main) || .isNone(main) || identical(main, ""))
+  if (!is.null(mar)) {
+    if (!is.numeric(mar) || length(mar) != 4L || anyNA(mar) || any(mar < 0))
+      stop("Argument 'mar' must be NULL or 4 non-negative numbers.",
+           call. = FALSE)
+    if (!add) {
+      if (hasMain) mar[3L] <- max(mar[3L], 2.5)
+      par(mar = mar)   # not restored, see Details
+    }
+  }
 
   key <- .mapKey(map)
   ids <- map[[key]]
@@ -211,8 +231,7 @@ plotMap <- function(map, id = NULL,
       stampSpec$year <- stampSpec$year %||% tkYear
       do.call(stampBfs, stampSpec)
     }
-    if (!(is.null(main) || .isNone(main) || identical(main, "")))
-      title(main = main)
+    if (hasMain) title(main = main)
   }
   invisible(xy)
 }

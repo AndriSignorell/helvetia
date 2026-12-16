@@ -18,3 +18,5 @@
 (^|/)Rplots\.pdf$
 (^|/)desktop\.ini$
 ^[^/]*\.docx$
+^vignettes/maps\.Rmd\.orig$
+^vignettes/precompute\.R$

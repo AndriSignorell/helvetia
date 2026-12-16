@@ -64,6 +64,25 @@ test_that("cache: hit, refresh, offline fallback, cache = FALSE", {
   expect_message(cacheClear("agvch"), "1 cached")
 })
 
+test_that("cache: maxAge decides between cached copy and source", {
+  withr::local_options(helvetia.cacheDir = withr::local_tempdir())
+  n <- 0
+  f <- function() { n <<- n + 1; n }
+  expect_identical(helvetia:::.cached("agvch", "snapshot", "k", f, maxAge = 7), 1)
+  expect_identical(helvetia:::.cached("agvch", "snapshot", "k", f, maxAge = 7), 1)  # fresh
+  expect_identical(helvetia:::.cached("agvch", "snapshot", "k", f, maxAge = 0), 2)  # remote first
+  path <- helvetia:::.cachePath("agvch", "snapshot", "k")
+  Sys.setFileTime(path, Sys.time() - 8 * 86400)
+  expect_identical(helvetia:::.cached("agvch", "snapshot", "k", f, maxAge = 7), 3)  # expired
+  Sys.setFileTime(path, Sys.time() - 8 * 86400)
+  expect_warning(
+    r <- helvetia:::.cached("agvch", "snapshot", "k", function() stop("offline"),
+                            maxAge = 7), "cached copy")
+  expect_identical(as.vector(r), 3)                                                 # stale fallback
+  expect_identical(helvetia:::.cached("agvch", "snapshot", "k", f), 3)              # Inf: any age
+  expect_error(helvetia:::.cached("agvch", "snapshot", "k", f, maxAge = -1), "maxAge")
+})
+
 test_that("cacheClear() and cacheList() accept only known sources", {
   root <- withr::local_tempdir()
   cache <- file.path(root, "cache")
