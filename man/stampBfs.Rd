@@ -37,15 +37,17 @@ than an invented one.}
 \code{NULL}, invisibly.
 }
 \description{
-Writes the source note "Kartengrundlage: (c) BFS, ThemaKart, \if{html}{\out{<year>}}"
+Writes the source note \code{"Kartengrundlage: (c) BFS, ThemaKart, <year>"}
 into the current plot. The note is mandatory for published maps based on
 the BFS ThemaKart geometries; \code{\link[=plotMap]{plotMap()}} adds it by default.
 }
 \examples{
-\dontrun{
+\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\donttest{
 plot(sf::st_geometry(geoKanton()))
 stampBfs()
 }
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=plotMap]{plotMap()}}.

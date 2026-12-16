@@ -43,15 +43,14 @@
 #' @concept demographics
 #' @concept canton
 #' @seealso [kanton()], [popGemeinde()].
-#' @examples
-#' \dontrun{
+#' @examplesIf curl::has_internet()
+#' \donttest{
 #' pop <- popKanton(year = 2021)
 #' # na.pass: a missing cell gives an unknown total, not a smaller one
 #' popTotal <- aggregate(ch_n ~ kanton_c, data = pop, FUN = sum,
 #'                       na.action = na.pass)
 #' merge(popTotal, kanton())
-#' zh <- popKanton(year = 2021, id = "ZH")
-#' pop <- popKanton(year = 2021, id = c("ZH", "BE", "AG"))
+#' zh <- popKanton(year = 2021, id = "ZH")   # one canton only
 #' }
 #' @export
 popKanton <- function(year = NULL, id = NULL,

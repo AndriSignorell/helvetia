@@ -37,8 +37,8 @@
 #' @concept municipality
 #' @concept historicisation
 #' @seealso [gemeindeMutationen()] for the changes between two stands.
-#' @examples
-#' \dontrun{
+#' @examplesIf curl::has_internet()
+#' \donttest{
 #' gem <- gemeinde(as.Date("2021-01-01"))
 #' table(gem$kanton_c)
 #' }

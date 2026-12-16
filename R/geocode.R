@@ -32,8 +32,8 @@
 #' @concept geocoding
 #' @concept spatial-data
 #' @seealso [locate()].
-#' @examples
-#' \dontrun{
+#' @examplesIf curl::has_internet()
+#' \donttest{
 #' adr <- geocode(c("Bundesplatz 3 Bern", "Quaderaweg 3 Trimmis"))
 #' locate(adr$x_n, adr$y_n)
 #' }

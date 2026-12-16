@@ -91,7 +91,8 @@ Zivilstandsamt (Zugang, Abgang)}
 }
 }
 \examples{
-\dontrun{
+\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\donttest{
 d <- popBalance(2024)                              # deaths
 # na.pass: a missing cell gives an unknown total, not a smaller one
 aggregate(ch_n ~ sex_c, data = d, FUN = sum, na.action = na.pass)
@@ -106,6 +107,7 @@ w <- reshape(b[, c("sex_c", "age_n", "component_c", "ch_n")],
 w$rate <- 1000 * w$ch_n.deaths /
   ((w$`ch_n.stock-start` + w$`ch_n.stock-end`) / 2)
 }
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=popGemeinde]{popGemeinde()}} for the population by municipality.

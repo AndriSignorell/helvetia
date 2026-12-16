@@ -41,9 +41,11 @@ readable as maps of Switzerland, and lakes explain gaps in maps drawn on
 the vegetation area.
 }
 \examples{
-\dontrun{
+\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\donttest{
 lakes <- geoGewaesser("see", category = 1)
 }
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=addGewaesser]{addGewaesser()}} to draw them.

@@ -28,9 +28,11 @@ Only the yearly sets from 2020 onwards are listed; the older BASIS/PRO
 sets have a different structure and are not supported.
 }
 \examples{
-\dontrun{
+\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\donttest{
 themakartSets()
 }
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=geoThemakart]{geoThemakart()}}.

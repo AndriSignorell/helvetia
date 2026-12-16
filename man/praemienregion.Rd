@@ -55,10 +55,12 @@ municipality boundaries, a municipality can lie in two regions; it then
 appears once per region with \code{split_l = TRUE}.
 }
 \examples{
-\dontrun{
+\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\donttest{
 preg <- praemienregion(2026)
 table(preg$preg_x[preg$kanton_c == "ZH"])
 }
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=combineRegions]{combineRegions()}} to draw the regions.

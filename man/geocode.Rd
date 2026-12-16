@@ -40,10 +40,12 @@ whether the address was ambiguous. Addresses without a match give a row
 of \code{NA}.
 }
 \examples{
-\dontrun{
+\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\donttest{
 adr <- geocode(c("Bundesplatz 3 Bern", "Quaderaweg 3 Trimmis"))
 locate(adr$x_n, adr$y_n)
 }
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=locate]{locate()}}.

@@ -133,20 +133,20 @@
 #' @concept map
 #' @concept choropleth
 #' @seealso [addGewaesser()], [combineRegions()].
-#' @examples
-#' \dontrun{
+#' @examplesIf curl::has_internet()
+#' \donttest{
 #' plotMap("kanton", id = c("ZH", "BE"), col = c("steelblue", "orange"),
 #'         labels = TRUE)
 #' addGewaesser()
 #'
-#' # choropleth of the population by municipality
-#' pop <- popGemeinde(2021)
-#' geo <- geoGemeinde(unique(pop$gem_stand_d))   # stand of the population cube
-#' # na.pass: a missing cell gives an unknown total, not a smaller one
-#' pop <- aggregate(ch_n ~ gem_id, data = pop, FUN = sum, na.action = na.pass)
-#' br  <- cut(log10(pop$ch_n), 6)
-#' plotMap(geo, id = pop$gem_id,
-#'         col = hcl.colors(6, "Blues 3", rev = TRUE)[br], border = NA)
+#' # choropleth: area of the cantons in km2
+#' kt <- geoKanton()
+#' km2 <- as.numeric(sf::st_area(kt)) / 1e6
+#' plotMap(kt, id = kt$kanton_id,
+#'         col = hcl.colors(5, "Blues 3", rev = TRUE)[cut(log10(km2), 5)])
+#'
+#' # a choropleth of municipal statistics (popGemeinde() and
+#' # geoGemeinde() of the same stand) is shown in vignette("getting-started")
 #' }
 #' @export
 plotMap <- function(map, id = NULL,
@@ -256,8 +256,8 @@ plotMap <- function(map, id = NULL,
 #' @concept map
 #' @concept hydrography
 #' @seealso [geoGewaesser()] for the geometries.
-#' @examples
-#' \dontrun{
+#' @examplesIf curl::has_internet()
+#' \donttest{
 #' plotMap("kanton")
 #' addGewaesser()                          # largest lakes
 #' addGewaesser(lakes = 1:2, rivers = TRUE) # all lakes, major rivers
@@ -310,7 +310,7 @@ addGewaesser <- function(lakes = TRUE, rivers = FALSE, col = NULL,
 
 #' Add the ThemaKart Source Note to a Map
 #'
-#' Writes the source note "Kartengrundlage: (c) BFS, ThemaKart, <year>"
+#' Writes the source note `"Kartengrundlage: (c) BFS, ThemaKart, <year>"`
 #' into the current plot. The note is mandatory for published maps based on
 #' the BFS ThemaKart geometries; [plotMap()] adds it by default.
 #'
@@ -332,8 +332,8 @@ addGewaesser <- function(lakes = TRUE, rivers = FALSE, col = NULL,
 #' @concept map
 #' @concept annotation
 #' @seealso [plotMap()].
-#' @examples
-#' \dontrun{
+#' @examplesIf curl::has_internet()
+#' \donttest{
 #' plot(sf::st_geometry(geoKanton()))
 #' stampBfs()
 #' }
@@ -389,8 +389,8 @@ stampBfs <- function(x = "bottomright", y = NULL, year = NULL, text = NULL,
 #' @concept spatial-data
 #' @concept geometry
 #' @seealso [praemienregion()], [raumgliederung()].
-#' @examples
-#' \dontrun{
+#' @examplesIf curl::has_internet()
+#' \donttest{
 #' preg <- praemienregion(2023)
 #' geo  <- geoGemeinde(as.Date("2023-01-01"))
 #' # municipalities split over several regions: own group "mehrere"
@@ -468,8 +468,8 @@ combineRegions <- function(map, groups, id = NULL) {
 #' @family swiss.spatial
 #' @concept spatial-data
 #' @concept geometry
-#' @examples
-#' \dontrun{
+#' @examplesIf curl::has_internet()
+#' \donttest{
 #' neighbours(geoKanton(), "ZH")
 #' }
 #' @export
@@ -514,11 +514,13 @@ neighbours <- function(map, id = NULL) {
 #' @concept spatial-data
 #' @concept geocoding
 #' @seealso [geocode()].
-#' @examples
-#' \dontrun{
+#' @examplesIf curl::has_internet()
+#' \donttest{
 #' locate(2683000, 1248000)
-#' plotMap("kanton")
-#' locate()
+#' if (interactive()) {   # click points, finish with Esc
+#'   plotMap("kanton")
+#'   locate()
+#' }
 #' }
 #' @export
 locate <- function(x = NULL, y = NULL, map = NULL, nPoints = 512,

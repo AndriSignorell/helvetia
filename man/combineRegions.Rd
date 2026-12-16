@@ -37,7 +37,8 @@ Based on code by Juerg Guggenbuehl, adapted to conform to package
 standards.
 }
 \examples{
-\dontrun{
+\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\donttest{
 preg <- praemienregion(2023)
 geo  <- geoGemeinde(as.Date("2023-01-01"))
 # municipalities split over several regions: own group "mehrere"
@@ -45,6 +46,7 @@ preg$preg_x[preg$split_l] <- "mehrere"
 reg  <- combineRegions(geo, preg$preg_x, id = preg$gem_id)
 plotMap(reg)
 }
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=praemienregion]{praemienregion()}}, \code{\link[=raumgliederung]{raumgliederung()}}.

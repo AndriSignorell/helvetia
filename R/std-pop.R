@@ -89,8 +89,8 @@
 #' std <- stdPop(c("esp-2013", "esp-1976", "who-2000", "segi-1960"),
 #'               breaks = c(0, seq(5, 85, 5)))
 #' xtabs(prop_n ~ age_from_n + standard_c, std)
-#'
-#' \dontrun{
+#' @examplesIf curl::has_internet()
+#' \donttest{
 #' # direct standardisation of the death rates 2024 with the ESP 2013;
 #' # its top class 95+ takes the open class 99+ of popBalance()
 #' b <- popBalance(2024, component = c("deaths", "stock-start", "stock-end"))
@@ -181,8 +181,8 @@ stdPop <- function(standard = "esp-2013", breaks = NULL) {
 #' @concept standardization
 #' @seealso [stdPop()] for the European and world standards,
 #'   [popKanton()].
-#' @examples
-#' \dontrun{
+#' @examplesIf curl::has_internet()
+#' \donttest{
 #' ch <- stdPopCH(2024)
 #' ch5 <- stdPopCH(2024, breaks = "esp-2013")   # classes of the ESP 2013
 #'

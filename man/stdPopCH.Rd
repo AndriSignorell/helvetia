@@ -64,7 +64,8 @@ A missing cell in any canton makes the result unusable as a standard and
 is an error.
 }
 \examples{
-\dontrun{
+\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\donttest{
 ch <- stdPopCH(2024)
 ch5 <- stdPopCH(2024, breaks = "esp-2013")   # classes of the ESP 2013
 
@@ -76,6 +77,7 @@ cmp
 
 stdPopCH(2024, sex = TRUE, breaks = c(0, seq(5, 90, 5)))
 }
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=stdPop]{stdPop()}} for the European and world standards,

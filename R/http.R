@@ -29,6 +29,10 @@
 }
 
 
+# Wait between retries; a function of its own so that tests can mock it.
+.sleep <- function(seconds) Sys.sleep(seconds)
+
+
 # Perform a request with retries on 429/5xx and on connection errors
 # (timeouts, resets). Returns the curl response.
 .http <- function(url, headers = NULL, postJson = NULL, tries = 3L) {
@@ -45,13 +49,13 @@
       if (i == tries)
         stop(sprintf("Connection to %s failed: %s", url,
                      conditionMessage(res)), call. = FALSE)
-      Sys.sleep(2^i)
+      .sleep(2^i)
       next
     }
     if (res$status_code < 400L) return(res)
     if (!res$status_code %in% c(429L, 500L, 502L, 503L, 504L) || i == tries)
       break
-    Sys.sleep(2^i)
+    .sleep(2^i)
   }
   body <- substr(rawToChar(res$content), 1L, 300L)
   stop(sprintf("HTTP %d for %s%s", res$status_code, url,
@@ -96,7 +100,7 @@
     # HTTP errors (failonerror) other than 429/5xx are not retried
     if (i == tries || grepl("HTTP error 4(0[0-9]|1[0-9]|2[0-8])", conditionMessage(ok)))
       stop(ok)
-    Sys.sleep(2^i)
+    .sleep(2^i)
   }
   if (!file.exists(tmp) || file.size(tmp) == 0)
     stop(sprintf("The download of %s produced an empty file.", url),

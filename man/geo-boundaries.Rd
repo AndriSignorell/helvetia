@@ -67,11 +67,13 @@ Districts and cantons always come from ThemaKart. Geometries are in LV95
 (EPSG:2056) unless another \code{crs} is given.
 }
 \examples{
-\dontrun{
+\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\donttest{
 geo <- geoGemeinde(as.Date("2021-01-01"))
 plotMap(geo)
 kt <- geoKanton()
 }
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=gemeinde]{gemeinde()}}, \code{\link[=plotMap]{plotMap()}}.

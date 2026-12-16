@@ -62,15 +62,16 @@ before it is cached and when it is read from the cache.
 download of each year.
 }
 \examples{
-\dontrun{
+\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\donttest{
 pop <- popKanton(year = 2021)
 # na.pass: a missing cell gives an unknown total, not a smaller one
 popTotal <- aggregate(ch_n ~ kanton_c, data = pop, FUN = sum,
                       na.action = na.pass)
 merge(popTotal, kanton())
-zh <- popKanton(year = 2021, id = "ZH")
-pop <- popKanton(year = 2021, id = c("ZH", "BE", "AG"))
+zh <- popKanton(year = 2021, id = "ZH")   # one canton only
 }
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=kanton]{kanton()}}, \code{\link[=popGemeinde]{popGemeinde()}}.

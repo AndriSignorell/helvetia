@@ -23,9 +23,11 @@ Finds the units sharing a boundary or a point with the given units, e.g.
 to define comparison regions or to check spatial autocorrelation.
 }
 \examples{
-\dontrun{
+\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\donttest{
 neighbours(geoKanton(), "ZH")
 }
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 Other swiss.spatial:

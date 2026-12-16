@@ -81,10 +81,12 @@ Maps published with these geometries must carry the source note
 "Kartengrundlage: (c) BFS, ThemaKart"; see \code{\link[=stampBfs]{stampBfs()}}.
 }
 \examples{
-\dontrun{
+\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\donttest{
 kt <- geoThemakart("kanton")
 plot(sf::st_geometry(kt))
 }
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=geoGemeinde]{geoGemeinde()}}, \code{\link[=plotMap]{plotMap()}}, \code{\link[=geoGewaesser]{geoGewaesser()}}.

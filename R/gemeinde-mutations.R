@@ -49,8 +49,8 @@
 #' @concept municipality
 #' @concept historicisation
 #' @seealso [gemeinde()] for the stock at one date.
-#' @examples
-#' \dontrun{
+#' @examplesIf curl::has_internet()
+#' \donttest{
 #' mut <- gemeindeMutationen(from = "2020-01-01", to = "2021-01-01")
 #' subset(mut, mutation_type_c == "merger")
 #' }

@@ -31,8 +31,8 @@
 #' @concept map
 #' @concept spatial-data
 #' @seealso [geoThemakart()].
-#' @examples
-#' \dontrun{
+#' @examplesIf curl::has_internet()
+#' \donttest{
 #' themakartSets()
 #' }
 #' @export
@@ -280,8 +280,8 @@ themakartSets <- function(cache = TRUE, refresh = FALSE) {
 #' @concept map
 #' @concept spatial-data
 #' @seealso [geoGemeinde()], [plotMap()], [geoGewaesser()].
-#' @examples
-#' \dontrun{
+#' @examplesIf curl::has_internet()
+#' \donttest{
 #' kt <- geoThemakart("kanton")
 #' plot(sf::st_geometry(kt))
 #' }
@@ -501,8 +501,8 @@ geoThemakart <- function(unit = "gemeinde", date = NULL,
 #' @concept map
 #' @concept hydrography
 #' @seealso [addGewaesser()] to draw them.
-#' @examples
-#' \dontrun{
+#' @examplesIf curl::has_internet()
+#' \donttest{
 #' lakes <- geoGewaesser("see", category = 1)
 #' }
 #' @export

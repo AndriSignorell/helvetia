@@ -50,8 +50,8 @@
 #' @concept municipality
 #' @concept regional-classification
 #' @seealso [combineRegions()] to draw the regions.
-#' @examples
-#' \dontrun{
+#' @examplesIf curl::has_internet()
+#' \donttest{
 #' preg <- praemienregion(2026)
 #' table(preg$preg_x[preg$kanton_c == "ZH"])
 #' }

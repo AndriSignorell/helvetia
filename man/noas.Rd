@@ -42,7 +42,7 @@ appends the two-digit class number of that level, e.g. \code{"1"} -> \code{"102"
 (basic category 3).
 }
 \examples{
-\dontrun{
+\donttest{
 noas(17)
 
 # base category (17 classes) of each of the 72 basic categories

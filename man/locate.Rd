@@ -38,11 +38,15 @@ given points, or points clicked in the current map. Use it to assign
 geocoded addresses to municipalities, or to identify a unit on a map.
 }
 \examples{
-\dontrun{
+\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\donttest{
 locate(2683000, 1248000)
-plotMap("kanton")
-locate()
+if (interactive()) {   # click points, finish with Esc
+  plotMap("kanton")
+  locate()
 }
+}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=geocode]{geocode()}}.

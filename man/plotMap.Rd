@@ -73,20 +73,22 @@ otherwise at \code{\link[sf:st_point_on_surface]{sf::st_point_on_surface()}}. Th
 mandatory source note (see \code{\link[=stampBfs]{stampBfs()}}).
 }
 \examples{
-\dontrun{
+\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\donttest{
 plotMap("kanton", id = c("ZH", "BE"), col = c("steelblue", "orange"),
         labels = TRUE)
 addGewaesser()
 
-# choropleth of the population by municipality
-pop <- popGemeinde(2021)
-geo <- geoGemeinde(unique(pop$gem_stand_d))   # stand of the population cube
-# na.pass: a missing cell gives an unknown total, not a smaller one
-pop <- aggregate(ch_n ~ gem_id, data = pop, FUN = sum, na.action = na.pass)
-br  <- cut(log10(pop$ch_n), 6)
-plotMap(geo, id = pop$gem_id,
-        col = hcl.colors(6, "Blues 3", rev = TRUE)[br], border = NA)
+# choropleth: area of the cantons in km2
+kt <- geoKanton()
+km2 <- as.numeric(sf::st_area(kt)) / 1e6
+plotMap(kt, id = kt$kanton_id,
+        col = hcl.colors(5, "Blues 3", rev = TRUE)[cut(log10(km2), 5)])
+
+# a choropleth of municipal statistics (popGemeinde() and
+# geoGemeinde() of the same stand) is shown in vignette("getting-started")
 }
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=addGewaesser]{addGewaesser()}}, \code{\link[=combineRegions]{combineRegions()}}.

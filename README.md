@@ -2,21 +2,20 @@
 
 <!-- badges: start -->
 [![CRAN status](https://www.r-pkg.org/badges/version/helvetia)](https://CRAN.R-project.org/package=helvetia)
-[![License: GPL v2](https://img.shields.io/badge/License-GPL%20v2-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
+[![License: GPL v2](https://img.shields.io/badge/License-GPL%20v2-blue.svg)](https://cran.r-project.org/web/licenses/GPL-2)
 <!-- badges: end -->
-
-**Title:** Consistent Access to Swiss Public Statistics, Regional Classifications and Spatial Data\
-**License:** GPL (≥ 2)
 
 ## 🧩 Overview
 
 `helvetia` gives you Swiss municipal registers, population, land use,
 premium regions and map geometries from official sources (BFS,
-swisstopo, BAG/priminfo) through one consistent interface.
+swisstopo, BAG/priminfo) through one consistent interface, together with
+standard populations for age standardisation and tools for thematic maps.
 
 Every result has an explicit time reference, carries its source metadata
 and is cached locally, so analyses stay reproducible and work offline.
-The package succeeds `bfsMaps`, whose map functions it has taken over.
+helvetia supersedes `bfsMaps`; a translation table of the functions is in
+[NEWS](NEWS.md).
 
 📖 **Documentation:** <https://andrisignorell.github.io/helvetia/>
 
@@ -44,13 +43,16 @@ remotes::install_github("AndriSignorell/helvetia")
 
 ### 🔹 Statistics
 
--   `popGemeinde()`: STATPOP population by municipality, sex and age
+-   `popGemeinde()`, `popKanton()`: STATPOP population by municipality or
+    canton, sex and age
 -   `popBalance()`: deaths, births and migration of Switzerland by sex
     and age (demographic balance)
 -   `arealGemeinde()`, `noas()`: land use statistics (Arealstatistik)
     and the NOAS04 nomenclature
 -   `praemienregion()`: premium regions of the mandatory health
     insurance
+-   `stdPop()`, `stdPopCH()`: standard populations (ESP 2013 and 1976,
+    WHO 2000, Segi 1960, Swiss population of a year)
 
 ### 🔹 Geometries
 

@@ -118,7 +118,7 @@
   out <- vector("list", length(chunks))
   bodies <- character(length(chunks))
   for (i in seq_along(chunks)) {
-    if (i > 1L) Sys.sleep(0.4)            # API rate limit (calls per window)
+    if (i > 1L) .sleep(0.4)            # API rate limit (calls per window)
     body <- .pxwebBody(chunks[[i]])
     bodies[i] <- jsonlite::toJSON(body, auto_unbox = TRUE)
     out[[i]] <- .parseBfsData(.httpJson(url, post = body))

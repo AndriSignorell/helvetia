@@ -76,8 +76,8 @@ stdPop("esp-2013", breaks = "esp-1976")
 std <- stdPop(c("esp-2013", "esp-1976", "who-2000", "segi-1960"),
               breaks = c(0, seq(5, 85, 5)))
 xtabs(prop_n ~ age_from_n + standard_c, std)
-
-\dontrun{
+\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\donttest{
 # direct standardisation of the death rates 2024 with the ESP 2013;
 # its top class 95+ takes the open class 99+ of popBalance()
 b <- popBalance(2024, component = c("deaths", "stock-start", "stock-end"))
@@ -95,6 +95,7 @@ w <- merge(esp, w, by = "age_from_n", all.x = TRUE)
 stopifnot(!anyNA(w$rate), all(is.finite(w$rate)))
 1e5 * sum(w$rate * w$prop_n)      # deaths per 100 000, ESP 2013
 }
+\dontshow{\}) # examplesIf}
 }
 \references{
 Eurostat (2013). \emph{Revision of the European Standard Population. Report

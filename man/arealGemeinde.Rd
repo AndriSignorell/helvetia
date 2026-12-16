@@ -72,10 +72,12 @@ municipality stand) of the source, so a new municipality stand of the
 dataflow is never served from an older cached copy.
 }
 \examples{
-\dontrun{
+\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\donttest{
 area <- arealGemeinde(period = "2013/18", nClasses = 17)
 head(area)
 }
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=noas]{noas()}} for the nomenclature.

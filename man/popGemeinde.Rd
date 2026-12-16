@@ -76,7 +76,8 @@ is read from the cache. \code{\link[=sourceInfo]{sourceInfo()}} keeps the POST s
 time of the original download of each year.
 }
 \examples{
-\dontrun{
+\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\donttest{
 pop <- popGemeinde(year = 2021)
 unique(pop$gem_stand_d)               # spatial reference of the cube
 # na.pass: a missing cell gives an unknown total, not a smaller one
@@ -84,6 +85,7 @@ popTotal <- aggregate(ch_n ~ gem_id, data = pop, FUN = sum,
                       na.action = na.pass)
 geo <- geoGemeinde(unique(pop$gem_stand_d))
 }
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=gemeinde]{gemeinde()}}, \code{\link[=geoGemeinde]{geoGemeinde()}}, \code{\link[=popKanton]{popKanton()}}.

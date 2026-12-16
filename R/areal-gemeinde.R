@@ -51,8 +51,8 @@
 #' @concept municipality
 #' @concept missing-value
 #' @seealso [noas()] for the nomenclature.
-#' @examples
-#' \dontrun{
+#' @examplesIf curl::has_internet()
+#' \donttest{
 #' area <- arealGemeinde(period = "2013/18", nClasses = 17)
 #' head(area)
 #' }

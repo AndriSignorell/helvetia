@@ -38,8 +38,8 @@
 #' @concept municipality
 #' @concept spatial-data
 #' @seealso [gemeinde()], [plotMap()].
-#' @examples
-#' \dontrun{
+#' @examplesIf curl::has_internet()
+#' \donttest{
 #' geo <- geoGemeinde(as.Date("2021-01-01"))
 #' plotMap(geo)
 #' kt <- geoKanton()

@@ -71,8 +71,8 @@
 #' @concept population
 #' @concept demographics
 #' @seealso [popGemeinde()] for the population by municipality.
-#' @examples
-#' \dontrun{
+#' @examplesIf curl::has_internet()
+#' \donttest{
 #' d <- popBalance(2024)                              # deaths
 #' # na.pass: a missing cell gives an unknown total, not a smaller one
 #' aggregate(ch_n ~ sex_c, data = d, FUN = sum, na.action = na.pass)

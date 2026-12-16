@@ -57,8 +57,8 @@
 #' @concept demographics
 #' @concept municipality
 #' @seealso [gemeinde()], [geoGemeinde()], [popKanton()].
-#' @examples
-#' \dontrun{
+#' @examplesIf curl::has_internet()
+#' \donttest{
 #' pop <- popGemeinde(year = 2021)
 #' unique(pop$gem_stand_d)               # spatial reference of the cube
 #' # na.pass: a missing cell gives an unknown total, not a smaller one

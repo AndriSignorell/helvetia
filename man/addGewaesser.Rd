@@ -47,11 +47,13 @@ and the larger rivers make a thematic map recognisable as Switzerland at
 a glance.
 }
 \examples{
-\dontrun{
+\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\donttest{
 plotMap("kanton")
 addGewaesser()                          # largest lakes
 addGewaesser(lakes = 1:2, rivers = TRUE) # all lakes, major rivers
 }
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=geoGewaesser]{geoGewaesser()}} for the geometries.

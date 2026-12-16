@@ -31,7 +31,7 @@
 #' @concept nomenclature
 #' @seealso [arealGemeinde()] for the measured areas.
 #' @examples
-#' \dontrun{
+#' \donttest{
 #' noas(17)
 #'
 #' # base category (17 classes) of each of the 72 basic categories

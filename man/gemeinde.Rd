@@ -46,10 +46,12 @@ level codes. Each municipality occurs at most once per date; this is
 checked and a violation is an error.
 }
 \examples{
-\dontrun{
+\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\donttest{
 gem <- gemeinde(as.Date("2021-01-01"))
 table(gem$kanton_c)
 }
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=gemeindeMutationen]{gemeindeMutationen()}} for the changes between two stands.

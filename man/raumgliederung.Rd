@@ -17,7 +17,8 @@ raumgliederung(
 default \code{NULL} uses today.}
 
 \item{typology}{optional character vector of classification codes or
-code prefixes, matched case-insensitively, e.g. \code{"GDETYP2020"}. The
+code prefixes, matched case-insensitively, e.g. \code{"GDETYP"} for all
+versions of the municipality typology valid at \code{date}. The
 default \code{NULL} returns all classifications.}
 
 \item{lang}{language of the labels, one of \code{"de"}, \code{"fr"}, \code{"it"},
@@ -37,9 +38,9 @@ label as delivered). The key is \code{stand_d} + \code{gem_id} + \code{typ_c}.
 \description{
 Returns, for each municipality valid at a date, its code in the official
 spatial classifications (Raumgliederungen) of the BFS: language regions
-(\code{SPRGEB2020}), municipality typology (\code{GDETYP2020_9}, \code{GDETYP2020_25}),
-agglomerations (\code{AGGL2020}), the urban-rural typology (\code{STALAN2020}) and
-others. Use it to aggregate municipal data to regions or to stratify an
+(\code{SPRGEB}), municipality typology (\code{GDETYP}), agglomerations (\code{AGGL}),
+the urban-rural typology (\code{STALAN}) and others, each in the versions
+valid at the date (e.g. \code{GDETYP2012_9} on 1 January 2021). Use it to aggregate municipal data to regions or to stratify an
 analysis by settlement type.
 }
 \details{
@@ -53,9 +54,12 @@ partially (they "vary with language, date and mapping configuration");
 the result therefore keeps every classification column as delivered.
 }
 \examples{
-\dontrun{
-rg <- raumgliederung(as.Date("2021-01-01"), typology = "GDETYP2020_9")
+\dontshow{if (curl::has_internet()) withAutoprint(\{ # examplesIf}
+\donttest{
+rg <- raumgliederung(as.Date("2021-01-01"), typology = "GDETYP")
+unique(rg$typ_c)
 }
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=gemeinde]{gemeinde()}}, \code{\link[=combineRegions]{combineRegions()}} to draw the regions.

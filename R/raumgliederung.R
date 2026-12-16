@@ -2,9 +2,9 @@
 #'
 #' Returns, for each municipality valid at a date, its code in the official
 #' spatial classifications (Raumgliederungen) of the BFS: language regions
-#' (`SPRGEB2020`), municipality typology (`GDETYP2020_9`, `GDETYP2020_25`),
-#' agglomerations (`AGGL2020`), the urban-rural typology (`STALAN2020`) and
-#' others. Use it to aggregate municipal data to regions or to stratify an
+#' (`SPRGEB`), municipality typology (`GDETYP`), agglomerations (`AGGL`),
+#' the urban-rural typology (`STALAN`) and others, each in the versions
+#' valid at the date (e.g. `GDETYP2012_9` on 1 January 2021). Use it to aggregate municipal data to regions or to stratify an
 #' analysis by settlement type.
 #'
 #' The data come from the AGVCH levels service. The classifications
@@ -16,7 +16,8 @@
 #'   the result therefore keeps every classification column as delivered.
 #'
 #' @param typology optional character vector of classification codes or
-#'   code prefixes, matched case-insensitively, e.g. `"GDETYP2020"`. The
+#'   code prefixes, matched case-insensitively, e.g. `"GDETYP"` for all
+#'   versions of the municipality typology valid at `date`. The
 #'   default `NULL` returns all classifications.
 #' @param lang language of the labels, one of `"de"`, `"fr"`, `"it"`,
 #'   `"en"`.
@@ -30,9 +31,10 @@
 #' @concept municipality
 #' @concept regional-classification
 #' @seealso [gemeinde()], [combineRegions()] to draw the regions.
-#' @examples
-#' \dontrun{
-#' rg <- raumgliederung(as.Date("2021-01-01"), typology = "GDETYP2020_9")
+#' @examplesIf curl::has_internet()
+#' \donttest{
+#' rg <- raumgliederung(as.Date("2021-01-01"), typology = "GDETYP")
+#' unique(rg$typ_c)
 #' }
 #' @export
 raumgliederung <- function(date = NULL, typology = NULL,
